@@ -157,7 +157,6 @@ tnk_decohesion_stability_var_tt:0 "Modifies §HStability§! for §Y$tnk_decohesi
 | Idea / modifier sprite | `GFX_idea_tnkd_<name>` | `GFX_idea_tnkd_fractured_mind` |
 | Events | `nf_tnk.<n>` | `nf_tnk.33` |
 
-
 ## The Great Rebuilding (construction minigame)
 
 A time-limited mechanic started by `tnkd_reindustrialization` and played in
@@ -234,11 +233,37 @@ apply hunks in content the mod owns. Expected leftovers: `supported_version "1.2
 latest HOI4 is 1.19.5) and 7 unused keys (`lul_*`, `tnk_0_sky_reavers*`) in OWB loc files the mod overrides,
 which only OWB's replaced focus tree used.
 
+## Overriding base OWB files
+
+A file at the same path as an OWB file replaces it entirely, so every override must be
+kept in sync with OWB on each update. Keep overrides to a minimum:
+
+- Prefer **new `tnkd_*` files** over overrides: new techs, characters, ideas, events and
+  localisation keys can live in their own files. Override base loc keys from
+  `localisation/replace/` (e.g. `tnkd_parties_l_english.yml`) rather than copying the base
+  loc file. `@Row_*`/`@Col_*` tech-folder variables are file-local, so redefine the ones a
+  split-out tech file needs.
+- When an override is unavoidable, start from the **current base file byte-for-byte**
+  (BOM, CRLF, blank lines) and apply only the TNK changes, so `diff` against OWB shows
+  exactly the TNK edits. Factor large TNK additions into scripted effects (e.g.
+  `tnkd_create_generals`) so the override holds a one-line hook.
+
+Current unavoidable overrides: `common/characters/TNK.txt` (animated leader portrait),
+`common/national_focus/Think Tank (TNK) Focus.txt` (extends OWB's TNK/LUL trees),
+`common/technologies/tech_robotics.txt` (scurry sub-techs, humanoid tech position),
+`common/units/unit_modifiers/unit_modifiers.txt` (super-heavy robot modifiers),
+`events/nf_mojave.txt`, `history/countries/TNK - The Think Tank.txt`, `history/units/LUL.txt`,
+`history/units/TNK_2275.txt`, `interface/z_fallout_ui.gfx` (loading screen), plus a few
+`.dds` images.
+
+To check the drift against OWB:
+`diff --strip-trailing-cr "<OWB>/<path>" "mod_folder/<path>"`.
+
 ## HOI4 / tooling gotchas
 - A focus's `relative_position_id` must point at a focus defined **earlier in the file**, or the
   game logs "Relative focus must be scripted before this" and mispositions it.
 - Don't put `recruit_character` directly in `events/`; the game warns. Call a scripted-effect wrapper
-  (`tnk_recruit_starting_generals`, `tnk_recruit_zetan_visitor`) instead.
+  (`tnkd_create_generals`, `tnk_recruit_zetan_visitor`) instead.
 - Mission/decision IDs used with `has_active_mission` / `activate_mission` must be listed in
   `common/synchronized_dynamic_tokens/tnkd_tokens.txt` (otherwise the game warns about MP out-of-sync errors).
 - `add_to_variable` / `subtract_from_variable` treat a missing variable as `0`, so

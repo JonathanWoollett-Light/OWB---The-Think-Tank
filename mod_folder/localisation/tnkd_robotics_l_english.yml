@@ -8,3 +8,8 @@
  robot_scurry_missile_software_tech_desc:0 "Guided missile racks turn our robo-scorpions into hunters of armour and aircraft alike."
  robot_scurry_self_repair_tech:0 "Robo-scorpion Self-Repair Protocols"
  robot_scurry_self_repair_tech_desc:0 "Hardened plating and on-board repair routines keep our robo-scorpions fighting long after lesser machines would have been scrapped."
+
+ modifier_army_sub_unit_super_heavy_robot_attack_factor:0 "Super Heavy Robot Attack"
+ modifier_army_sub_unit_super_heavy_robot_defence_factor:0 "Super Heavy Robot Defence"
+ modifier_army_sub_unit_super_heavy_robot_speed_factor:0 "Super Heavy Robot Speed"
+ modifier_army_sub_unit_super_heavy_robot_max_org_factor:0 "Super Heavy Robot Organisation"

@@ -5,6 +5,26 @@
 ![Steam Favorites](https://img.shields.io/steam/favorites/3342313594)
 ![Steam Update Date](https://img.shields.io/steam/update-date/3342313594)
 
+## Local installation
+
+To develop or play the local copy of the mod (instead of the Steam Workshop version):
+
+1. Subscribe to [Old World Blues](https://steamcommunity.com/sharedfiles/filedetails/?id=2265420196)
+   (this mod depends on it).
+2. If you cloned the repository somewhere other than `C:\Users\jonat\code\OWB---The-Think-Tank`, edit
+   the `path` line in [`owb_the_think_tank_local.mod`](owb_the_think_tank_local.mod) to point at
+   this repository's `mod_folder` (use forward slashes, e.g. `path="C:/path/to/repo/mod_folder"`).
+3. Copy `owb_the_think_tank_local.mod` into the Paradox mod directory:
+   ```
+   copy owb_the_think_tank_local.mod "%USERPROFILE%\Documents\Paradox Interactive\Hearts of Iron IV\mod\"
+   ```
+4. Open the Hearts of Iron IV launcher. Create a playset with *Old World Blues* followed by
+   *OWB - The Think Tank (Local)*. Don't also enable the Workshop version of the Think Tank.
+
+Changes to files in `mod_folder` take effect the next time the game is started. Copy the `.mod`
+file again only if you change it (e.g. its `path`). Keep its `version` and `supported_version` in
+step with `mod_folder/descriptor.mod`.
+
 ## Update process
 
 1. Get [WinMerge](https://winmerge.org/)
@@ -12,7 +32,7 @@
    Don't worry about being too thorough here, just check every file for obvious easy things to
    update, smaller thhings can be fixed in play testing.
   1. Set 1st folder as `C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2265420196\`
-  2. Set 2nd folder as `tnkd\mod_folder\tnkd\`
+  2. Set 2nd folder as `mod_folder\`
   3. Untick `View > Show Left Unique Items`.
   4. **Optional:** Right click each item, and click `Hide Item` as you go through them to keep track of progress.
   5. **Optional:** If you need to move a file, copy the contents, delete the old file, create the new file in the mod, then right click and `Refresh Selected` the subdirectory with the file in winmerge.

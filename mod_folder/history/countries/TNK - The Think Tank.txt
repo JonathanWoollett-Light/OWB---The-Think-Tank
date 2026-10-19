@@ -1,4 +1,6 @@
-capital = 47
+﻿capital = 47
+
+set_country_flag = caps_exempt
 
 set_country_flag = caps_exempt # As in base OWB: TNK sits outside the caps economy
 
@@ -206,15 +208,8 @@ recruit_character = TNK_sink_light_switch_02
 recruit_character = TNK_sink_muggy
 recruit_character = TNK_stealth_suit
 
-# Field commanders. The base setup gave TNK no generals, so any war that broke out
-# before they researched/recruited one ran with no commander on the front. Spawn one
-# field marshal and two corps commanders up front using the generic TNK portraits
-# already shipped with the mod. Flag is set so the mid-game spawn event (nf_mojave_
-# brotherhood.27) won't double-create them if both paths run.
-set_country_flag = tnkd_generals_created
-recruit_character = TNK_klein_beta
-recruit_character = TNK_sigma_7
-recruit_character = TNK_mu_12
+# Field commanders: TNK otherwise starts with no generals.
+tnkd_create_generals = yes
 
 set_variable = { science = 10000 }
 

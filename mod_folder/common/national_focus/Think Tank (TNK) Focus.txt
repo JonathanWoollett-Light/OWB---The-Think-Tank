@@ -87,7 +87,7 @@ focus_tree = {
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
 			activate_advisor = TNK_0_air_chief
-            if = {
+			if = {
 				limit = {
 					has_idea = tnkd_insane_science
 				}
@@ -503,6 +503,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 3
@@ -530,6 +531,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 3
@@ -607,10 +609,11 @@ focus_tree = {
 		prerequisite = {
 			focus = tnk_personality_restoration
 		}
+
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
 			activate_advisor = TNK_8_navy_chief
-            if = {
+			if = {
 				limit = {
 					has_idea = tnkd_insane_science
 				}
@@ -681,6 +684,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 3
@@ -708,6 +712,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 3
@@ -912,6 +917,7 @@ focus_tree = {
 		prerequisite = {
 			focus = tnk_personality_restoration
 		}
+
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
 			activate_advisor = TNK_mobius_theorist
@@ -1063,6 +1069,7 @@ focus_tree = {
 			tnk_change_science = yes
 			add_stability = 0.01
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 2
 				uses = 2
@@ -1090,6 +1097,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 2
@@ -1205,10 +1213,11 @@ focus_tree = {
 		prerequisite = {
 			focus = tnk_personality_restoration
 		}
+
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
 			activate_advisor = TNK_klein_army_chief
-            if = {
+			if = {
 				limit = {
 					has_idea = tnkd_wild_science
 				}
@@ -1298,6 +1307,7 @@ focus_tree = {
 			set_temp_variable = { science_change = 50000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 2
@@ -1356,6 +1366,7 @@ focus_tree = {
 			set_temp_variable = { science_change = 50000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 2
@@ -1470,6 +1481,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.25
 				ahead_reduction = 1
 				uses = 2
@@ -1576,6 +1588,7 @@ focus_tree = {
 		prerequisite = {
 			focus = tnk_personality_restoration
 		}
+
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
 			activate_advisor = TNK_dala_high_command
@@ -1897,10 +1910,11 @@ focus_tree = {
 		prerequisite = {
 			focus = tnk_personality_restoration
 		}
+
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
 			activate_advisor = TNK_borus_high_command
-            if = {
+			if = {
 				limit = {
 					has_idea = tnkd_insane_science
 				}
@@ -1945,6 +1959,7 @@ focus_tree = {
 			tnk_change_science = yes
 			set_technology = { demolitions_elite_weaponry_tech = 1 }
 			add_tech_bonus = {
+				name = tech_bonus_tree_tt
 				bonus = 0.42
 				uses = 1
 				category = support_dog_tech_category
@@ -2099,6 +2114,7 @@ focus_tree = {
 			set_temp_variable = { science_change = -50000 }
 			tnk_change_science = yes
 			add_ideas = tnk_expanded_radar_fence
+			custom_effect_tooltip = tnk_expanded_radar_fence_desc
 		}
 	}
 	focus = {

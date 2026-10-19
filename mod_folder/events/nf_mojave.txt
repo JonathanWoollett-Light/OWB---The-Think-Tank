@@ -689,14 +689,7 @@ country_event = {
 					type = support_robot_scurry_equipment
 					amount = 800
 				}
-				# Field commanders mirroring the TNK history file, so the mid-game
-				# Brotherhood-to-Think-Tank transition also starts with generals on the
-				# front instead of nothing. Guarded by a flag in case both paths run.
-				if = {
-					limit = { NOT = { has_country_flag = tnkd_generals_created } }
-					set_country_flag = tnkd_generals_created
-					tnk_recruit_starting_generals = yes
-				}
+				tnkd_create_generals = yes
 				declare_war_on = {
 					target = MOJ
 					type = annex_everything

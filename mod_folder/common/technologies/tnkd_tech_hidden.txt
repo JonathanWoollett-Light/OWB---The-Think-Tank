@@ -1,0 +1,18 @@
+technologies = {
+	# Hidden TNK tech allowing roboscorpions to be upgraded (granted via history/focuses)
+	roboscorpion_tech = {
+		research_cost = 1.0
+
+		dependencies = {
+			blocked_tech = 1
+		}
+
+		allow = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

@@ -1,9 +1,4 @@
-# Override of OWB's TNK_2275.txt.
-# Sole change vs the base file: starting production for the infantry line uses
-# energy_equipment_2 instead of infantry_equipment_1, matching TNK's starting
-# energy_weaponry_tech_2. Everything else (division templates, units, the
-# support_robot_scurry production line) is preserved verbatim.
-division_template = {
+﻿division_template = {
 	name = "Lobotomite Slaves"
 	regiments = {
 		militia = { x = 0 y = 0 }
@@ -94,7 +89,7 @@ units = {
 instant_effect = {
 	add_equipment_production = {
 		equipment = {
-			type = energy_equipment_2
+			type = energy_equipment_2 # TNK: matches starting energy_weaponry_tech_2
 			creator = TNK
 		}
 		requested_factories = 3

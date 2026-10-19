@@ -1605,11 +1605,18 @@ newline = {
 }
 # recruit_character is only accepted in common/ and history files (the game warns when it
 # appears in events), so events call these wrappers instead.
-tnk_recruit_starting_generals = {
-	recruit_character = TNK_klein_beta
-	recruit_character = TNK_sigma_7
-	recruit_character = TNK_mu_12
-}
 tnk_recruit_zetan_visitor = {
 	recruit_character = TNK_zetan_visitor
+}
+# Spawns TNK's starting field marshal and corps commanders. Called from TNK's history
+# file and from nf_mojave_brotherhood.27 (mid-game Brotherhood-to-Think-Tank
+# transition); the flag stops them being created twice if both paths run.
+tnkd_create_generals = {
+	if = {
+		limit = { NOT = { has_country_flag = tnkd_generals_created } }
+		set_country_flag = tnkd_generals_created
+		recruit_character = TNK_klein_beta
+		recruit_character = TNK_sigma_7
+		recruit_character = TNK_mu_12
+	}
 }

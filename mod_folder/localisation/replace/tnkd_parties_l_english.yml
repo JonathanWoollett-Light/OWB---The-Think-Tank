@@ -1,11 +1,10 @@
 ﻿l_english:
+  # Overrides the empty TNK party names in OWB localisation/english/TNK/parties_TNK_l_english.yml
   TNK_elites_party_short:0 "The Remnants"
   TNK_elites_party:0 "The Remnants"
   TNK_elites_party_long:0 "Remnants"
 
-  TNK_intellectuals_party_short:0 "The Think Tank"
   TNK_intellectuals_party:0 "The Think Tank"
-  TNK_intellectuals_party_long:0 "Think Tank"
 
   TNK_ruler_party_short:0 "The Greater Will"
   TNK_ruler_party:0 "The Greater Will"

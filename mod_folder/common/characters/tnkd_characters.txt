@@ -1,0 +1,85 @@
+characters = {
+	# Granted when tnkd_sky_4 completes (nf_tnk.91). Themed as a Zetan recovered from
+	# the Area-51 facility excavation. Elite stats; traits come from OWB's own
+	# common/unit_leader (OWB replaces vanilla 00_traits.txt, so old_guard etc. don't exist).
+	TNK_zetan_visitor = {
+		name = TNK_ZETAN_VISITOR_NAME
+		portraits = {
+			army = {
+				large = GFX_Portrait_UFO_zetan
+				small = GFX_Portrait_UFO_zetan
+			}
+		}
+		field_marshal = {
+			traits = {
+				xenotech_expert_trait
+				intelligent_trait
+				cunning_leader_trait
+				perceptive_trait
+				mysterious_stranger_trait
+			}
+			skill = 5
+			attack_skill = 6
+			defense_skill = 6
+			planning_skill = 6
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	# TNK's starting generals, recruited by tnkd_create_generals. Defined as characters
+	# (rather than create_field_marshal with a portrait_path) so they get a small portrait.
+	TNK_klein_beta = {
+		name = TNK_KLEIN_BETA_NAME
+		portraits = {
+			army = {
+				large = GFX_Portrait_TNK_Generic_1
+				small = GFX_Portrait_TNK_Generic_1_small
+			}
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	TNK_sigma_7 = {
+		name = TNK_SIGMA_7_NAME
+		portraits = {
+			army = {
+				large = GFX_Portrait_TNK_Generic_2
+				small = GFX_Portrait_TNK_Generic_2_small
+			}
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	TNK_mu_12 = {
+		name = TNK_MU_12_NAME
+		portraits = {
+			army = {
+				large = GFX_Portrait_TNK_Generic_1
+				small = GFX_Portrait_TNK_Generic_1_small
+			}
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

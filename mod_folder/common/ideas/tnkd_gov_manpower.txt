@@ -2,7 +2,7 @@ ideas = {
 	mobilization_laws = {
 		law = yes
 		tnkd_do_no_harm_idea = {
-            picture = lobotomite_conscription
+            picture = tnk_lobotomite_conscription
             cost = 150
 			level = 4
 			removal_cost = -1
@@ -20,7 +20,7 @@ ideas = {
 			cancel_if_invalid = no
 		}
 		tnkd_aggressive_abductions_idea = {
-            picture = lobotomite_conscription
+            picture = tnk_lobotomite_conscription
             cost = 150
 			level = 4
 			removal_cost = -1

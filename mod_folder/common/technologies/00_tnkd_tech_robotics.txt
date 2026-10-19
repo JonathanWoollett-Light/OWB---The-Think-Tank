@@ -1,0 +1,139 @@
+technologies = {
+	# TNK robotics techs. Named 00_* so these load before OWB's tech_robotics.txt, whose
+	# robot_scurry_tech lists the scurry techs below as sub_technologies.
+	# Folder layout variables are file-local; mirror the ones from OWB tech_robotics.txt
+	@Col_11 = 39
+	@Row_support_robot = 2
+
+	robot_scurry_grenade_software_tech = {
+		support_robot = {
+			soft_attack = 0.3
+			breakthrough = 0.3
+			fuel_consumption_factor = -0.3
+		}
+
+		dependencies = {
+			robot_advanced_power_systems_tech = 1
+			roboscorpion_tech = 1
+		}
+
+		xp_research_type = army
+		xp_boost_cost = 30
+		xp_research_bonus = 0.5
+
+		research_cost = 2.5
+		start_year = 2275
+
+		categories = {
+			vertibird_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "2280.1.1"
+			}
+		}
+	}
+
+	robot_scurry_missile_software_tech = {
+		support_robot = {
+			hard_attack = 0.3
+			air_attack = 0.3
+			ap_attack = 0.3
+		}
+
+		dependencies = {
+			robot_military_hardware_tech = 1
+			roboscorpion_tech = 1
+		}
+
+		xp_research_type = army
+		xp_boost_cost = 30
+		xp_research_bonus = 0.5
+
+		research_cost = 2.5
+		start_year = 2275
+
+		categories = {
+			vertibird_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "2280.1.1"
+			}
+		}
+	}
+
+	robot_scurry_self_repair_tech = {
+		support_robot = {
+			hardness = 0.3
+			armor_value = 0.3
+			max_strength = 3
+		}
+
+		dependencies = {
+			robot_impact_resistant_chassi_tech = 1
+			roboscorpion_tech = 1
+		}
+
+		xp_research_type = army
+		xp_boost_cost = 30
+		xp_research_bonus = 0.5
+
+		research_cost = 2.5
+		start_year = 2275
+
+		categories = {
+			vertibird_tech_category
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "2280.1.1"
+			}
+		}
+	}
+
+	robot_scurry_autonomy_tech = {
+		support_robot = {
+			default_morale = 0.3
+			max_organisation = 6
+		}
+
+		research_cost = 2.5
+		start_year = 2280
+
+		dependencies = {
+			robotics_tech_level_scientific = 1
+			electronic_engineering_7 = 1
+			roboscorpion_tech = 1
+		}
+
+		folder = {
+			name = fallout_robotics_folder
+			position = { x = @Row_support_robot y = @Col_11 }
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 50
+				date > "2285.1.1"
+			}
+		}
+
+		categories = {
+			robotics_tech_category
+			support_robot_tech_category
+			armor_tech_category
+			civilized_tech_category
+		}
+	}
+}

@@ -6,7 +6,6 @@ tnkd_clean_slate = {
         activation = { always = no }
         available = { hidden_trigger = { always = no } }
         fixed_random_seed = no
-        is_good = no
         days_mission_timeout = 90
         timeout_effect = {
             hidden_effect = {
@@ -14,10 +13,8 @@ tnkd_clean_slate = {
             }
             random_neighbor_country = {
                 limit = {
-                    AND = {
-                        NOT = { is_in_faction_with = TNK }
-                        NOT = { has_war_with = TNK }
-                    }
+                    NOT = { is_in_faction_with = TNK }
+                    NOT = { has_war_with = TNK }
                 }
                 TNK = {
                     declare_war_on = {
@@ -35,7 +32,6 @@ tnkd_clean_slate = {
         activation = { always = no }
         available = { hidden_trigger = { always = no } }
         fixed_random_seed = no
-        is_good = no
         days_mission_timeout = 90
         timeout_effect = {
             hidden_effect = {
@@ -43,10 +39,8 @@ tnkd_clean_slate = {
             }
             random_neighbor_country = {
                 limit = {
-                    AND = {
-                        NOT = { is_in_faction_with = TNK }
-                        NOT = { has_war_with = TNK }
-                    }
+                    NOT = { is_in_faction_with = TNK }
+                    NOT = { has_war_with = TNK }
                 }
                 TNK = {
                     declare_war_on = {
@@ -64,7 +58,6 @@ tnkd_clean_slate = {
         activation = { always = no }
         available = { hidden_trigger = { always = no } }
         fixed_random_seed = no
-        is_good = no
         days_mission_timeout = 90
         timeout_effect = {
             hidden_effect = {
@@ -72,10 +65,8 @@ tnkd_clean_slate = {
             }
             random_neighbor_country = {
                 limit = {
-                    AND = {
-                        NOT = { is_in_faction_with = TNK }
-                        NOT = { has_war_with = TNK }
-                    }
+                    NOT = { is_in_faction_with = TNK }
+                    NOT = { has_war_with = TNK }
                 }
                 TNK = {
                     declare_war_on = {
@@ -93,7 +84,6 @@ tnkd_clean_slate = {
         activation = { always = no }
         available = { hidden_trigger = { always = no } }
         fixed_random_seed = no
-        is_good = no
         days_mission_timeout = 90
         timeout_effect = {
             hidden_effect = {
@@ -101,10 +91,8 @@ tnkd_clean_slate = {
             }
             random_neighbor_country = {
                 limit = {
-                    AND = {
-                        NOT = { is_in_faction_with = TNK }
-                        NOT = { has_war_with = TNK }
-                    }
+                    NOT = { is_in_faction_with = TNK }
+                    NOT = { has_war_with = TNK }
                 }
                 TNK = {
                     declare_war_on = {
@@ -161,6 +149,44 @@ tnkd_gev_category = {
 }
 
 tnkd_ncr_category = {
+    tnkd_ncr_war_mission = {
+        icon = generic_prepare_civil_war
+        priority = 1000
+        allowed = { tag = TNK }
+        activation = { always = no }
+        available = { hidden_trigger = { always = no } }
+        cancel_trigger = { # Edge-Casing
+            if = {
+                limit = { tag = NCR }
+                OR = {
+                    TNK = { exists = no }
+                    has_war_with = TNK
+                    TNK = { has_completed_focus = tnkd_siding_with_ncr }
+                }
+            }
+            if = {
+                limit = { tag = TNK }
+                OR = {
+                    NCR = { exists = no }
+                    has_war_with = NCR
+                    has_completed_focus = tnkd_siding_with_ncr
+                }
+            }
+		}
+        days_mission_timeout = global.tnk_ncr_war_countdown
+        # The previous war_with_on_timeout = NCR/TNK auto-declaration was removed: on
+        # TNK's mission timeout we now hand the player nf_tnk.88, a chooser between
+        # buying more time (at the cost of PP) or pressing the war ourselves. A quick
+        # white-peace option was deliberately omitted — players use the standalone
+        # tnkd_ncr_temporary_peace_decision for that, which has its own gating.
+        # NCR's mirror mission times out silently and waits for TNK's chosen outcome.
+        timeout_effect = {
+            if = {
+                limit = { tag = TNK }
+                country_event = nf_tnk.88
+            }
+        }
+    }
     tnkd_ncr_border_war_decision = {
         icon = generic_prepare_civil_war
         allowed = { tag = TNK }
@@ -398,45 +424,6 @@ tnkd_ncr_category = {
             }
         }
     }
-    tnkd_ncr_war_mission = {
-        icon = generic_prepare_civil_war
-        priority = 1000
-        allowed = { tag = TNK }
-        activation = { always = no }
-        available = { hidden_trigger = { always = no } }
-        cancel_trigger = { # Edge-Casing
-            if = {
-                limit = { tag = NCR }
-                OR = {
-                    TNK = { exists = no }
-                    has_war_with = TNK
-                    TNK = { has_completed_focus = tnkd_siding_with_ncr }
-                }
-            }
-            if = {
-                limit = { tag = TNK }
-                OR = {
-                    NCR = { exists = no }
-                    has_war_with = NCR
-                    has_completed_focus = tnkd_siding_with_ncr
-                }
-            }
-		}
-        days_mission_timeout = global.tnk_ncr_war_countdown
-        is_good = no
-        # The previous war_with_on_timeout = NCR/TNK auto-declaration was removed: on
-        # TNK's mission timeout we now hand the player nf_tnk.88, a chooser between
-        # buying more time (at the cost of PP) or pressing the war ourselves. A quick
-        # white-peace option was deliberately omitted — players use the standalone
-        # tnkd_ncr_temporary_peace_decision for that, which has its own gating.
-        # NCR's mirror mission times out silently and waits for TNK's chosen outcome.
-        timeout_effect = {
-            if = {
-                limit = { tag = TNK }
-                country_event = nf_tnk.88
-            }
-        }
-    }
     tnkd_ncr_treaty_decision = {
         highlight_states = {
             highlight_states_trigger = {
@@ -646,6 +633,40 @@ tnkd_ncr_category = {
 }
 
 tnkd_ces_category = {
+    tnkd_ces_war_mission = {
+        icon = generic_prepare_civil_war
+        priority = 1000
+        allowed = { tag = TNK }
+        activation = { always = no }
+        available = { hidden_trigger = { always = no } }
+        cancel_trigger = { # Edge-Casing
+			if = {
+                limit = { tag = CES }
+                OR = {
+                    TNK = { exists = no }
+                    has_war_with = TNK
+                    TNK = { has_completed_focus = tnkd_siding_with_ces }
+                }
+            }
+            if = {
+                limit = { tag = TNK }
+                OR = {
+                    CES = { exists = no }
+                    has_war_with = CES
+                    has_completed_focus = tnkd_siding_with_ces
+                }
+            }
+		}
+        days_mission_timeout = global.tnk_ces_war_countdown
+        # Mirror of the NCR mission rewrite: TNK's timeout fires the chooser event
+        # nf_tnk.89 instead of auto-declaring war.
+        timeout_effect = {
+            if = {
+                limit = { tag = TNK }
+                country_event = nf_tnk.89
+            }
+        }
+    }
     tnkd_ces_border_war_decision = {
         icon = generic_prepare_civil_war
         allowed = { tag = TNK }
@@ -882,41 +903,6 @@ tnkd_ces_category = {
             }
         }
     }
-    tnkd_ces_war_mission = {
-        icon = generic_prepare_civil_war
-        priority = 1000
-        allowed = { tag = TNK }
-        activation = { always = no }
-        available = { hidden_trigger = { always = no } }
-        cancel_trigger = { # Edge-Casing
-			if = {
-                limit = { tag = CES }
-                OR = {
-                    TNK = { exists = no }
-                    has_war_with = TNK
-                    TNK = { has_completed_focus = tnkd_siding_with_ces }
-                }
-            }
-            if = {
-                limit = { tag = TNK }
-                OR = {
-                    CES = { exists = no }
-                    has_war_with = CES
-                    has_completed_focus = tnkd_siding_with_ces
-                }
-            }
-		}
-        is_good = no
-        days_mission_timeout = global.tnk_ces_war_countdown
-        # Mirror of the NCR mission rewrite: TNK's timeout fires the chooser event
-        # nf_tnk.89 instead of auto-declaring war.
-        timeout_effect = {
-            if = {
-                limit = { tag = TNK }
-                country_event = nf_tnk.89
-            }
-        }
-    }
     tnkd_ces_treaty_mission = {
         highlight_states = {
             highlight_states_trigger = {
@@ -936,9 +922,7 @@ tnkd_ces_category = {
             520 = {
 				tnkd_sphere_controls_state = yes
 			}
-            CES = {
-                exists = yes
-            }
+            country_exists = CES
         }
         fire_only_once = yes
         cost = 60
@@ -1106,7 +1090,6 @@ tnkd_minor_category = {
         activation = { always = no }
         available = { hidden_trigger = { always = no } }
         fixed_random_seed = no
-        is_good = no
         days_mission_timeout = 10
         timeout_effect = {
             hidden_effect = {
@@ -1402,14 +1385,12 @@ tnkd_minor_category = {
             if = {
                 limit = {
                     any_owned_state = {
-                        AND = {
-                            is_capital = no
-                            OR = {
-                                metal > 2
-                                composites > 0
-                                advanced > 0
-                                circuitry > 0
-                            }
+                        is_capital = no
+                        OR = {
+                            metal > 2
+                            composites > 0
+                            advanced > 0
+                            circuitry > 0
                         }
                     }
                 }
@@ -1418,10 +1399,8 @@ tnkd_minor_category = {
                         modifier = {
                             add = 1
                             any_owned_state = {
-                                AND = {
-                                    is_capital = no
-                                    metal > 2
-                                }
+                                is_capital = no
+                                metal > 2
                             }
                         }
                         random_owned_state = {
@@ -1451,10 +1430,8 @@ tnkd_minor_category = {
                         modifier = {
                             add = 1
                             any_owned_state = {
-                                AND = {
-                                    is_capital = no
-                                    composites > 0
-                                }
+                                is_capital = no
+                                composites > 0
                             }
                         }
                         random_owned_state = {
@@ -1481,10 +1458,8 @@ tnkd_minor_category = {
                         modifier = {
                             add = 1
                             any_owned_state = {
-                                AND = {
-                                    is_capital = no
-                                    advanced > 0
-                                }
+                                is_capital = no
+                                advanced > 0
                             }
                         }
                         random_owned_state = {
@@ -1511,10 +1486,8 @@ tnkd_minor_category = {
                         modifier = {
                             add = 1
                             any_owned_state = {
-                                AND = {
-                                    is_capital = no
-                                    circuitry > 0
-                                }
+                                is_capital = no
+                                circuitry > 0
                             }
                         }
                         random_owned_state = {

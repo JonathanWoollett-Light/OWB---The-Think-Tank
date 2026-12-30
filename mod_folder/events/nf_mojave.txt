@@ -732,16 +732,14 @@ country_event = {
 		67 = { add_core_of = TNK }
 		every_state = {
 			limit = {
-				AND = {
-					OR = {
-						state = 77
-						state = 620
-						state = 380
-						state = 137
-						state = 613
-						state = 106
-						state = 252
-					}
+				OR = {
+					state = 77
+					state = 620
+					state = 380
+					state = 137
+					state = 613
+					state = 106
+					state = 252
 				}
 			}
 			transfer_state_to = TNK

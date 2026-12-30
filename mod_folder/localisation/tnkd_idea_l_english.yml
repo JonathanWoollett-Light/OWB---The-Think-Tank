@@ -53,10 +53,7 @@
  tnkd_unity_idea:0 "Perfect Synchronization"
  tnkd_unity_idea_desc:0 "We have one mind, now we shall have one nation... one body."
 
- tnkd_intense_radar_fence:0 "Blistering Radar Fence"
- tnkd_intense_radar_fence_desc:0 "You can come right in... if you can tolerate a little brain boiling."
 
- tnk_decision_focus_desc:0 "placeholder"
  tnkd_ncr_deal_tt:0 "Enables decision §Y$tnkd_ncr_deal_decision$§!."
  tnkd_caesar_deal_tt:0 "Enables decision §Y$tnkd_ces_deal_decision$§!."
  tnkd_ncr_defence_tt:0 "Enables decision §Y$tnkd_ncr_pp_decision$§!.\nEnables decision §Y$tnkd_ncr_debuff_decision$§!.\nEnables decision §Y$tnkd_ncr_buff_decision$§!."
@@ -89,7 +86,6 @@
  
  tnkd_sky_border_war_mission:0 "Learning to fly"
  tnkd_wht_border_war_mission:0 "Stomping the foot"
- tnkd_sle_border_war_mission:0 "Night terrors"
  tnkd_lobot_mission:0 "Lobotomizing the Wasteland"
  tnkd_lobot_mission_desc:0 "There are so many people in the wasteland, we can't let them all be free, can we?"
  tnkd_culling_mission:0 "Culling the Herd"
@@ -172,8 +168,6 @@
  tnkd_seeding_chaos:0 "Seeding Chaos"
  tnkd_seeding_chaos_desc:0 "If we can fuel the chaos and instability of the wasteland we can divide and conquer and emerge victorious. There are certain nations in the wasteland that are faucets of chaos and some of them are insane enough to accept our influence."
 
- tnkd_wild_and_wacky_idea:0 "Foreign Interference"
- tnkd_wild_and_wacky_idea_desc:0 "We shall shape the world to our liking, whether the world likes it or not."
 
  tnkd_intervention:0 "[TNK.getName] Intervention"
  tnkd_intervention_desc:0 "The [TNK.getName] can provide us with novel technology to supplement our forces, but their presence is a destabilizing force."
@@ -209,23 +203,21 @@
 
  # Broken Mojave per-stat tooltips. $RIGHT$ is the value passed via set_temp_variable's
  # tooltip parameter; |+= = sign + good-is-up coloring; |-= = sign + good-is-down coloring.
- tnk_broken_mojave_production_speed_buildings_factor_stat_tt:0 "$MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR$: $RIGHT|+=%1$"
- MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR:0 "£GFX_construction_icon_small Construction Speed"
- tnk_broken_mojave_consumer_goods_factor_stat_tt:0 "$MODIFIER_CONSUMER_GOODS_FACTOR$: $RIGHT|-=%1$"
- MODIFIER_CONSUMER_GOODS_FACTOR:0 "£consumer_goods_texticon Consumer Goods Factor"
+ tnk_broken_mojave_production_speed_buildings_factor_stat_tt:0 "$TNKD_MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR$: $RIGHT|+=%1$"
+ TNKD_MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR:0 "£GFX_construction_icon_small Construction Speed"
+ tnk_broken_mojave_consumer_goods_factor_stat_tt:0 "$TNKD_MODIFIER_CONSUMER_GOODS_FACTOR$: $RIGHT|-=%1$"
+ TNKD_MODIFIER_CONSUMER_GOODS_FACTOR:0 "£consumer_goods_texticon Consumer Goods Factor"
  tnk_broken_mojave_resistance_activity_stat_tt:0 "$MODIFIER_RESISTANCE_ACTIVITY$: $RIGHT|-=%1$"
  MODIFIER_RESISTANCE_ACTIVITY:0 "£GFX_legitimacy Resistance Activity"
  tnk_broken_mojave_compliance_gain_stat_tt:0 "$MODIFIER_COMPLIANCE_GAIN$: $RIGHT|+=%1$"
  MODIFIER_COMPLIANCE_GAIN:0 "£GFX_decision_icon_small Daily Compliance Gain"
  # No-compliance-gain is a boolean penalty; the value passed is unused for display, the line just flags it as on.
- tnk_broken_mojave_no_compliance_gain_stat_tt:0 "$MODIFIER_NO_COMPLIANCE_GAIN$: §RYes§!"
- MODIFIER_NO_COMPLIANCE_GAIN:0 "Compliance Gain Disabled"
- newline_tt:0 " \n"
+ tnk_broken_mojave_no_compliance_gain_stat_tt:0 "$TNKD_MODIFIER_NO_COMPLIANCE_GAIN$: §RYes§!"
+ TNKD_MODIFIER_NO_COMPLIANCE_GAIN:0 "Compliance Gain Disabled"
+ tnkd_newline_tt:0 " \n"
 
  tnkd_veg_concessions:0 "The cost of doing business"
  tnkd_veg_concessions_desc:0 "[VEG.getName] is boxed in on all sides, to convince them to join us and give up their territorial ambitions in the Mojave comes at a steep price."
- tnkd_veg_return_mission:0 "Counting Cards"
- tnkd_veg_return_mission_desc:0 "[VEG.getName] has greater ambitions for this land than we do, we can reinforce our joint position by transferring these territories."
  tnkd_veg_victory:0 "A Winning Hand"
 
  tnkd_gev_idea:0 "§PG.E.V.§!"

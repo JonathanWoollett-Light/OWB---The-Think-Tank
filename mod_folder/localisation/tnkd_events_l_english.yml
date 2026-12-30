@@ -3,6 +3,7 @@
   nf_tnk.60.d:0 "[TNK.GetName] seeks to form an alliance to defend the Mojave. This could be a beneficial opportunity."
   nf_tnk.60.a:0 "This will tilt the odds in our favour"
   nf_tnk.60.b:0 "We do not need them"
+  nf_tnk.60.c:0 "Ignore them entirely"
 
   nf_tnk.61.t:0 "A new path forward"
   nf_tnk.61.d:0 "[TNK.GetName] seeks to form an alliance to defend the Mojave. This could be a beneficial opportunity."
@@ -36,9 +37,6 @@
   nf_tnk.96.d:0 "As the air ripples with the power of the laser we see the craft crashing to ground."
   nf_tnk.96.a:0 "There is so much to learn!"
 
-  nf_tnk.29.t:0 "Returning the Jewels"
-  nf_tnk.29.d:0 "The NCR has longed after these territories for long enough, let them have them, and they shall let us have peace."
-  nf_tnk.29.a:0 "Sacrifices must be made"
 
   nf_tnk.30.t:0 "An Intriguing Offer"
   nf_tnk.30.d:0 "It would seem for our coperation the Think Tank is willing to offer us fully function G.E.C.K.s."
@@ -147,7 +145,6 @@
   nf_tnk.38.t:0 "The Mojave Falls Silent"
   nf_tnk.38.d:0 "The robots have gone, the lobotomites have vanished, silence has set upon the war torn Mojave.\nWhat are those eggheads at The Think Tank up to?"
   nf_tnk.38.a:0 "I'm sure it will be fine"
-  nf_tnk.38.b:0 "§RNow is our time to strike§!"
 
   nf_tnk.39.t:0 "G.E.V. Infection"
   nf_tnk.39.d:0 "We do not know what this is, but this thing... we see it in our fields, our water... we see it glimmering in the air.\nOur fields grow greener, our water runs cleaner and the numbers on our geiger counters seem, after centuries to be going down."
@@ -239,4 +236,5 @@
   nf_tnk.62.d:0 "The Mojave is broken, we rule over a squalid slum squeezed between post-war super-powers. If we are to survive we must rebuild the Mojave, we must clean it of its parasites and we must reorientate it towards a new future."
   nf_tnk.62.a:0 "Almost makes you wish for a nuclear winter..."
 
-  nf_mojave_brotherhood.27.c:0 "§RWe are doomed!§"
+  nf_mojave_brotherhood.27.c:0 "§RWe are doomed!§!"
+

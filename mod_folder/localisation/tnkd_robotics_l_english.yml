@@ -2,4 +2,9 @@
  robot_scurry_autonomy_tech:0 "Networked Autonomy"
  robot_scurry_autonomy_tech_desc:0 "Utilizing computing beyond the pre-war standard allows a form of distributed autonomous intelligence in our robotics network."
  roboscorpion_tech:0 "Big MT Roboscorpions"
-
+ robot_scurry_grenade_software_tech:0 "Robo-scorpion Grenade Targeting"
+ robot_scurry_grenade_software_tech_desc:0 "New targeting software lets our robo-scorpions lob grenades into enemy lines with uncanny accuracy, and run far longer between recharges while they do it."
+ robot_scurry_missile_software_tech:0 "Robo-scorpion Missile Guidance"
+ robot_scurry_missile_software_tech_desc:0 "Guided missile racks turn our robo-scorpions into hunters of armour and aircraft alike."
+ robot_scurry_self_repair_tech:0 "Robo-scorpion Self-Repair Protocols"
+ robot_scurry_self_repair_tech_desc:0 "Hardened plating and on-board repair routines keep our robo-scorpions fighting long after lesser machines would have been scrapped."

@@ -7,7 +7,6 @@ focus_tree = {
 			tag = TNK
 		}
 	}
-	default = no
 
 	focus = {
 		id = tnk_leaving_the_big_empty
@@ -117,6 +116,43 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = tnkd_new_mojave
+		icon = GFX_goal_NCR_MojaveOutpost
+		cost = 30
+		y = 7
+		available = {
+			NOT = { country_exists = MOJ }
+			custom_trigger_tooltip = {
+				tooltip = tnkd_new_mojave_tt
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
+			}
+		}
+		prerequisite = {
+			focus = tnk_personality_restoration
+		}
+		relative_position_id = tnk_personality_restoration
+		completion_reward = {
+			custom_effect_tooltip = tnkd_new_mojave_tt_2
+			# Display what the Broken Mojave dynamic modifier brings, following the CLAUDE.md
+			# "adds_dynamic_modifier_tt" pattern. The modifier itself is added via the
+			# tnkd_on_actions daily check (nf_tnk.62) the moment MOJ ceases to exist, so by the
+			# time this focus completes it is already active; this block is purely informational.
+			custom_effect_tooltip = { localization_key = adds_dynamic_modifier_tt MODIFIER = tnk_broken_mojave_dynamic_modifier }
+			set_temp_variable = { tnkd_broken_mojave_stat_tt = -0.48 tooltip = tnk_broken_mojave_production_speed_buildings_factor_stat_tt }
+			set_temp_variable = { tnkd_broken_mojave_stat_tt = 0.12  tooltip = tnk_broken_mojave_consumer_goods_factor_stat_tt }
+			set_temp_variable = { tnkd_broken_mojave_stat_tt = 2     tooltip = tnk_broken_mojave_resistance_activity_stat_tt }
+			set_temp_variable = { tnkd_broken_mojave_stat_tt = -0.5  tooltip = tnk_broken_mojave_compliance_gain_stat_tt }
+			set_temp_variable = { tnkd_broken_mojave_stat_tt = 1     tooltip = tnk_broken_mojave_no_compliance_gain_stat_tt }
+		}
+	}
+
+	focus = {
 		id = tnkd_next_steps
 		icon = GFX_goal_tnkd_next_steps
 		cost = 30
@@ -126,15 +162,13 @@ focus_tree = {
 			has_war_support > 0.5
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 		}
 		prerequisite = {
@@ -2148,44 +2182,6 @@ focus_tree = {
 			}
 		}
 	}
-	focus = {
-		id = tnkd_new_mojave
-		icon = GFX_goal_NCR_MojaveOutpost
-		cost = 30
-		y = 7
-		available = {
-			NOT = { country_exists = MOJ }
-			custom_trigger_tooltip = {
-				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
-			}
-		}
-		prerequisite = {
-			focus = tnk_personality_restoration
-		}
-		relative_position_id = tnk_personality_restoration
-		completion_reward = {
-			custom_effect_tooltip = tnkd_new_mojave_tt_2
-			# Display what the Broken Mojave dynamic modifier brings, following the CLAUDE.md
-			# "adds_dynamic_modifier_tt" pattern. The modifier itself is added via the
-			# tnkd_on_actions daily check (nf_tnk.62) the moment MOJ ceases to exist, so by the
-			# time this focus completes it is already active; this block is purely informational.
-			custom_effect_tooltip = { localization_key = adds_dynamic_modifier_tt MODIFIER = tnk_broken_mojave_dynamic_modifier }
-			set_temp_variable = { tnkd_broken_mojave_stat_tt = -0.48 tooltip = tnk_broken_mojave_production_speed_buildings_factor_stat_tt }
-			set_temp_variable = { tnkd_broken_mojave_stat_tt = 0.12  tooltip = tnk_broken_mojave_consumer_goods_factor_stat_tt }
-			set_temp_variable = { tnkd_broken_mojave_stat_tt = 2     tooltip = tnk_broken_mojave_resistance_activity_stat_tt }
-			set_temp_variable = { tnkd_broken_mojave_stat_tt = -0.5  tooltip = tnk_broken_mojave_compliance_gain_stat_tt }
-			set_temp_variable = { tnkd_broken_mojave_stat_tt = 1     tooltip = tnk_broken_mojave_no_compliance_gain_stat_tt }
-		}
-	}
 
 	focus = {
 		id = tnk_borous_of_the_oro_type
@@ -2226,15 +2222,13 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 		}
 		prerequisite = {
@@ -2263,15 +2257,13 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 		}
 		prerequisite = {
@@ -2300,15 +2292,13 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 		}
 		prerequisite = {
@@ -2367,15 +2357,13 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 		}
 		prerequisite = {
@@ -2406,15 +2394,13 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 		}
 		prerequisite = {
@@ -2445,60 +2431,56 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_6_tt
-				AND = {
-					47 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				47 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
-					67 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				}
+				67 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
-					137 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				}
+				137 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
-					417 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				}
+				417 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
-					46 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				}
+				46 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
-					573 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				}
+				573 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
-					552 = {
-						OR = {
-							is_core_of = TNK
-							compliance > 30
-						}
+				}
+				552 = {
+					OR = {
+						is_core_of = TNK
+						compliance > 30
 					}
 				}
 			}
@@ -2537,15 +2519,13 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = tnkd_new_mojave_tt
-				AND = {
-					controls_state = 47
-					controls_state = 67
-					controls_state = 137
-					controls_state = 417
-					controls_state = 46
-					controls_state = 573
-					controls_state = 552
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
 			}
 			if = {
 				limit = {
@@ -2553,28 +2533,26 @@ focus_tree = {
 				}
 				custom_trigger_tooltip = {
 					tooltip = tnkd_new_mojave_7_tt
-					AND = {
-						47 = {
-							has_active_resistance = no
-						}
-						67 = {
-							has_active_resistance = no
-						}
-						137 = {
-							has_active_resistance = no
-						}
-						417 = {
-							has_active_resistance = no
-						}
-						46 = {
-							has_active_resistance = no
-						}
-						573 = {
-							has_active_resistance = no
-						}
-						552 = {
-							has_active_resistance = no
-						}
+					47 = {
+						has_active_resistance = no
+					}
+					67 = {
+						has_active_resistance = no
+					}
+					137 = {
+						has_active_resistance = no
+					}
+					417 = {
+						has_active_resistance = no
+					}
+					46 = {
+						has_active_resistance = no
+					}
+					573 = {
+						has_active_resistance = no
+					}
+					552 = {
+						has_active_resistance = no
 					}
 				}
 			}
@@ -2900,14 +2878,8 @@ focus_tree = {
 		completion_reward = {
 			BOS = {
 				add_to_faction = TNK
-			}
-			BOS = {
 				add_ideas = tnkd_expertise
-			}
-			BOS = {
 				add_ideas = tnkd_better_expertise
-			}
-			BOS = {
 				add_ideas = tnkd_ncr_knownledge
 			}
 			NCR = {
@@ -2978,14 +2950,8 @@ focus_tree = {
 					create_faction = "The New Legion"
 				}
 				add_to_faction = TNK
-			}
-			LAC = {
 				add_ideas = tnkd_expertise
-			}
-			LAC = {
 				add_ideas = tnkd_better_expertise
-			}
-			LAC = {
 				add_ideas = tnkd_ces_knownledge
 			}
 			CES = {
@@ -3697,7 +3663,7 @@ focus_tree = {
 	}
 	focus = {
 		id = tnkd_convergance
-		icon = GFX_goal_tnkd_convergance
+		icon = GFX_goal_TEU_hail_the_brain
 		cost = 7
 		y=4
 		relative_position_id = tnkd_unity
@@ -4034,7 +4000,7 @@ focus_tree = {
 	}
 	focus = {
 		id = tnkd_threat_classification
-		icon = GFX_goal_generic_attack_allies
+		icon = GFX_goal_generic_radar
 		cost = 15
 		y=1
 		relative_position_id = tnkd_preemption
@@ -4053,7 +4019,7 @@ focus_tree = {
 	}
 	focus = {
 		id = tnkd_threat_obliteration
-		icon = GFX_goal_generic_attack_allies
+		icon = GFX_goal_generic_nuke
 		cost = 15
 		y=1
 		relative_position_id = tnkd_threat_classification
@@ -4094,7 +4060,7 @@ focus_tree = {
 	}
 	focus = {
 		id = tnkd_silence
-		icon = GFX_goal_generic_bunkers_focus
+		icon = GFX_goal_generic_pistol_silenced
 		cost = 15
 		y=1
 		relative_position_id = tnkd_isolation
@@ -4114,7 +4080,7 @@ focus_tree = {
 	}
 	focus = {
 		id = tnkd_inconspicuous
-		icon = GFX_goal_generic_bunkers_focus
+		icon = GFX_goal_generic_stealth_boy_1
 		cost = 15
 		y=1
 		relative_position_id = tnkd_silence
@@ -4421,9 +4387,6 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = tnkd_missiles
-		}
-		available = {
-			
 		}
 		completion_reward = {
 			add_stability = 0.2
@@ -5464,7 +5427,6 @@ focus_tree = {
 			tag = LUL
 		}
 	}
-	default = no
 
 	focus = {
 		id = lul_1

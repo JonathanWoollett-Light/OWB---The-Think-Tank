@@ -1,6 +1,4 @@
 ﻿l_english:
- tnkd_working_with_robco:0 "Working with Vegas"
- tnkd_working_with_robco_desc:0 "We calculate a 15.678% probability of surviving alone.\nIf we form an alliance with Vegas we greatly raise these odds."
 
  tnkd_ally_sleepers:0 "Working with Sleepers"
  tnkd_ally_sleepers_desc:0 "A nation of mad scientists they say... perhaps there are reasonable people in the wasteland after all."
@@ -17,9 +15,7 @@
  tnkd_waking_sleepers:0 "Waking up"
  tnkd_waking_sleepers_desc:0 "For long has this land slept, unlike much of the wasteland there are resources unexploited, scraps not yet stolen, if we give a jump start with some of our technology the economic engine of this region can outperform expectations."
 
- tnkd_taking_sky_reavers:0 "Tearing down the sky"
- tnkd_taking_sky_reavers_desc:0 "These barbarians waste their resources, we should destroy their rotten system and make proper use of their land."
- tnkd_taking_sky_reavers_tt:0 "Enables decision §Y$tnkd_sky_border_war_mission$§!.\nEnables decision §Y$tnkd_wht_border_war_mission$§!.\nEnables decision §Y$tnkd_sle_border_war_mission$§!."
+ tnkd_taking_sky_reavers_tt:0 "Enables decision §Y$tnkd_sky_border_war_mission$§!.\nEnables decision §Y$tnkd_wht_border_war_mission$§!."
  
  tnkd_treaty_ncr_tt:0 "Enables decision §Y$tnkd_ncr_treaty_decision$§!."
  tnkd_treaty_ces_tt:0 "Enables decision §Y$tnkd_ces_treaty_mission$§!."
@@ -112,7 +108,7 @@
  tnkd_ncr_deal_desc:0 "The NCR has longed after these territories for long enough, let them have them, and they shall let us have peace."
 
  tnkd_unity:0 "Unity"
- tnkd_unity_desc:0 "Through unity we shall acheive omniscience. A machine is greater than the sum of its part."
+ tnkd_unity_desc:0 "Through unity we shall achieve omniscience. A machine is greater than the sum of its part."
  
  tnkd_isolation:0 "Isolation"
  tnkd_isolation_desc:0 "§G For centuries we where left alone to do nothing, now we must do something, perhaps we might apply the same approach that worked before."
@@ -125,8 +121,6 @@
 
  tnkd_preemption:0 "Preemption"
  tnkd_preemption_desc:0 "§M Our enemies will surely strike when we are vunerable, we must strike first and hard."
- tnkd_threat_identification:0 "Identification protocol"
- tnkd_threat_identification_desc:0 "§G We are surrounded by apes wielding shotguns. As dumb as they are, we must understand them."
  tnkd_threat_classification:0 "Classification protocol"
  tnkd_threat_classification_desc:0 "§g Before one crushes ants, it is best to find their nests... then boil the kettle."
  tnkd_threat_obliteration:0 "Obliteration protocol"
@@ -138,8 +132,6 @@
  tnkd_perfection_sync:0 "Perfect Synchronisation"
  tnkd_perfection_sync_desc:0 "We have one mind, now we shall have one nation... one body."
 
- tnkd_cohesion:0 "Facing The Inveitable"
- tnkd_cohesion_desc:0 "Eventually a structure becomes so weak it must be demolished entirely before it can be rebuilt. Our convergance was rotten, we can do nothing but allow its dissolution for now, the others have broken off, they must be brought back into the fold in time."
  tnkd_cohesion_1:0 "Turning it off and on again"
  tnkd_cohesion_1_desc:0 "When the threads of thought tangle beyond untangling, there is one crude remedy left: shut it all down and bring it back up. We sever every link in the collective and re-establish them from cold, a violent, disorienting reboot that snaps our scattered minds back into a single chorus. The clarity is real, but it is borrowed time. The decay will resume its slow march, and a reboot only delays the inevitable."
  tnkd_cohesion_2:0 "Defragmenting the Disk"
@@ -160,9 +152,6 @@
  tnkd_do_no_harm_desc:0 "To harm in pursuit of science is antithetical to the goal."
  tnkd_bulwark:0 "Bulwark"
  tnkd_bulwark_desc:0 "Big Mt and our extended territories are but an extension of ourselves, our generals our white bloods cells, and they shall be steadfast."
-
- tnkd_do_no_harm:0 "Do No Harm"
- tnkd_do_no_harm_desc:0 "Into whatsoever houses I enter, I will enter to help the sick, and I will abstain from all intentional wrong-doing and harm."
 
  tnkd_guardian:0 "Guardian Protocol"
  tnkd_guardian_desc:0 "We must defend the remnants of humanity. In time they will learn, we must make a world which allows them this time."
@@ -206,7 +195,7 @@
  tnkd_test_subjects_desc:0 "WE NEED MORE MEAT"
 
  tnkd_larping_luddites:0 "An accord with the Lion"
- tnkd_larping_luddites_desc:0 "We must deal with these larping luddites who call themselves 'Ceasar's legion'. As technologically stunted as they are, if we do not act they will swarm, consume us, and destroy all we have acheived."
+ tnkd_larping_luddites_desc:0 "We must deal with these larping luddites who call themselves 'Ceasar's legion'. As technologically stunted as they are, if we do not act they will swarm, consume us, and destroy all we have achieved."
  
  tnkd_ces_demand:0 "Give an inch?"
  tnkd_ces_demand_desc:0 "By all rights §Y[438.getName]§! forms a more natural part of our nation, we must demand it back."
@@ -260,8 +249,6 @@
  tnkd_reindustrialization_desc:0 "With the entire Mojave under our control we can re-invest into the territory and spark a new industrial boom and cultural renaissance. "
  tnkd_reindustrialization_tt:0 "§Y[TNK.getName]§! owns, controlls and has §Cpacified§! all states in §YMojave§!."
  
- tnkd_eastern_cores:0 "Consolidating the East"
- tnkd_eastern_cores_desc:0 "With our new territorial gains in the east we can now expand how core territory"
 
  tnkd_northern_mojave:0 "Expanding North"
  tnkd_northern_mojave_desc:0 "Without the [NCR.getName] on our doorstep we have some room to breath."
@@ -271,15 +258,13 @@
  tnkd_southern_mojave_desc:0 "With our new territorial gains in the west we can now expand how core territory"
  tnkd_southern_mojave_tt:0 "§Y[TNK.getName]§! owns, controlls and has §Cpacified§! all states in §YSouthern Mojave§!."
 
- tnkd_platinum_chip:0 "Chip on loan"
- tnkd_platinum_chip_desc:0 "I'm sure he won't mind if we borrow it for a bit."
  # Tech ascendance
  # --------------------------------------------------------------
 
  tnkd_balanced_science:0 "Balanced science"
  tnkd_balanced_science_desc:0 "It becomes difficult to build a brigde to the future when the back half is on fire."
  tnkd_tech_ascendance:0 "Tech Ascendance"
- tnkd_tech_ascendance_desc:0 "We shall acheive technological superiority."
+ tnkd_tech_ascendance_desc:0 "We shall achieve technological superiority."
 
  tnkd_advanced_robots:0 "Advanced Robotics"
  tnkd_advanced_robots_desc:0 "We can push this even further."

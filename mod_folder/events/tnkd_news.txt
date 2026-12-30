@@ -1,0 +1,419 @@
+# News events for the Think Tank's major story beats. Own namespace so the IDs can never
+# collide with OWB's nf_tnk events. Fired with news_event from the focus / decision named
+# in each comment; every country sees them, with an option text per involved tag.
+add_namespace = tnkd_news
+
+news_event = { # The Think Tank leaves the Big Empty (tnk_leaving_the_big_empty)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.1" }
+	id = tnkd_news.1
+	title = tnkd_news.1.t
+	desc = tnkd_news.1.d
+	picture = GFX_event_big_mt_the_dome
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.1.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.1.b
+		trigger = { tag = NCR }
+	}
+	option = {
+		name = tnkd_news.1.c
+		trigger = { tag = CES }
+	}
+	option = {
+		name = tnkd_news.1.e
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = NCR
+				tag = CES
+			}
+		}
+	}
+}
+
+news_event = { # TNK sides with the NCR (tnkd_siding_with_ncr)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.2" }
+	id = tnkd_news.2
+	title = tnkd_news.2.t
+	desc = tnkd_news.2.d
+	picture = GFX_event_NCR_caravan
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.2.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.2.b
+		trigger = { tag = NCR }
+	}
+	option = {
+		name = tnkd_news.2.c
+		trigger = { tag = CES }
+	}
+	option = {
+		name = tnkd_news.2.e
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = NCR
+				tag = CES
+			}
+		}
+	}
+}
+
+news_event = { # TNK sides with the Legion (tnkd_siding_with_ces)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.3" }
+	id = tnkd_news.3
+	title = tnkd_news.3.t
+	desc = tnkd_news.3.d
+	picture = GFX_event_CES_camp_2
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.3.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.3.b
+		trigger = { tag = CES }
+	}
+	option = {
+		name = tnkd_news.3.c
+		trigger = { tag = NCR }
+	}
+	option = {
+		name = tnkd_news.3.e
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = CES
+				tag = NCR
+			}
+		}
+	}
+}
+
+news_event = { # Treaty of Nipton (tnkd_ncr_treaty_decision)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.4" }
+	id = tnkd_news.4
+	title = tnkd_news.4.t
+	desc = tnkd_news.4.d
+	picture = GFX_event_MOJ_ncr_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.4.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.4.b
+		trigger = { tag = NCR }
+	}
+	option = {
+		name = tnkd_news.4.c
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = NCR
+			}
+		}
+	}
+}
+
+news_event = { # Treaty of Boulder City (tnkd_ces_treaty_mission)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.5" }
+	id = tnkd_news.5
+	title = tnkd_news.5.t
+	desc = tnkd_news.5.d
+	picture = GFX_event_boulder_city_memorial
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.5.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.5.b
+		trigger = { tag = CES }
+	}
+	option = {
+		name = tnkd_news.5.c
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = CES
+			}
+		}
+	}
+}
+
+news_event = { # Shady Sands lobotomised (tnkd_ncr_lobot_decision)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.6" }
+	id = tnkd_news.6
+	title = tnkd_news.6.t
+	desc = tnkd_news.6.d
+	picture = GFX_event_shady_sands
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.6.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.6.b
+		trigger = { tag = NCR }
+	}
+	option = {
+		name = tnkd_news.6.c
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = NCR
+			}
+		}
+	}
+}
+
+news_event = { # Flagstaff lobotomised (tnkd_ces_lobot_mission)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.7" }
+	id = tnkd_news.7
+	title = tnkd_news.7.t
+	desc = tnkd_news.7.d
+	picture = GFX_event_CES_camp_1
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.7.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.7.b
+		trigger = { tag = CES }
+	}
+	option = {
+		name = tnkd_news.7.c
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = CES
+			}
+		}
+	}
+}
+
+news_event = { # TNK joins the Brotherhood (tnkd_joining_the_brotherhood)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.8" }
+	id = tnkd_news.8
+	title = tnkd_news.8.t
+	desc = tnkd_news.8.d
+	picture = GFX_event_BOS_desert_patrol
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.8.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.8.b
+		trigger = { tag = BOS }
+	}
+	option = {
+		name = tnkd_news.8.c
+		trigger = { tag = NCR }
+	}
+	option = {
+		name = tnkd_news.8.e
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = BOS
+				tag = NCR
+			}
+		}
+	}
+}
+
+news_event = { # TNK joins Lanius (tnkd_joining_lanius)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.9" }
+	id = tnkd_news.9
+	title = tnkd_news.9.t
+	desc = tnkd_news.9.d
+	picture = GFX_event_ces_lanius_flag
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.9.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.9.b
+		trigger = { tag = LAC }
+	}
+	option = {
+		name = tnkd_news.9.c
+		trigger = { tag = CES }
+	}
+	option = {
+		name = tnkd_news.9.e
+		trigger = {
+			NOT = {
+				tag = TNK
+				tag = LAC
+				tag = CES
+			}
+		}
+	}
+}
+
+news_event = { # Mobius takes control (tnkd_mobius_convergance)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.10" }
+	id = tnkd_news.10
+	title = tnkd_news.10.t
+	desc = tnkd_news.10.d
+	picture = GFX_event_robot_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.10.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.10.b
+		trigger = {
+			NOT = {
+				tag = TNK
+			}
+		}
+	}
+}
+
+news_event = { # Clean Slate Protocol (tnkd_clean_slate)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.11" }
+	id = tnkd_news.11
+	title = tnkd_news.11.t
+	desc = tnkd_news.11.d
+	picture = GFX_event_generic_ruins_burning
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.11.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.11.b
+		trigger = {
+			NOT = {
+				tag = TNK
+			}
+		}
+	}
+}
+
+news_event = { # Genetic warfare (tnkd_dna_shattering)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.12" }
+	id = tnkd_news.12
+	title = tnkd_news.12.t
+	desc = tnkd_news.12.d
+	picture = GFX_event_generic_wasteland_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.12.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.12.b
+		trigger = {
+			NOT = {
+				tag = TNK
+			}
+		}
+	}
+}
+
+news_event = { # The G.E.V. is released (tnkd_gev)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.13" }
+	id = tnkd_news.13
+	title = tnkd_news.13.t
+	desc = tnkd_news.13.d
+	picture = GFX_event_BDT_geck
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.13.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.13.b
+		trigger = {
+			NOT = {
+				tag = TNK
+			}
+		}
+	}
+}
+
+news_event = { # The alien craft is shot down (tnkd_shoot_it_down)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.14" }
+	id = tnkd_news.14
+	title = tnkd_news.14.t
+	desc = tnkd_news.14.d
+	picture = GFX_event_generic_ufo_crash
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.14.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.14.b
+		trigger = {
+			NOT = {
+				tag = TNK
+			}
+		}
+	}
+}
+
+news_event = { # The Megafactory awakens (tnkd_megafactory_activation)
+	immediate = { log = "[GetDateText]: [Root.GetName]: event tnkd_news.15" }
+	id = tnkd_news.15
+	title = tnkd_news.15.t
+	desc = tnkd_news.15.d
+	picture = GFX_event_generic_factory_5
+
+	is_triggered_only = yes
+
+	option = {
+		name = tnkd_news.15.a
+		trigger = { tag = TNK }
+	}
+	option = {
+		name = tnkd_news.15.b
+		trigger = {
+			NOT = {
+				tag = TNK
+			}
+		}
+	}
+}

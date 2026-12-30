@@ -1286,301 +1286,48 @@ country_event = {
 	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.54" }
 	id = nf_tnk.54
 	title = nf_tnk.54.t
-	desc = nf_tnk.54.d
+	desc = { text = nf_tnk.54.d_rck trigger = { tag = RCK } }
+	desc = { text = nf_tnk.54.d_mlt trigger = { tag = MLT } }
+	desc = { text = nf_tnk.54.d_trl trigger = { tag = TRL } }
+	desc = { text = nf_tnk.54.d_chc trigger = { tag = CHC } }
+	desc = { text = nf_tnk.54.d_ttm trigger = { tag = TTM } }
+	desc = { text = nf_tnk.54.d_lum trigger = { tag = LUM } }
+	desc = { text = nf_tnk.54.d_sha trigger = { tag = SHA } }
+	desc = {
+		text = nf_tnk.54.d
+		trigger = {
+			NOT = { tag = RCK tag = MLT tag = TRL tag = CHC tag = TTM tag = LUM tag = SHA }
+		}
+	}
 	picture = GFX_event_big_mt_event_weird_science
 
 	is_triggered_only = yes
 
+	# Diplomatic contact from the Think Tank's Seeding Chaos branch. Accepting makes the
+	# nation a client (tnk_client): it gets the intervention spirit, a first shipment
+	# of the equipment it actually fields, and the tnkd_client_category requests.
+	# The tech uplift that used to be here is now tnk_client_tech_uplift (tier-3 focuses).
 	option = {
 		name = nf_tnk.54.a
 		ai_chance = {
-            base = 100
-        }
+			base = 85
+			modifier = { factor = 3 has_country_flag = tnk_client_reoffered }
+		}
+		set_country_flag = tnk_client
+		clr_country_flag = tnk_client_refused
 		add_ideas = tnkd_intervention
-		# Per-nation tech uplift: push the recipient one rung up their creature tech
-		# ladder; if they're already maxed out, redirect the help into general industry
-		# research instead. CHC and TTM have no creature ladder, so they get a flat
-		# research uplift sized to be roughly comparable to one rung.
-		if = {
-			limit = { tag = RCK }
-			if = {
-				limit = { has_tech = insect_beast_upgrade_tech_3 }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-			}
-			else_if = {
-				limit = { has_tech = insect_equipment_3 }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				set_technology = { insect_beast_upgrade_tech_3 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = insect_beast_upgrade_tech_2 }
-				set_technology = { insect_beast_upgrade_tech_3 = 1 }
-				set_technology = { insect_equipment_3 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = insect_equipment_2 }
-				set_technology = { insect_equipment_3 = 1 }
-				set_technology = { insect_beast_upgrade_tech_2 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = insect_beast_upgrade_tech_1 }
-				set_technology = { insect_beast_upgrade_tech_2 = 1 }
-				set_technology = { insect_equipment_2 = 1 }
-			}
-			else = {
-				set_technology = { insect_equipment_2 = 1 }
-				set_technology = { insect_beast_upgrade_tech_1 = 1 }
-			}
-		}
-		else_if = {
-			limit = { tag = MLT }
-			if = {
-				limit = { has_tech = amphibious_beast_upgrade_tech_4 }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_equipment_king }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				set_technology = { amphibious_beast_upgrade_tech_4 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_upgrade_tech_3 }
-				set_technology = { amphibious_beast_upgrade_tech_4 = 1 }
-				set_technology = { amphibious_beast_equipment_king = 1 }
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_equipment_armor }
-				set_technology = { amphibious_beast_equipment_king = 1 }
-				set_technology = { amphibious_beast_upgrade_tech_3 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_upgrade_tech_2 }
-				set_technology = { amphibious_beast_upgrade_tech_3 = 1 }
-				set_technology = { amphibious_beast_equipment_armor = 1 }
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_equipment_2 }
-				set_technology = { amphibious_beast_equipment_armor = 1 }
-				set_technology = { amphibious_beast_upgrade_tech_2 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_upgrade_tech_1 }
-				set_technology = { amphibious_beast_upgrade_tech_2 = 1 }
-				set_technology = { amphibious_beast_equipment_2 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = amphibious_beast_equipment_1 }
-				set_technology = { amphibious_beast_equipment_2 = 1 }
-				set_technology = { amphibious_beast_upgrade_tech_1 = 1 }
-			}
-			else = {
-				set_technology = { amphibious_beast_equipment_1 = 1 }
-			}
-		}
-		else_if = {
-			limit = { tag = TRL }
-			if = {
-				limit = { has_tech = burrowing_beast_upgrade_tech_4 }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_equipment_brood }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				set_technology = { burrowing_beast_upgrade_tech_4 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_upgrade_tech_3 }
-				set_technology = { burrowing_beast_upgrade_tech_4 = 1 }
-				set_technology = { burrowing_beast_equipment_brood = 1 }
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_equipment_glowing }
-				set_technology = { burrowing_beast_equipment_brood = 1 }
-				set_technology = { burrowing_beast_upgrade_tech_3 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_upgrade_tech_2 }
-				set_technology = { burrowing_beast_upgrade_tech_3 = 1 }
-				set_technology = { burrowing_beast_equipment_glowing = 1 }
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_equipment_2 }
-				set_technology = { burrowing_beast_equipment_glowing = 1 }
-				set_technology = { burrowing_beast_upgrade_tech_2 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_upgrade_tech_1 }
-				set_technology = { burrowing_beast_upgrade_tech_2 = 1 }
-				set_technology = { burrowing_beast_equipment_2 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = burrowing_beast_equipment_1 }
-				set_technology = { burrowing_beast_equipment_2 = 1 }
-				set_technology = { burrowing_beast_upgrade_tech_1 = 1 }
-			}
-			else = {
-				set_technology = { burrowing_beast_equipment_1 = 1 }
-			}
-		}
-		else_if = {
-			limit = { tag = CHC }
-			# CHC has no unique creature tech, so the Think Tank's help just lands as a
-			# straight research uplift split across infantry and industry.
-			add_tech_bonus = {
-				bonus = 0.5
-				ahead_reduction = 2
-				uses = 2
-				category = infantry_weapons_tech_category
-			}
-			add_tech_bonus = {
-				bonus = 0.5
-				ahead_reduction = 2
-				uses = 2
-				category = industry
-			}
-		}
-		else_if = {
-			limit = { tag = TTM }
-			# TTM has no unique creature tech either. Mirror the CHC bonus.
-			add_tech_bonus = {
-				bonus = 0.5
-				ahead_reduction = 2
-				uses = 2
-				category = infantry_weapons_tech_category
-			}
-			add_tech_bonus = {
-				bonus = 0.5
-				ahead_reduction = 2
-				uses = 2
-				category = industry
-			}
-		}
-		else_if = {
-			limit = { tag = LUM }
-			# Push LUM two rungs up their feral-ghoul tech line per intervention
-			# (mirroring the RCK pattern). At the top (glowing form), redirect the
-			# help into general industry research instead.
-			if = {
-				limit = { has_tech = feral_ghouls_glowing_form }
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-			}
-			else_if = {
-				limit = { has_tech = feral_ghouls_armored_form }
-				# Only one rung left — set it and add an industry top-up.
-				add_tech_bonus = {
-					bonus = 0.5
-					ahead_reduction = 2
-					uses = 2
-					category = industry
-				}
-				set_technology = { feral_ghouls_glowing_form = 1 }
-			}
-			else_if = {
-				limit = { has_tech = feral_ghouls_upgrade_2 }
-				set_technology = { feral_ghouls_armored_form = 1 }
-				set_technology = { feral_ghouls_glowing_form = 1 }
-			}
-			else_if = {
-				limit = { has_tech = feral_ghouls_intermediate_form }
-				set_technology = { feral_ghouls_upgrade_2 = 1 }
-				set_technology = { feral_ghouls_armored_form = 1 }
-			}
-			else_if = {
-				limit = { has_tech = feral_ghouls_upgrade_1 }
-				set_technology = { feral_ghouls_intermediate_form = 1 }
-				set_technology = { feral_ghouls_upgrade_2 = 1 }
-			}
-			else_if = {
-				limit = { has_tech = feral_ghouls_unlock_tech }
-				set_technology = { feral_ghouls_upgrade_1 = 1 }
-				set_technology = { feral_ghouls_intermediate_form = 1 }
-			}
-			else = {
-				set_technology = { feral_ghouls_unlock_tech = 1 }
-				set_technology = { feral_ghouls_upgrade_1 = 1 }
-			}
-		}
-		else_if = {
-			limit = { tag = SHA }
-			# SHA (Shale's Army) has no unique creature tech ladder either. Flat uplift.
-			add_tech_bonus = {
-				bonus = 0.5
-				ahead_reduction = 2
-				uses = 2
-				category = infantry_weapons_tech_category
-			}
-			add_tech_bonus = {
-				bonus = 0.5
-				ahead_reduction = 2
-				uses = 2
-				category = industry
-			}
-		}
+		tnk_client_gift_equipment_small = yes
+		custom_effect_tooltip = tnkd_client_requests_unlocked_tt
+		FROM = { country_event = { id = nf_tnk.166 days = 1 } }
 	}
 	option = {
 		name = nf_tnk.54.b
 		ai_chance = {
-            base = 0
-        }
+			base = 15
+			modifier = { factor = 0 has_country_flag = tnk_client_reoffered }
+		}
+		set_country_flag = tnk_client_refused
+		FROM = { country_event = { id = nf_tnk.167 days = 1 } }
 	}
 }
 country_event = {
@@ -3703,6 +3450,317 @@ country_event = {
 	trigger = { has_country_flag = tnk_lobotomite_council_held }
 	option = {
 		name = nf_tnk.165.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# SEEDING CHAOS diplomacy nf_tnk.166-175 (contact replies, client requests)
+# ---------------------------------------------------------------------------
+
+# Contact accepted (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.166
+	title = nf_tnk.166.t
+	desc = { text = nf_tnk.166.d_rck trigger = { FROM = { tag = RCK } } }
+	desc = { text = nf_tnk.166.d_mlt trigger = { FROM = { tag = MLT } } }
+	desc = { text = nf_tnk.166.d_trl trigger = { FROM = { tag = TRL } } }
+	desc = { text = nf_tnk.166.d_chc trigger = { FROM = { tag = CHC } } }
+	desc = { text = nf_tnk.166.d_ttm trigger = { FROM = { tag = TTM } } }
+	desc = { text = nf_tnk.166.d_lum trigger = { FROM = { tag = LUM } } }
+	desc = { text = nf_tnk.166.d_sha trigger = { FROM = { tag = SHA } } }
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.166" }
+	option = {
+		name = nf_tnk.166.a
+		custom_effect_tooltip = nf_tnk.166.a_tt
+	}
+}
+
+# Contact refused (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.167
+	title = nf_tnk.167.t
+	desc = nf_tnk.167.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.167" }
+	option = {
+		name = nf_tnk.167.a
+		trigger = { FROM = { NOT = { has_country_flag = tnk_client_reoffered } } }
+		ai_chance = { base = 70 }
+		add_political_power = -50
+		FROM = {
+			set_country_flag = tnk_client_reoffered
+			country_event = { id = nf_tnk.54 days = 30 }
+		}
+	}
+	option = {
+		name = nf_tnk.167.b
+		ai_chance = { base = 30 }
+	}
+}
+
+# Request: arms (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.168
+	title = nf_tnk.168.t
+	desc = nf_tnk.168.d
+	picture = GFX_event_generic_factory_3
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.168" }
+	option = {
+		name = nf_tnk.168.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 has_political_power < 40 }
+		}
+		add_political_power = -40
+		FROM = {
+			tnk_client_gift_equipment_small = yes
+			add_to_variable = { tnk_client_favour = 1 }
+			country_event = { id = nf_tnk.172 days = 1 }
+		}
+	}
+	option = {
+		name = nf_tnk.168.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = nf_tnk.173 days = 1 } }
+	}
+}
+
+# Request: scientists (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.169
+	title = nf_tnk.169.t
+	desc = nf_tnk.169.d
+	picture = GFX_event_clk_vault_office
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.169" }
+	option = {
+		name = nf_tnk.169.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 has_political_power < 50 }
+		}
+		add_political_power = -50
+		FROM = {
+			add_tech_bonus = {
+				bonus = 1
+				uses = 2
+				category = industry
+			}
+			add_to_variable = { tnk_client_favour = 1 }
+			country_event = { id = nf_tnk.172 days = 1 }
+		}
+	}
+	option = {
+		name = nf_tnk.169.b
+		ai_chance = { base = 50 }
+		FROM = { country_event = { id = nf_tnk.173 days = 1 } }
+	}
+}
+
+# Request: medicine and food (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.170
+	title = nf_tnk.170.t
+	desc = nf_tnk.170.d
+	picture = GFX_event_followers_medicine
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.170" }
+	option = {
+		name = nf_tnk.170.a
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0 has_political_power < 30 }
+		}
+		add_political_power = -30
+		FROM = {
+			add_manpower = 2000
+			add_stability = 0.05
+			add_to_variable = { tnk_client_favour = 1 }
+			country_event = { id = nf_tnk.172 days = 1 }
+		}
+	}
+	option = {
+		name = nf_tnk.170.b
+		ai_chance = { base = 30 }
+		FROM = { country_event = { id = nf_tnk.173 days = 1 } }
+	}
+}
+
+# Request: war aid (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.171
+	title = nf_tnk.171.t
+	desc = nf_tnk.171.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.171" }
+	option = {
+		name = nf_tnk.171.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 has_political_power < 25 }
+			modifier = { factor = 0 has_manpower < 2000 }
+		}
+		add_political_power = -25
+		add_manpower = -1000
+		FROM = {
+			add_timed_idea = {
+				idea = tnkd_client_war_aid
+				days = 180
+			}
+			add_to_variable = { tnk_client_favour = 1 }
+			country_event = { id = nf_tnk.172 days = 1 }
+		}
+	}
+	option = {
+		name = nf_tnk.171.b
+		ai_chance = { base = 50 }
+		FROM = { country_event = { id = nf_tnk.173 days = 1 } }
+	}
+}
+
+# Request granted (client; FROM = TNK)
+country_event = {
+	id = nf_tnk.172
+	title = nf_tnk.172.t
+	desc = nf_tnk.172.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.172"
+		clr_country_flag = tnk_client_request_pending
+		if = {
+			limit = {
+				check_variable = { tnk_client_favour > 2 }
+				NOT = { has_country_flag = tnk_client_loyal_offered }
+			}
+			set_country_flag = tnk_client_loyal_offered
+			FROM = { country_event = { id = nf_tnk.174 days = 7 } }
+		}
+	}
+	option = {
+		name = nf_tnk.172.a
+	}
+}
+
+# Request refused (client; FROM = TNK)
+country_event = {
+	id = nf_tnk.173
+	title = nf_tnk.173.t
+	desc = nf_tnk.173.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.173"
+		clr_country_flag = tnk_client_request_pending
+	}
+	option = {
+		name = nf_tnk.173.a
+		set_country_flag = { flag = tnk_client_snubbed days = 120 value = 1 }
+		custom_effect_tooltip = nf_tnk.173.a_tt
+	}
+}
+
+# A loyal client offers something back (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.174
+	title = nf_tnk.174.t
+	desc = nf_tnk.174.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.174" }
+	option = {
+		name = nf_tnk.174.a
+		ai_chance = { base = 50 }
+		add_manpower = 2000
+		FROM = { add_manpower = -2000 }
+	}
+	option = {
+		name = nf_tnk.174.b
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 2
+			category = support_medical_tech_category
+		}
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.02 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+
+# A client's special request - something only Big Mountain could give (TNK; FROM = client)
+country_event = {
+	id = nf_tnk.175
+	title = nf_tnk.175.t
+	desc = { text = nf_tnk.175.d_rck trigger = { FROM = { tag = RCK } } }
+	desc = { text = nf_tnk.175.d_mlt trigger = { FROM = { tag = MLT } } }
+	desc = { text = nf_tnk.175.d_trl trigger = { FROM = { tag = TRL } } }
+	desc = { text = nf_tnk.175.d_chc trigger = { FROM = { tag = CHC } } }
+	desc = { text = nf_tnk.175.d_ttm trigger = { FROM = { tag = TTM } } }
+	desc = { text = nf_tnk.175.d_lum trigger = { FROM = { tag = LUM } } }
+	desc = { text = nf_tnk.175.d_sha trigger = { FROM = { tag = SHA } } }
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.175" }
+	option = {
+		name = nf_tnk.175.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 has_political_power < 75 }
+		}
+		add_political_power = -75
+		FROM = {
+			if = {
+				limit = { tag = RCK }
+				add_stability = 0.10
+				add_war_support = 0.05
+			}
+			else_if = {
+				limit = { tag = MLT }
+				add_manpower = 5000
+			}
+			else_if = {
+				limit = { tag = TRL }
+				add_manpower = 4000
+			}
+			else_if = {
+				limit = { tag = CHC }
+				add_stability = 0.15
+			}
+			else_if = {
+				limit = { tag = TTM }
+				add_research_slot = 1
+			}
+			else_if = {
+				limit = { tag = LUM }
+				add_war_support = 0.10
+				add_manpower = 3000
+			}
+			else_if = {
+				limit = { tag = SHA }
+				add_manpower = 6000
+			}
+			add_to_variable = { tnk_client_favour = 1 }
+			country_event = { id = nf_tnk.172 days = 1 }
+		}
+		if = {
+			limit = {
+				FROM = {
+					OR = { tag = TRL tag = SHA }
+				}
+			}
+			set_temp_variable = { tnk_angels_of_death_var_change = -0.03 }
+			update_tnk_angels_of_death_var = yes
+		}
+	}
+	option = {
+		name = nf_tnk.175.b
+		ai_chance = { base = 50 }
+		FROM = { country_event = { id = nf_tnk.173 days = 1 } }
 	}
 }
 

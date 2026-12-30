@@ -613,6 +613,243 @@ ideas = {
 				defense_bonus_against = -0.2
 			}
 		}
+		# ------------------------------------------------------------------
+		# Seeding Chaos: client uplift spirits (tier 2 focus adds _1, tier 3 swaps to _2).
+		# Cheaper production comes BEFORE the tier-3 tech push: higher creature tiers cost
+		# far more IC per point of attack (e.g. insect_equipment_3 is 3.6x the cost of
+		# insect_equipment_1 for <2x the attack), so an AI that always builds the newest
+		# form would otherwise field a smaller, weaker army. The _2 cost cut is sized so
+		# the client's top form is at least as IC-efficient as its starting form.
+		# ------------------------------------------------------------------
+		tnkd_rck_uplift_1 = {
+			picture = boom_bug_ranchers
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				insect_equipment = {
+					build_cost_ic = -0.35
+					soft_attack = 0.10
+					defense = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_rck_uplift_2 = {
+			picture = boom_bug_ranchers
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				insect_equipment = {
+					build_cost_ic = -0.50
+					soft_attack = 0.20
+					defense = 0.20
+					breakthrough = 0.15
+					instant = yes
+				}
+			}
+		}
+		tnkd_mlt_uplift_1 = {
+			picture = generic_mirelurk_king
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				amphibious_beast_equipment = {
+					build_cost_ic = -0.20
+					soft_attack = 0.10
+					defense = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_mlt_uplift_2 = {
+			picture = generic_mirelurk_king
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				amphibious_beast_equipment = {
+					build_cost_ic = -0.30
+					soft_attack = 0.15
+					hard_attack = 0.15
+					defense = 0.15
+					instant = yes
+				}
+			}
+		}
+		tnkd_trl_uplift_1 = {
+			picture = centralization_mutant_strike_groups
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				behemoth_equipment = {
+					build_cost_ic = -0.20
+					soft_attack = 0.10
+					instant = yes
+				}
+				infantry_equipment = {
+					soft_attack = 0.05
+					instant = yes
+				}
+			}
+		}
+		tnkd_trl_uplift_2 = {
+			picture = centralization_mutant_mutant_legions
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				behemoth_equipment = {
+					build_cost_ic = -0.30
+					soft_attack = 0.15
+					hard_attack = 0.15
+					instant = yes
+				}
+				infantry_equipment = {
+					soft_attack = 0.10
+					defense = 0.05
+					instant = yes
+				}
+			}
+		}
+		tnkd_lum_uplift_1 = {
+			picture = feral_horde_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				feral_ghoul_equipment = {
+					build_cost_ic = -0.20
+					soft_attack = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_lum_uplift_2 = {
+			picture = alert_glow
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				feral_ghoul_equipment = {
+					build_cost_ic = -0.35
+					soft_attack = 0.15
+					breakthrough = 0.15
+					instant = yes
+				}
+			}
+		}
+		tnkd_chc_uplift_1 = {
+			picture = choir_practice_spirit
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.15
+					soft_attack = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_chc_uplift_2 = {
+			picture = chc_bad_scream
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.25
+					soft_attack = 0.15
+					defense = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_ttm_uplift_1 = {
+			picture = cult_of_diana
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				combat_robot_equipment = {
+					build_cost_ic = -0.15
+					soft_attack = 0.10
+					instant = yes
+				}
+				support_robot_equipment = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+			}
+		}
+		tnkd_ttm_uplift_2 = {
+			picture = centralization_robot_legion_of_one
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				combat_robot_equipment = {
+					build_cost_ic = -0.25
+					soft_attack = 0.15
+					hard_attack = 0.15
+					instant = yes
+				}
+				support_robot_equipment = {
+					build_cost_ic = -0.25
+					defense = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_sha_uplift_1 = {
+			picture = centralization_mutant_wandering_gangs
+			allowed = { always = no }
+			removal_cost = -1
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.15
+					soft_attack = 0.10
+					instant = yes
+				}
+			}
+		}
+		tnkd_sha_uplift_2 = {
+			picture = generic_mutant_head_smashed
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.25
+					soft_attack = 0.15
+					breakthrough = 0.10
+					instant = yes
+				}
+			}
+		}
+		# Timed (180 days) - granted when the Think Tank answers a client's call for war aid.
+		tnkd_client_war_aid = {
+			picture = animated_tnk_mojave_drive_in
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				army_org_factor = 0.05
+			}
+		}
 		tnkd_veg_concessions = {
 			picture = VEG_The_House_Always_Wins
 			allowed = {

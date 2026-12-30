@@ -1219,6 +1219,386 @@ tnk_landmark_secured = {
 }
 
 
+# ===========================================================================
+# SEEDING CHAOS clients (MLT TRL CHC RCK TTM LUM SHA). Run in the client's scope.
+# ===========================================================================
+
+# Tier-3 focus: technology uplift (formerly the reward of nf_tnk.54).
+tnk_client_tech_uplift = {
+	# Per-nation tech uplift: push the recipient one rung up their creature tech
+	# ladder; if they're already maxed out, redirect the help into general industry
+	# research instead. CHC and TTM have no creature ladder, so they get a flat
+	# research uplift sized to be roughly comparable to one rung.
+	# Only reached from the tier-3 focuses, after the tier-2 spirit has cut the cost of
+	# the client's equipment, so the stronger (pricier) forms stay worth building.
+	if = {
+		limit = { tag = RCK }
+		if = {
+			limit = { has_tech = insect_beast_upgrade_tech_3 }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+		}
+		else_if = {
+			limit = { has_tech = insects_giant_tech }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			set_technology = { insect_beast_upgrade_tech_3 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = insect_beast_upgrade_tech_2 }
+			set_technology = { insect_beast_upgrade_tech_3 = 1 }
+			set_technology = { insects_giant_tech = 1 }
+		}
+		else_if = {
+			limit = { has_tech = insects_intermediate_tech }
+			set_technology = { insects_giant_tech = 1 }
+			set_technology = { insect_beast_upgrade_tech_2 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = insect_beast_upgrade_tech_1 }
+			set_technology = { insect_beast_upgrade_tech_2 = 1 }
+			set_technology = { insects_intermediate_tech = 1 }
+		}
+		else = {
+			set_technology = { insects_intermediate_tech = 1 }
+			set_technology = { insect_beast_upgrade_tech_1 = 1 }
+		}
+	}
+	else_if = {
+		limit = { tag = MLT }
+		if = {
+			limit = { has_tech = amphibious_beast_upgrade_tech_4 }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_king_form }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			set_technology = { amphibious_beast_upgrade_tech_4 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_upgrade_tech_3 }
+			set_technology = { amphibious_beast_upgrade_tech_4 = 1 }
+			set_technology = { amphibious_beast_king_form = 1 }
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_armor_form }
+			set_technology = { amphibious_beast_king_form = 1 }
+			set_technology = { amphibious_beast_upgrade_tech_3 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_upgrade_tech_2 }
+			set_technology = { amphibious_beast_upgrade_tech_3 = 1 }
+			set_technology = { amphibious_beast_armor_form = 1 }
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_intermediate_form }
+			set_technology = { amphibious_beast_armor_form = 1 }
+			set_technology = { amphibious_beast_upgrade_tech_2 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_upgrade_tech_1 }
+			set_technology = { amphibious_beast_upgrade_tech_2 = 1 }
+			set_technology = { amphibious_beast_intermediate_form = 1 }
+		}
+		else_if = {
+			limit = { has_tech = amphibious_beast_unlock_tech }
+			set_technology = { amphibious_beast_intermediate_form = 1 }
+			set_technology = { amphibious_beast_upgrade_tech_1 = 1 }
+		}
+		else = {
+			set_technology = { amphibious_beast_unlock_tech = 1 }
+		}
+	}
+	else_if = {
+		limit = { tag = TRL }
+		# The Warren fields behemoths and super mutants, not burrowing beasts: push the
+		# behemoth upgrade line (pure stat gains, no costlier equipment).
+		if = {
+			limit = { has_tech = behemoth_upgrade_tech_3 }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+		}
+		else_if = {
+			limit = { has_tech = behemoth_upgrade_tech_2 }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			set_technology = { behemoth_upgrade_tech_3 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = behemoth_upgrade_tech_1 }
+			set_technology = { behemoth_upgrade_tech_2 = 1 }
+			set_technology = { behemoth_upgrade_tech_3 = 1 }
+		}
+		else = {
+			set_technology = { super_mutant_behemoth = 1 }
+			set_technology = { behemoth_upgrade_tech_1 = 1 }
+			set_technology = { behemoth_upgrade_tech_2 = 1 }
+		}
+	}
+	else_if = {
+		limit = { tag = CHC }
+		# CHC has no unique creature tech, so the Think Tank's help just lands as a
+		# straight research uplift split across infantry and industry.
+		add_tech_bonus = {
+			bonus = 0.5
+			ahead_reduction = 2
+			uses = 2
+			category = infantry_weapons_tech_category
+		}
+		add_tech_bonus = {
+			bonus = 0.5
+			ahead_reduction = 2
+			uses = 2
+			category = industry
+		}
+	}
+	else_if = {
+		limit = { tag = TTM }
+		# TTM fields robots: put the uplift into robotics.
+		add_tech_bonus = {
+			bonus = 0.5
+			ahead_reduction = 2
+			uses = 2
+			category = robotics_tech_category
+		}
+		add_tech_bonus = {
+			bonus = 0.5
+			ahead_reduction = 2
+			uses = 2
+			category = industry
+		}
+	}
+	else_if = {
+		limit = { tag = LUM }
+		# Push LUM two rungs up their feral-ghoul tech line per intervention
+		# (mirroring the RCK pattern). At the top (glowing form), redirect the
+		# help into general industry research instead.
+		if = {
+			limit = { has_tech = feral_ghouls_glowing_form }
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+		}
+		else_if = {
+			limit = { has_tech = feral_ghouls_armored_form }
+			# Only one rung left - set it and add an industry top-up.
+			add_tech_bonus = {
+				bonus = 0.5
+				ahead_reduction = 2
+				uses = 2
+				category = industry
+			}
+			set_technology = { feral_ghouls_glowing_form = 1 }
+		}
+		else_if = {
+			limit = { has_tech = feral_ghouls_upgrade_2 }
+			set_technology = { feral_ghouls_armored_form = 1 }
+			set_technology = { feral_ghouls_glowing_form = 1 }
+		}
+		else_if = {
+			limit = { has_tech = feral_ghouls_intermediate_form }
+			set_technology = { feral_ghouls_upgrade_2 = 1 }
+			set_technology = { feral_ghouls_armored_form = 1 }
+		}
+		else_if = {
+			limit = { has_tech = feral_ghouls_upgrade_1 }
+			set_technology = { feral_ghouls_intermediate_form = 1 }
+			set_technology = { feral_ghouls_upgrade_2 = 1 }
+		}
+		else_if = {
+			limit = { has_tech = feral_ghouls_unlock_tech }
+			set_technology = { feral_ghouls_upgrade_1 = 1 }
+			set_technology = { feral_ghouls_intermediate_form = 1 }
+		}
+		else = {
+			set_technology = { feral_ghouls_unlock_tech = 1 }
+			set_technology = { feral_ghouls_upgrade_1 = 1 }
+		}
+	}
+	else_if = {
+		limit = { tag = SHA }
+		# SHA (Shale's Army) has no unique creature tech ladder either. Flat uplift.
+		add_tech_bonus = {
+			bonus = 0.5
+			ahead_reduction = 2
+			uses = 2
+			category = infantry_weapons_tech_category
+		}
+		add_tech_bonus = {
+			bonus = 0.5
+			ahead_reduction = 2
+			uses = 2
+			category = industry
+		}
+	}
+}
+
+# About two battalions of the equipment the client actually fields (contact / arms requests).
+tnk_client_gift_equipment_small = {
+	if = {
+		limit = { tag = RCK }
+		add_equipment_to_stockpile = {
+			type = insect_equipment
+			amount = 200
+		}
+	}
+	else_if = {
+		limit = { tag = MLT }
+		add_equipment_to_stockpile = {
+			type = amphibious_beast_equipment
+			amount = 50
+		}
+	}
+	else_if = {
+		limit = { tag = TRL }
+		add_equipment_to_stockpile = {
+			type = behemoth_equipment
+			amount = 25
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 200
+		}
+	}
+	else_if = {
+		limit = { tag = LUM }
+		add_equipment_to_stockpile = {
+			type = feral_ghoul_equipment
+			amount = 30
+		}
+	}
+	else_if = {
+		limit = { tag = CHC }
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 200
+		}
+	}
+	else_if = {
+		limit = { tag = TTM }
+		add_equipment_to_stockpile = {
+			type = combat_robot_equipment
+			amount = 50
+		}
+	}
+	else_if = {
+		limit = { tag = SHA }
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 200
+		}
+	}
+}
+
+# About three battalions (tier-2 focus).
+tnk_client_gift_equipment_large = {
+	if = {
+		limit = { tag = RCK }
+		add_equipment_to_stockpile = {
+			type = insect_equipment
+			amount = 300
+		}
+	}
+	else_if = {
+		limit = { tag = MLT }
+		add_equipment_to_stockpile = {
+			type = amphibious_beast_equipment
+			amount = 75
+		}
+	}
+	else_if = {
+		limit = { tag = TRL }
+		add_equipment_to_stockpile = {
+			type = behemoth_equipment
+			amount = 50
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 300
+		}
+	}
+	else_if = {
+		limit = { tag = LUM }
+		add_equipment_to_stockpile = {
+			type = feral_ghoul_equipment
+			amount = 45
+		}
+	}
+	else_if = {
+		limit = { tag = CHC }
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 300
+		}
+	}
+	else_if = {
+		limit = { tag = TTM }
+		add_equipment_to_stockpile = {
+			type = combat_robot_equipment
+			amount = 75
+		}
+	}
+	else_if = {
+		limit = { tag = SHA }
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 300
+		}
+	}
+}
 # Inserts a blank line in a tooltip, e.g. between effects in a focus completion_reward. Use as: newline = yes
 newline = {
 	custom_effect_tooltip = tnkd_newline_tt

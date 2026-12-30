@@ -12,7 +12,7 @@ focus_tree = {
 		id = tnk_leaving_the_big_empty
 		icon = GFX_goal_MOJ_the_big_empty
 		cost = 7
-		x = 23
+		x = 25
 		y = 0
 
 		completion_reward = {
@@ -4826,6 +4826,7 @@ focus_tree = {
 		id = tnkd_tech_ascendance
 		icon = GFX_goal_pal_access_the_terminals
 		cost = 30
+		x = 2
 		y = 1
 		prerequisite = {
 			focus = tnkd_balanced_science
@@ -4855,7 +4856,7 @@ focus_tree = {
 		icon = GFX_goal_NCR_Pokersiege
 		cost = 15
 		y = 1
-		x = -4
+		x = -6
 		prerequisite = {
 			focus = tnkd_balanced_science
 		}
@@ -4865,21 +4866,313 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = tnkd_helping_shales_army
+		icon = GFX_goal_SHA_Shale
+		cost = 15
+		y = 1
+		x = -6
+		prerequisite = {
+			focus = tnkd_seeding_chaos
+		}
+		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = SHA
+			NOT = { has_war_with = SHA }
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_shales_army_tt
+			SHA = {
+				country_event = nf_tnk.54
+			}
+		}
+	}
+	focus = {
+		id = tnkd_shales_army_armouries
+		icon = GFX_goal_SHA_Behemoth
+		cost = 20
+		y = 1
+		prerequisite = {
+			focus = tnkd_helping_shales_army
+		}
+		relative_position_id = tnkd_helping_shales_army
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_sha_is_client_tt
+				SHA = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = SHA }
+		}
+		bypass = {
+			NOT = { country_exists = SHA }
+		}
+		completion_reward = {
+			SHA = {
+				add_ideas = tnkd_sha_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
+		}
+	}
+	focus = {
+		id = tnkd_shales_army_crusade
+		icon = GFX_goal_SHA_Attis_and_Shale
+		cost = 25
+		y = 1
+		prerequisite = {
+			focus = tnkd_shales_army_armouries
+		}
+		relative_position_id = tnkd_shales_army_armouries
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_sha_is_client_tt
+				SHA = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = SHA }
+		}
+		bypass = {
+			NOT = { country_exists = SHA }
+		}
+		completion_reward = {
+			SHA = {
+				swap_ideas = {
+					remove_idea = tnkd_sha_uplift_1
+					add_idea = tnkd_sha_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				add_manpower = 4000
+			}
+		}
+	}
+	focus = {
+		id = tnkd_helping_luminous
+		icon = GFX_goal_LUM_a_priest
+		cost = 15
+		y = 1
+		x = 6
+		prerequisite = {
+			focus = tnkd_seeding_chaos
+		}
+		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = LUM
+			NOT = { has_war_with = LUM }
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_luminous_tt
+			LUM = {
+				country_event = nf_tnk.54
+			}
+		}
+	}
+	focus = {
+		id = tnkd_luminous_pilgrimage
+		icon = GFX_goal_LUM_faithful_armies
+		cost = 20
+		y = 1
+		prerequisite = {
+			focus = tnkd_helping_luminous
+		}
+		relative_position_id = tnkd_helping_luminous
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_lum_is_client_tt
+				LUM = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = LUM }
+		}
+		bypass = {
+			NOT = { country_exists = LUM }
+		}
+		completion_reward = {
+			LUM = {
+				add_ideas = tnkd_lum_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
+		}
+	}
+	focus = {
+		id = tnkd_luminous_kindling
+		icon = GFX_goal_LUM_glowing_commanders
+		cost = 25
+		y = 1
+		prerequisite = {
+			focus = tnkd_luminous_pilgrimage
+		}
+		relative_position_id = tnkd_luminous_pilgrimage
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_lum_is_client_tt
+				LUM = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = LUM }
+		}
+		bypass = {
+			NOT = { country_exists = LUM }
+		}
+		completion_reward = {
+			LUM = {
+				swap_ideas = {
+					remove_idea = tnkd_lum_uplift_1
+					add_idea = tnkd_lum_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				add_war_support = 0.10
+				add_manpower = 2000
+			}
+		}
+	}
+	focus = {
+		id = tnkd_helping_roach
+		icon = GFX_goal_roach_random_1
+		cost = 15
+		y = 1
+		x = -4
+		prerequisite = {
+			focus = tnkd_seeding_chaos
+		}
+		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = RCK
+			NOT = { has_war_with = RCK }
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_roach_tt
+			RCK = {
+				country_event = nf_tnk.54
+			}
+		}
+	}
+	focus = {
+		id = tnkd_roach_hatcheries
+		icon = GFX_goal_roach_riding
+		cost = 20
+		y = 1
+		prerequisite = {
+			focus = tnkd_helping_roach
+		}
+		relative_position_id = tnkd_helping_roach
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_rck_is_client_tt
+				RCK = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = RCK }
+		}
+		bypass = {
+			NOT = { country_exists = RCK }
+		}
+		completion_reward = {
+			RCK = {
+				add_ideas = tnkd_rck_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
+		}
+	}
+	focus = {
+		id = tnkd_roach_swarm
+		icon = GFX_goal_roach_king_2
+		cost = 25
+		y = 1
+		prerequisite = {
+			focus = tnkd_roach_hatcheries
+		}
+		relative_position_id = tnkd_roach_hatcheries
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_rck_is_client_tt
+				RCK = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = RCK }
+		}
+		bypass = {
+			NOT = { country_exists = RCK }
+		}
+		completion_reward = {
+			RCK = {
+				swap_ideas = {
+					remove_idea = tnkd_rck_uplift_1
+					add_idea = tnkd_rck_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				add_manpower = 3000
+			}
+		}
+	}
+	focus = {
 		id = tnkd_helping_mirelurks
 		icon = GFX_goal_mlt_mlyeh
 		cost = 15
 		y = 1
-		x = -1
+		x = -2
 		prerequisite = {
 			focus = tnkd_seeding_chaos
 		}
 		mutually_exclusive = { focus = tnkd_helping_warren }
 		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = MLT
+			NOT = { has_war_with = MLT }
+		}
 		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_mirelurks_tt
 			MLT = {
 				country_event = nf_tnk.54
 			}
-			custom_effect_tooltip = tnkd_helping_mirelurks_tt
+		}
+	}
+	focus = {
+		id = tnkd_mirelurks_spawning_pools
+		icon = GFX_goal_generic_creature_mirelurk
+		cost = 20
+		y = 1
+		prerequisite = {
+			focus = tnkd_helping_mirelurks
+		}
+		relative_position_id = tnkd_helping_mirelurks
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_mlt_is_client_tt
+				MLT = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = MLT }
+		}
+		bypass = {
+			NOT = { country_exists = MLT }
+		}
+		completion_reward = {
+			MLT = {
+				add_ideas = tnkd_mlt_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
+		}
+	}
+	focus = {
+		id = tnkd_mirelurks_king
+		icon = GFX_goal_eur_mirelurk
+		cost = 25
+		y = 1
+		prerequisite = {
+			focus = tnkd_mirelurks_spawning_pools
+		}
+		relative_position_id = tnkd_mirelurks_spawning_pools
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_mlt_is_client_tt
+				MLT = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = MLT }
+		}
+		bypass = {
+			NOT = { country_exists = MLT }
+		}
+		completion_reward = {
+			MLT = {
+				swap_ideas = {
+					remove_idea = tnkd_mlt_uplift_1
+					add_idea = tnkd_mlt_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				add_manpower = 4000
+			}
 		}
 	}
 	focus = {
@@ -4887,101 +5180,239 @@ focus_tree = {
 		icon = GFX_goal_NEW_stirring_giants
 		cost = 15
 		y = 1
-		x = 1
+		x = 0
 		prerequisite = {
 			focus = tnkd_seeding_chaos
 		}
 		mutually_exclusive = { focus = tnkd_helping_mirelurks }
 		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = TRL
+			NOT = { has_war_with = TRL }
+		}
 		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_warren_tt
 			TRL = {
 				country_event = nf_tnk.54
 			}
-			custom_effect_tooltip = tnkd_helping_warren_tt
+		}
+	}
+	focus = {
+		id = tnkd_warren_feeding
+		icon = GFX_goal_behemoth_green
+		cost = 20
+		y = 1
+		prerequisite = {
+			focus = tnkd_helping_warren
+		}
+		relative_position_id = tnkd_helping_warren
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_trl_is_client_tt
+				TRL = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = TRL }
+		}
+		bypass = {
+			NOT = { country_exists = TRL }
+		}
+		completion_reward = {
+			TRL = {
+				add_ideas = tnkd_trl_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
+		}
+	}
+	focus = {
+		id = tnkd_warren_fev
+		icon = GFX_goal_behemoth
+		cost = 25
+		y = 1
+		prerequisite = {
+			focus = tnkd_warren_feeding
+		}
+		relative_position_id = tnkd_warren_feeding
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_trl_is_client_tt
+				TRL = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = TRL }
+		}
+		bypass = {
+			NOT = { country_exists = TRL }
+		}
+		completion_reward = {
+			TRL = {
+				swap_ideas = {
+					remove_idea = tnkd_trl_uplift_1
+					add_idea = tnkd_trl_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				add_manpower = 3000
+			}
 		}
 	}
 	focus = {
 		id = tnkd_helping_choir
 		icon = GFX_goal_generic_psyker
 		cost = 15
-		y = 2
+		y = 1
+		x = 4
 		prerequisite = {
 			focus = tnkd_seeding_chaos
 		}
 		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = CHC
+			NOT = { has_war_with = CHC }
+		}
 		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_choir_tt
 			CHC = {
 				country_event = nf_tnk.54
 			}
-			custom_effect_tooltip = tnkd_helping_choir_tt
 		}
 	}
 	focus = {
-		id = tnkd_helping_roach
-		icon = GFX_goal_roach_random_1
-		cost = 15
-		y = 2
-		x = -2
+		id = tnkd_choir_arming
+		icon = GFX_goal_CHC_the_art_of_mutual_defense
+		cost = 20
+		y = 1
 		prerequisite = {
-			focus = tnkd_seeding_chaos
+			focus = tnkd_helping_choir
 		}
-		relative_position_id = tnkd_seeding_chaos
-		completion_reward = {
-			RCK = {
-				country_event = nf_tnk.54
+		relative_position_id = tnkd_helping_choir
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_chc_is_client_tt
+				CHC = { has_country_flag = tnk_client }
 			}
-			custom_effect_tooltip = tnkd_helping_roach_tt
+			NOT = { has_war_with = CHC }
+		}
+		bypass = {
+			NOT = { country_exists = CHC }
+		}
+		completion_reward = {
+			CHC = {
+				add_ideas = tnkd_chc_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
+		}
+	}
+	focus = {
+		id = tnkd_choir_static
+		icon = GFX_goal_CHC_a_duet_of_steel
+		cost = 25
+		y = 1
+		prerequisite = {
+			focus = tnkd_choir_arming
+		}
+		relative_position_id = tnkd_choir_arming
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_chc_is_client_tt
+				CHC = { has_country_flag = tnk_client }
+			}
+			NOT = { has_war_with = CHC }
+		}
+		bypass = {
+			NOT = { country_exists = CHC }
+		}
+		completion_reward = {
+			CHC = {
+				swap_ideas = {
+					remove_idea = tnkd_chc_uplift_1
+					add_idea = tnkd_chc_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				add_war_support = 0.10
+				add_stability = 0.05
+			}
 		}
 	}
 	focus = {
 		id = tnkd_helping_diana
 		icon = GFX_goal_TTM_Diana_Angry
 		cost = 15
-		y = 2
+		y = 1
 		x = 2
 		prerequisite = {
 			focus = tnkd_seeding_chaos
 		}
 		relative_position_id = tnkd_seeding_chaos
+		available = {
+			country_exists = TTM
+			NOT = { has_war_with = TTM }
+		}
 		completion_reward = {
+			custom_effect_tooltip = tnkd_helping_diana_tt
 			TTM = {
 				country_event = nf_tnk.54
 			}
-			custom_effect_tooltip = tnkd_helping_diana_tt
 		}
 	}
 	focus = {
-		id = tnkd_helping_luminous
-		icon = GFX_goal_LUM_a_priest
-		cost = 15
-		y = 3
-		x = -1
+		id = tnkd_diana_spare_parts
+		icon = GFX_goal_TTM_2
+		cost = 20
+		y = 1
 		prerequisite = {
-			focus = tnkd_seeding_chaos
+			focus = tnkd_helping_diana
 		}
-		relative_position_id = tnkd_seeding_chaos
-		completion_reward = {
-			LUM = {
-				country_event = nf_tnk.54
+		relative_position_id = tnkd_helping_diana
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_ttm_is_client_tt
+				TTM = { has_country_flag = tnk_client }
 			}
-			custom_effect_tooltip = tnkd_helping_luminous_tt
+			NOT = { has_war_with = TTM }
+		}
+		bypass = {
+			NOT = { country_exists = TTM }
+		}
+		completion_reward = {
+			TTM = {
+				add_ideas = tnkd_ttm_uplift_1
+				tnk_client_gift_equipment_large = yes
+			}
 		}
 	}
 	focus = {
-		id = tnkd_helping_shales_army
-		icon = GFX_goal_SHA_Shale
-		cost = 15
-		y = 3
-		x = 1
+		id = tnkd_diana_machines
+		icon = GFX_goal_TTM_Daughters_Of_Diana
+		cost = 25
+		y = 1
 		prerequisite = {
-			focus = tnkd_seeding_chaos
+			focus = tnkd_diana_spare_parts
 		}
-		relative_position_id = tnkd_seeding_chaos
-		completion_reward = {
-			SHA = {
-				country_event = nf_tnk.54
+		relative_position_id = tnkd_diana_spare_parts
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = tnkd_ttm_is_client_tt
+				TTM = { has_country_flag = tnk_client }
 			}
-			custom_effect_tooltip = tnkd_helping_shales_army_tt
+			NOT = { has_war_with = TTM }
+		}
+		bypass = {
+			NOT = { country_exists = TTM }
+		}
+		completion_reward = {
+			TTM = {
+				swap_ideas = {
+					remove_idea = tnkd_ttm_uplift_1
+					add_idea = tnkd_ttm_uplift_2
+				}
+				tnk_client_tech_uplift = yes
+				capital_scope = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
 		}
 	}
 	focus = {
@@ -4989,7 +5420,7 @@ focus_tree = {
 		icon = GFX_goal_BDT_geck_corrupted
 		cost = 30
 		y = 1
-		x = 4
+		x = 6
 		relative_position_id = tnkd_balanced_science
 		prerequisite = {
 			focus = tnkd_balanced_science

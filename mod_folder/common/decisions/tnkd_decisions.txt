@@ -3333,3 +3333,133 @@ tnkd_revitalization_category = {
         }
     }
 }
+
+tnkd_client_category = {
+    # --------------------------------------------------------------------------
+    # Seeding Chaos clients (MLT TRL CHC RCK TTM LUM SHA): once a nation accepts the
+    # Think Tank's contact (nf_tnk.54) it can ask Big Mountain for help beyond the
+    # focus rewards. Each request fires an event for TNK (nf_tnk.168-171, .175);
+    # TNK pays for what it grants. Replies: nf_tnk.172 (granted) / .173 (refused,
+    # 120-day cooldown). Three granted requests -> nf_tnk.174 (the client offers
+    # something back).
+    # --------------------------------------------------------------------------
+    tnkd_client_request_arms = {
+        icon = generic_army_support
+        allowed = {
+            OR = { original_tag = MLT original_tag = TRL original_tag = CHC original_tag = RCK original_tag = TTM original_tag = LUM original_tag = SHA }
+        }
+        visible = { has_country_flag = tnk_client }
+        available = {
+            country_exists = TNK
+            NOT = { has_war_with = TNK }
+            NOT = { has_country_flag = tnk_client_request_pending }
+            NOT = { has_country_flag = tnk_client_snubbed }
+        }
+        cost = 25
+        days_re_enable = 180
+        ai_will_do = {
+            base = 10
+            modifier = { factor = 3 has_war = yes }
+        }
+        complete_effect = {
+            set_country_flag = { flag = tnk_client_request_pending days = 30 value = 1 }
+            custom_effect_tooltip = tnkd_client_request_sent_tt
+            TNK = { country_event = { id = nf_tnk.168 days = 1 } }
+        }
+    }
+    tnkd_client_request_scientists = {
+        icon = generic_research
+        allowed = {
+            OR = { original_tag = MLT original_tag = TRL original_tag = CHC original_tag = RCK original_tag = TTM original_tag = LUM original_tag = SHA }
+        }
+        visible = { has_country_flag = tnk_client }
+        available = {
+            country_exists = TNK
+            NOT = { has_war_with = TNK }
+            NOT = { has_country_flag = tnk_client_request_pending }
+            NOT = { has_country_flag = tnk_client_snubbed }
+        }
+        cost = 35
+        days_re_enable = 240
+        ai_will_do = { base = 5 }
+        complete_effect = {
+            set_country_flag = { flag = tnk_client_request_pending days = 30 value = 1 }
+            custom_effect_tooltip = tnkd_client_request_sent_tt
+            TNK = { country_event = { id = nf_tnk.169 days = 1 } }
+        }
+    }
+    tnkd_client_request_medicine = {
+        icon = generic_civil_support
+        allowed = {
+            OR = { original_tag = MLT original_tag = TRL original_tag = CHC original_tag = RCK original_tag = TTM original_tag = LUM original_tag = SHA }
+        }
+        visible = { has_country_flag = tnk_client }
+        available = {
+            country_exists = TNK
+            NOT = { has_war_with = TNK }
+            NOT = { has_country_flag = tnk_client_request_pending }
+            NOT = { has_country_flag = tnk_client_snubbed }
+        }
+        cost = 25
+        days_re_enable = 180
+        ai_will_do = {
+            base = 5
+            modifier = { factor = 3 has_stability < 0.4 }
+        }
+        complete_effect = {
+            set_country_flag = { flag = tnk_client_request_pending days = 30 value = 1 }
+            custom_effect_tooltip = tnkd_client_request_sent_tt
+            TNK = { country_event = { id = nf_tnk.170 days = 1 } }
+        }
+    }
+    tnkd_client_request_war_aid = {
+        icon = generic_tank
+        allowed = {
+            OR = { original_tag = MLT original_tag = TRL original_tag = CHC original_tag = RCK original_tag = TTM original_tag = LUM original_tag = SHA }
+        }
+        visible = {
+            has_country_flag = tnk_client
+            has_war = yes
+        }
+        available = {
+            country_exists = TNK
+            NOT = { has_war_with = TNK }
+            NOT = { has_idea = tnkd_client_war_aid }
+            NOT = { has_country_flag = tnk_client_request_pending }
+            NOT = { has_country_flag = tnk_client_snubbed }
+        }
+        cost = 50
+        days_re_enable = 180
+        ai_will_do = { base = 15 }
+        complete_effect = {
+            set_country_flag = { flag = tnk_client_request_pending days = 30 value = 1 }
+            custom_effect_tooltip = tnkd_client_request_sent_tt
+            TNK = { country_event = { id = nf_tnk.171 days = 1 } }
+        }
+    }
+    tnkd_client_special_request = {
+        icon = generic_nationalism
+        allowed = {
+            OR = { original_tag = MLT original_tag = TRL original_tag = CHC original_tag = RCK original_tag = TTM original_tag = LUM original_tag = SHA }
+        }
+        visible = { has_country_flag = tnk_client }
+        available = {
+            country_exists = TNK
+            NOT = { has_war_with = TNK }
+            custom_trigger_tooltip = {
+                tooltip = tnkd_client_favour_1_tt
+                check_variable = { tnk_client_favour > 0 }
+            }
+            NOT = { has_country_flag = tnk_client_request_pending }
+            NOT = { has_country_flag = tnk_client_snubbed }
+        }
+        cost = 75
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_country_flag = { flag = tnk_client_request_pending days = 30 value = 1 }
+            custom_effect_tooltip = tnkd_client_request_sent_tt
+            TNK = { country_event = { id = nf_tnk.175 days = 1 } }
+        }
+    }
+}

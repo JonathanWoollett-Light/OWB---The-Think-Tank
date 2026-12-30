@@ -72,3 +72,21 @@ tnkd_xenotech_category = {
 	}
 	priority = 900
 }
+
+tnkd_client_category = {
+	allowed = {
+		OR = {
+			original_tag = MLT
+			original_tag = TRL
+			original_tag = CHC
+			original_tag = RCK
+			original_tag = TTM
+			original_tag = LUM
+			original_tag = SHA
+		}
+	}
+	visible = {
+		has_country_flag = tnk_client
+	}
+	priority = 900
+}

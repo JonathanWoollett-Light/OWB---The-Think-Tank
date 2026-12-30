@@ -731,18 +731,9 @@ country_event = {
 
 	option = {
 		name = nf_tnk.91.a
-		# Inline create_field_marshal because recruit_character is only valid in
-		# history files (HOI4 warns and silently no-ops in event scopes).
-		create_field_marshal = {
-			name = "K'tarr the Awoken"
-			portrait_path = "gfx/leaders/UFO/portrait_zetan.dds"
-			traits = { old_guard organizer career_officer infantry_leader trickster }
-			skill = 5
-			attack_skill = 6
-			defense_skill = 6
-			planning_skill = 6
-			logistics_skill = 5
-		}
+		# TNK_zetan_visitor is defined in common/characters/TNK.txt with its traits and
+		# large + small portraits (create_field_marshal can't build a small portrait).
+		tnk_recruit_zetan_visitor = yes
 	}
 }
 country_event = {

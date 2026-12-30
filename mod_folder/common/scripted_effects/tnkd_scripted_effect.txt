@@ -98,5 +98,14 @@ update_tnk_decohesion_org_var = {
 }
 # Inserts a blank line in a tooltip, e.g. between effects in a focus completion_reward. Use as: newline = yes
 newline = {
-	custom_effect_tooltip = newline_tt
+}
+# recruit_character is only accepted in common/ and history files (the game warns when it
+# appears in events), so events call these wrappers instead.
+tnk_recruit_starting_generals = {
+	recruit_character = TNK_klein_beta
+	recruit_character = TNK_sigma_7
+	recruit_character = TNK_mu_12
+}
+tnk_recruit_zetan_visitor = {
+	recruit_character = TNK_zetan_visitor
 }

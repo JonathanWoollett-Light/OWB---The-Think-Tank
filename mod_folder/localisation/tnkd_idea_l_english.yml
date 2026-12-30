@@ -21,6 +21,9 @@
  tnkd_ces_reparations_desc:0 "Industrial spoils extracted from a defeated §Y[CES.getName]§!. Decays after a year unless pressed for more."
 
  TNK_ZETAN_VISITOR_NAME:0 "K'tarr the Awoken"
+ TNK_KLEIN_BETA_NAME:0 "Klein-Beta"
+ TNK_SIGMA_7_NAME:0 "Sigma-7"
+ TNK_MU_12_NAME:0 "Mu-12"
 
  tnkd_quirky_science:0 "Quirky science"
  tnkd_quirky_science_desc:0 "Industry? Hammers are boring, space is cool."

@@ -188,6 +188,9 @@ set_country_flag = no_generic_manufacturer # This flag is currently disabled and
 set_country_flag = robot_doctrine_ai
 
 recruit_character = TNK_the_think_tank
+recruit_character = TNK_mobius_leader
+recruit_character = TNK_elijah_leader
+recruit_character = TNK_wastelander_leader
 recruit_character = TNK_klein
 recruit_character = TNK_8
 recruit_character = TNK_0
@@ -209,36 +212,9 @@ recruit_character = TNK_stealth_suit
 # already shipped with the mod. Flag is set so the mid-game spawn event (nf_mojave_
 # brotherhood.27) won't double-create them if both paths run.
 set_country_flag = tnkd_generals_created
-create_field_marshal = {
-	name = "Klein-Beta"
-	portrait_path = "gfx/leaders/TNK/portrait_tnk_generic_1.dds"
-	traits = {}
-	skill = 3
-	attack_skill = 3
-	defense_skill = 2
-	planning_skill = 3
-	logistics_skill = 2
-}
-create_corps_commander = {
-	name = "Sigma-7"
-	portrait_path = "gfx/leaders/TNK/portrait_tnk_generic_2.dds"
-	traits = {}
-	skill = 2
-	attack_skill = 2
-	defense_skill = 3
-	planning_skill = 2
-	logistics_skill = 1
-}
-create_corps_commander = {
-	name = "Mu-12"
-	portrait_path = "gfx/leaders/TNK/portrait_tnk_generic_1.dds"
-	traits = {}
-	skill = 2
-	attack_skill = 3
-	defense_skill = 2
-	planning_skill = 1
-	logistics_skill = 2
-}
+recruit_character = TNK_klein_beta
+recruit_character = TNK_sigma_7
+recruit_character = TNK_mu_12
 
 set_variable = { science = 10000 }
 

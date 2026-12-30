@@ -45,6 +45,9 @@ All content lives under `mod_folder/`.
 | `mod_folder/common/ideas/tnkd_tnk_ideas.txt` | Ideas |
 | `mod_folder/common/on_actions/tnkd_on_actions.txt` | Polled triggers (e.g. fire `nf_tnk.62` when `MOJ` ceases to exist) |
 | `mod_folder/events/tnkd.txt` | Events (`nf_tnk.*`) |
+| `mod_folder/events/tnkd_news.txt` | News events (`tnkd_news.*`, own namespace) |
+| `mod_folder/common/game_rules/tnkd_game_rules.txt` | `TNK_ai_behavior` game rule |
+| `mod_folder/common/ai_strategy_plans/TNK.txt` | One AI plan per `TNK_ai_behavior` option |
 | `mod_folder/interface/tnkd_ideas.gfx` | `spriteType` definitions for idea / modifier icons |
 | `mod_folder/localisation/tnkd_*_l_english.yml` | English localisation |
 
@@ -154,11 +157,97 @@ tnk_decohesion_stability_var_tt:0 "Modifies §HStability§! for §Y$tnk_decohesi
 | Idea / modifier sprite | `GFX_idea_tnkd_<name>` | `GFX_idea_tnkd_fractured_mind` |
 | Events | `nf_tnk.<n>` | `nf_tnk.33` |
 
+
+## The Great Rebuilding (construction minigame)
+
+A time-limited mechanic started by `tnkd_reindustrialization` and played in
+`tnkd_revitalization_category`. All logic is the `tnk_rebuild_*` block in
+`tnkd_scripted_effect.txt` (read its header comment first):
+
+- `tnk_rebuild_monthly` (from `on_monthly_TNK`) reads the `total_constructed_*` country
+  variables to see what the player built, then advances specialization, workload, fatigue,
+  logistics, progress, milestones (`nf_tnk.100`-`.102`), endings (`.112`/`.113`) and random
+  events (`tnk_rebuild_random_event`).
+- `tnk_rebuild_refresh` recomputes every derived value (modifier magnitudes, GUI `_pct` bars)
+  without advancing time; every `update_tnk_rebuild_*` effect calls it.
+- Buildings created by script must be wrapped in `tnk_rebuild_snapshot` / `tnk_rebuild_exclude`
+  so they do not count as player construction.
+- Status GUI: `common/scripted_guis/tnkd_rebuilding_gui.txt` + `interface/tnkd_rebuilding.gui`
+  / `.gfx`; status words via `common/scripted_localisation/tnkd_scripted_localisation.txt`.
+
+## AI behaviour game rule and news events
+
+- `TNK_ai_behavior` (DEFAULT / MOBIUS / NCR / LEGION / RANDOM): `on_startup` in `tnkd_on_actions.txt` turns the
+  option into a `TNK_ai_behavior_*_global_flag` (RANDOM rolls one); the `TNK_has_ai_behavior_*` scripted triggers
+  (also true for a `TNK_ai_behavior_*` country flag, for console testing) gate the plans in
+  `ai_strategy_plans/TNK.txt`. Default means "no other flag", so old saves still get a plan. The plans replace focus
+  `ai_will_do`; a new focus must be added to every plan's `ai_national_focuses`. The NCR/CES offer events
+  (`nf_tnk.50` / `.49`) never refuse an AI TNK set to that side.
+- News events (`tnkd_news.1`-`.15`) fire from a `hidden_effect` in the focus/decision named in each event's comment.
+  Every country sees them; options are picked by `tag` trigger, with a catch-all last option. Don't name an option
+  `.d` (that is the description key): letters go `a b c e ...`.
+
+## Story systems (events nf_tnk.115-165)
+
+- **New Mojave arc** (`tnkd_mojave_category`): decisions gated per arc focus, events `.115`-`.127`,
+  flavour pulse `tnk_mojave_arc_random_event`.
+- **`tnk_story_monthly`** (on_monthly_TNK): xenotech instability and breaches, Angels of Death
+  reputation thresholds, lobotomite awareness (`tnk_lobotomite_awareness_var`), and a random
+  character pulse (Decohesion personalities, Brain Drain colleagues, House/securitrons).
+- **`tnk_war_countdown_tracker`** (on_daily_TNK): detects when an NCR/CES war mission starts or is
+  extended and fires midpoint / final-month events (`.148`-`.151`).
+- **Xenotech** (`tnkd_xenotech_category`, after `tnkd_sky_4`): `tnk_xenotech_instability_var`.
+- **Endgame callbacks**: router `nf_tnk.157` sits between the retrospective (`.80`-`.82`) and the
+  epilogue `.83`; callbacks `.158`-`.165` fire only if their story flag was set. New story flags
+  meant to pay off at the end should get a callback here.
+
+## Seeding Chaos clients (focus branch under `tnkd_seeding_chaos`)
+
+- 7 nations (MLT TRL CHC RCK TTM LUM SHA), 3 focuses each: contact (`tnkd_helping_*` -> `nf_tnk.54`),
+  cost/stat spirit `tnkd_<tag>_uplift_1` + `tnk_client_gift_equipment_large`, then `_uplift_2` +
+  `tnk_client_tech_uplift`. The cost cut deliberately precedes the tech push: higher creature tiers
+  cost far more IC per attack, so a bare tech push makes the AI build a smaller army.
+- Accepting contact sets `tnk_client` on the client and unlocks `tnkd_client_category` (client-side
+  requests -> TNK events `nf_tnk.168`-`.171`, `.175`; replies `.172`/`.173`; loyalty payoff `.174`,
+  counted by `tnk_client_favour`).
+
+## Conquest ultimatums
+
+- The tribal conquest focuses under `tnkd_unity` (Sorrows/Dead Horses/Ouroboros on the left,
+  White Legs/Tar Walkers -> Sleepers on the right) need TNK or a subject to border the target, and send
+  `nf_tnk.176` instead of declaring war: submit (puppet), tribute (`tnk_tributary` flag + spirit + NAP)
+  or refuse (war). `tnk_pacified` (scripted trigger) counts subjects and tributaries as resolved.
+- Ouroboros and White Legs get two build-up focuses each before their ultimatum: a survey event for TNK
+  (`nf_tnk.180` / `.183`) and an event the target answers (`.181` / `.184`, TNK gets `.182` / `.185`). Those give
+  `tnkd_doubting_the_goddess` / `tnkd_wht_horns_broken`, which raise the AI's chance to submit or pay tribute in `.176`.
+
+## Linting (hearty)
+
+`C:\Users\DELL\Documents\hearty` (`target/release/hearty.exe`) lints HOI4 mods. Linting `mod_folder` alone
+reports everything defined in OWB as undefined, so lint OWB with the mod laid over it and hide OWB's own findings:
+1. Copy OWB's text files (`*.txt *.yml *.gfx *.gui *.mod *.asset *.csv`, skipping `gfx/ sound/ music/ map/`)
+   to a scratch `owbonly/`, and the same plus `mod_folder`'s text files on top to `merged/`.
+2. `hearty --lint --write-baseline owb.json owbonly`, then `hearty --lint --baseline owb.json merged`.
+3. Run it outside the repo: hearty creates `.hearty-cache` in the working directory.
+Don't use `--format`/`--check` (OWB isn't formatted with it). If you use `--fix`, run it on a copy and only
+apply hunks in content the mod owns. Expected leftovers: `supported_version "1.20.*"` (hearty thinks the
+latest HOI4 is 1.19.5) and 7 unused keys (`lul_*`, `tnk_0_sky_reavers*`) in OWB loc files the mod overrides,
+which only OWB's replaced focus tree used.
+
 ## HOI4 / tooling gotchas
+- A focus's `relative_position_id` must point at a focus defined **earlier in the file**, or the
+  game logs "Relative focus must be scripted before this" and mispositions it.
+- Don't put `recruit_character` directly in `events/`; the game warns. Call a scripted-effect wrapper
+  (`tnk_recruit_starting_generals`, `tnk_recruit_zetan_visitor`) instead.
+- Mission/decision IDs used with `has_active_mission` / `activate_mission` must be listed in
+  `common/synchronized_dynamic_tokens/tnkd_tokens.txt` (otherwise the game warns about MP out-of-sync errors).
 - `add_to_variable` / `subtract_from_variable` treat a missing variable as `0`, so
   `subtract_from_variable 0.02` ≡ `add_to_variable -0.02`.
 - `add_dynamic_modifier` **stacks**; guard with `NOT = { has_dynamic_modifier { … } }` if it
   can be reached more than once.
+- **Event IDs share the `nf_tnk` namespace with OWB's own `events/nf_tnk.txt`** (OWB uses
+  `nf_tnk.1`–`.27`, `.51`, `.70`). Duplicate IDs silently clobber each other, so pick new submod
+  IDs from unused numbers (currently ≥ `186`) and re-check against OWB after each OWB update.
 - **CWtools `CW266` "command … does not exist in data type None"** on localisation lines
   that use `[?variable]` or scope tags (`TNK`, `VEG`, …) are **false positives** — the static
   analyzer cannot resolve script-defined variables / scopes from a context-free loc string.

@@ -31,3 +31,37 @@ tnk_pacified = {
 		has_country_flag = tnk_tributary
 	}
 }
+
+# AI behaviour (game rule TNK_ai_behavior). The global flags are set once by on_startup in
+# tnkd_on_actions.txt; the country flags let the path be forced from the console, as in OWB.
+TNK_has_ai_behavior_mobius = {
+	is_ai = yes
+	OR = {
+		has_country_flag = TNK_ai_behavior_mobius
+		has_global_flag = TNK_ai_behavior_mobius_global_flag
+	}
+}
+
+TNK_has_ai_behavior_ncr = {
+	is_ai = yes
+	OR = {
+		has_country_flag = TNK_ai_behavior_ncr
+		has_global_flag = TNK_ai_behavior_ncr_global_flag
+	}
+}
+
+TNK_has_ai_behavior_legion = {
+	is_ai = yes
+	OR = {
+		has_country_flag = TNK_ai_behavior_legion
+		has_global_flag = TNK_ai_behavior_legion_global_flag
+	}
+}
+
+# Default is "none of the others", so saves started before the rule existed still get a plan.
+TNK_has_ai_behavior_default = {
+	is_ai = yes
+	NOT = { TNK_has_ai_behavior_mobius = yes }
+	NOT = { TNK_has_ai_behavior_ncr = yes }
+	NOT = { TNK_has_ai_behavior_legion = yes }
+}

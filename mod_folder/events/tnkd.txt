@@ -1044,6 +1044,11 @@ country_event = {
 		name = nf_tnk.49.b
 		ai_chance = {
             base = 20
+            # An AI Think Tank set to this side by the TNK_ai_behavior game rule needs the offer.
+            modifier = {
+                factor = 0
+                TNK = { TNK_has_ai_behavior_legion = yes }
+            }
         }
 		remove_ideas = tnkd_expertise
 	}
@@ -1074,6 +1079,11 @@ country_event = {
 		name = nf_tnk.50.b
 		ai_chance = {
             base = 20
+            # An AI Think Tank set to this side by the TNK_ai_behavior game rule needs the offer.
+            modifier = {
+                factor = 0
+                TNK = { TNK_has_ai_behavior_ncr = yes }
+            }
         }
 		remove_ideas = tnkd_expertise
 	}

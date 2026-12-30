@@ -1,0 +1,12 @@
+﻿l_english:
+  RULE_AI_BEHAVIOR_TNK:0 "@TNK The Think Tank"
+  RULE_AI_BEHAVIOR_TNK_DEFAULT:0 "Default"
+  RULE_AI_BEHAVIOR_TNK_DEFAULT_DESC:0 "The Think Tank reclaims the Mojave by force, stands alone against the bear and the lion, and pursues §YTrue Convergence§!."
+  RULE_AI_BEHAVIOR_TNK_MOBIUS:0 "Mobius' Will"
+  RULE_AI_BEHAVIOR_TNK_MOBIUS_DESC:0 "Mobius takes control. The Think Tank manipulates and then reconciles the Mojave, keeps to itself, and becomes the wasteland's guardian, ending with the §YG.E.V.§!."
+  RULE_AI_BEHAVIOR_TNK_NCR:0 "Ally of the Bear"
+  RULE_AI_BEHAVIOR_TNK_NCR_DESC:0 "The Think Tank sides with the §YNew California Republic§! and turns its science against the Legion."
+  RULE_AI_BEHAVIOR_TNK_LEGION:0 "Ally of the Lion"
+  RULE_AI_BEHAVIOR_TNK_LEGION_DESC:0 "The Think Tank sides with §YCaesar's Legion§! and turns its science against the Republic."
+  RULE_AI_BEHAVIOR_TNK_RANDOM:0 "Random"
+  RULE_AI_BEHAVIOR_TNK_RANDOM_DESC:0 "One of the paths above is picked at random when the game starts."

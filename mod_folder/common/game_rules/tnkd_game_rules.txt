@@ -1,0 +1,38 @@
+# Which path an AI-controlled Think Tank follows. Read once at game start by on_startup
+# (tnkd_on_actions.txt), which turns the chosen option into a TNK_ai_behavior_*_global_flag;
+# the TNK_has_ai_behavior_* scripted triggers (tnkd_triggers.txt) gate the AI strategy plans
+# in common/ai_strategy_plans/TNK.txt. Same shape as OWB's own <TAG>_ai_behavior rules.
+TNK_ai_behavior = {
+	name = "RULE_AI_BEHAVIOR_TNK"
+	group = "RULE_GROUP_AI_BEHAVIOR"
+	default = {
+		name = "DEFAULT"
+		text = "RULE_AI_BEHAVIOR_TNK_DEFAULT"
+		desc = "RULE_AI_BEHAVIOR_TNK_DEFAULT_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "MOBIUS"
+		text = "RULE_AI_BEHAVIOR_TNK_MOBIUS"
+		desc = "RULE_AI_BEHAVIOR_TNK_MOBIUS_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "NCR"
+		text = "RULE_AI_BEHAVIOR_TNK_NCR"
+		desc = "RULE_AI_BEHAVIOR_TNK_NCR_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "LEGION"
+		text = "RULE_AI_BEHAVIOR_TNK_LEGION"
+		desc = "RULE_AI_BEHAVIOR_TNK_LEGION_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "RANDOM"
+		text = "RULE_AI_BEHAVIOR_TNK_RANDOM"
+		desc = "RULE_AI_BEHAVIOR_TNK_RANDOM_DESC"
+		allow_achievements = yes
+	}
+}

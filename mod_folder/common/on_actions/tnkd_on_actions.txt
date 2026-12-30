@@ -1,4 +1,31 @@
 on_actions = {
+	# Turns the TNK_ai_behavior game rule into a global flag (read by the TNK_has_ai_behavior_*
+	# triggers that gate the AI strategy plans). RANDOM rolls one of the paths here.
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = TNK_ai_behavior option = MOBIUS } }
+				set_global_flag = TNK_ai_behavior_mobius_global_flag
+			}
+			else_if = {
+				limit = { has_game_rule = { rule = TNK_ai_behavior option = NCR } }
+				set_global_flag = TNK_ai_behavior_ncr_global_flag
+			}
+			else_if = {
+				limit = { has_game_rule = { rule = TNK_ai_behavior option = LEGION } }
+				set_global_flag = TNK_ai_behavior_legion_global_flag
+			}
+			else_if = {
+				limit = { has_game_rule = { rule = TNK_ai_behavior option = RANDOM } }
+				random_list = {
+					40 = { } # Default (no flag)
+					20 = { set_global_flag = TNK_ai_behavior_mobius_global_flag }
+					20 = { set_global_flag = TNK_ai_behavior_ncr_global_flag }
+					20 = { set_global_flag = TNK_ai_behavior_legion_global_flag }
+				}
+			}
+		}
+	}
 	# Sets up the Broken Mojave (nf_tnk.62) as soon as MOJ no longer exists — whether TNK wins
 	# the war in the Mojave or spawns at game start (by gamerule) with MOJ already gone.
 	# Fires once, guarded by the tnkd_broken_mojave_setup country flag.

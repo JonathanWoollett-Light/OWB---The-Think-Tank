@@ -6,6 +6,15 @@ on_actions = {
 	# Also syncs tnkd_war_timer_protection on TNK: present while either NCR or CES war
 	# mission is ticking down (so neither faction — nor any third party — can justify war
 	# on TNK during the countdown), removed once both missions are over.
+	# The Great Rebuilding monthly tick (tnk_rebuild_monthly), only while it runs.
+	on_monthly_TNK = {
+		effect = {
+			if = {
+				limit = { has_country_flag = tnk_rebuild_active }
+				tnk_rebuild_monthly = yes
+			}
+		}
+	}
 	on_daily_TNK = {
 		effect = {
 			if = {

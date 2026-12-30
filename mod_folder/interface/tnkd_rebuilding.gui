@@ -1,0 +1,307 @@
+guiTypes = {
+	# The Great Rebuilding status window, shown in tnkd_revitalization_category
+	# (scripted_gui = tnkd_rebuilding_gui, common/scripted_guis/tnkd_rebuilding_gui.txt).
+	containerWindowType = {
+		name = "tnkd_rebuilding_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 462 }
+
+		iconType = {
+			name = "tnkd_rb_picture"
+			position = { x = 10 y = 0 }
+			spriteType = "GFX_decision_cat_picture_megafactory"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "tnkd_rb_title"
+			position = { x = 10 y = 158 }
+			font = "hoi_24header"
+			text = "tnk_rebuild_gui_title"
+			maxWidth = 480
+			maxHeight = 30
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "tnkd_rb_panel"
+			position = { x = 10 y = 194 }
+			size = { width = 480 height = 266 }
+			background = {
+				name = "background"
+				spriteType = "GFX_mini_tooltip"
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "tnkd_rb_status"
+				position = { x = 10 y = 6 }
+				font = "hoi_18mbs"
+				text = "tnk_rebuild_gui_status"
+				maxWidth = 460
+				maxHeight = 20
+				format = center
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_status_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_progress_bar_label"
+				position = { x = 10 y = 32 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_progress_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_progress_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_progress_bar"
+				position = { x = 118 y = 36 }
+				spriteType = "GFX_tnkd_rb_bar_progress"
+				pdx_tooltip = "tnk_rebuild_gui_progress_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_progress_bar_value"
+				position = { x = 375 y = 32 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_progress_value"
+				maxWidth = 100
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_progress_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_time_bar_label"
+				position = { x = 10 y = 52 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_time_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_time_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_time_bar"
+				position = { x = 118 y = 56 }
+				spriteType = "GFX_tnkd_rb_bar_time"
+				pdx_tooltip = "tnk_rebuild_gui_time_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_time_bar_value"
+				position = { x = 375 y = 52 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_time_value"
+				maxWidth = 100
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_time_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_spec_header"
+				position = { x = 10 y = 76 }
+				font = "hoi_18mbs"
+				text = "tnk_rebuild_gui_spec_header"
+				maxWidth = 460
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_spec_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_civ_bar_label"
+				position = { x = 10 y = 98 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_civ_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_civ_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_civ_bar"
+				position = { x = 118 y = 103 }
+				spriteType = "GFX_tnkd_rb_bar_civ"
+				pdx_tooltip = "tnk_rebuild_gui_civ_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_civ_bar_value"
+				position = { x = 278 y = 98 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_civ_value"
+				maxWidth = 195
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_civ_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_mil_bar_label"
+				position = { x = 10 y = 118 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_mil_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_mil_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_mil_bar"
+				position = { x = 118 y = 123 }
+				spriteType = "GFX_tnkd_rb_bar_mil"
+				pdx_tooltip = "tnk_rebuild_gui_mil_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_mil_bar_value"
+				position = { x = 278 y = 118 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_mil_value"
+				maxWidth = 195
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_mil_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_log_bar_label"
+				position = { x = 10 y = 138 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_log_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_log_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_log_bar"
+				position = { x = 118 y = 143 }
+				spriteType = "GFX_tnkd_rb_bar_log"
+				pdx_tooltip = "tnk_rebuild_gui_log_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_log_bar_value"
+				position = { x = 278 y = 138 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_log_value"
+				maxWidth = 195
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_log_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_load_bar_label"
+				position = { x = 10 y = 162 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_load_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_load_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_load_bar"
+				position = { x = 118 y = 167 }
+				spriteType = "GFX_tnkd_rb_bar_load"
+				pdx_tooltip = "tnk_rebuild_gui_load_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_load_bar_value"
+				position = { x = 278 y = 162 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_load_value"
+				maxWidth = 195
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_load_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_fatigue_bar_label"
+				position = { x = 10 y = 182 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_fatigue_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_fatigue_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_fatigue_bar"
+				position = { x = 118 y = 187 }
+				spriteType = "GFX_tnkd_rb_bar_fatigue"
+				pdx_tooltip = "tnk_rebuild_gui_fatigue_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_fatigue_bar_value"
+				position = { x = 278 y = 182 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_fatigue_value"
+				maxWidth = 195
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_fatigue_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_supply_bar_label"
+				position = { x = 10 y = 202 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_supply_label"
+				maxWidth = 105
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_supply_tt"
+			}
+			iconType = {
+				name = "tnkd_rb_supply_bar"
+				position = { x = 118 y = 207 }
+				spriteType = "GFX_tnkd_rb_bar_supply"
+				pdx_tooltip = "tnk_rebuild_gui_supply_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_supply_bar_value"
+				position = { x = 278 y = 202 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_supply_value"
+				maxWidth = 195
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_supply_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_projects"
+				position = { x = 10 y = 224 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_projects"
+				maxWidth = 460
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_projects_tt"
+			}
+			instantTextBoxType = {
+				name = "tnkd_rb_last_month"
+				position = { x = 10 y = 242 }
+				font = "hoi_16mbs"
+				text = "tnk_rebuild_gui_last_month"
+				maxWidth = 460
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				pdx_tooltip = "tnk_rebuild_gui_last_month_tt"
+			}
+		}
+	}
+}

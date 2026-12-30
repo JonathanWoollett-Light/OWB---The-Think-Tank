@@ -246,8 +246,8 @@
  tnkd_peace_desc:0 "Silence falls.\nNow we can focus."
 
  tnkd_reindustrialization:0 "Reindustrializing the Mojave"
- tnkd_reindustrialization_desc:0 "With the entire Mojave under our control we can re-invest into the territory and spark a new industrial boom and cultural renaissance. "
- tnkd_reindustrialization_tt:0 "§Y[TNK.getName]§! owns, controlls and has §Cpacified§! all states in §YMojave§!."
+ tnkd_reindustrialization_desc:0 "With the heart of the Mojave under our control we can re-invest into the territory and spark a new industrial boom and cultural renaissance. "
+ tnkd_reindustrialization_tt:0 "Controls the core Mojave: §Y[47.GetName]§!, §Y[67.GetName]§!, §Y[137.GetName]§!, §Y[417.GetName]§!, §Y[46.GetName]§!, §Y[573.GetName]§!, §Y[552.GetName]§! and the dam at §Y[252.GetName]§!"
  
 
  tnkd_northern_mojave:0 "Expanding North"
@@ -399,3 +399,13 @@
 
  tnkd_new_era:0 "Pax Cognito"
  tnkd_new_era_desc:0 "We saw it, before it was washed away by a radstorm. Peace... we saw it, we know it, we will make it."
+
+ tnkd_mojave_megafactory:0 "The Mojave Megafactory"
+ tnkd_mojave_megafactory_desc:0 "Scattered workshops will never be enough. On the cracked runways of Nellis we shall raise a single, colossal manufactory - powered by the dam, staffed by machines, and designed by us."
+ tnkd_automated_assembly:0 "Automated Assembly Lines"
+ tnkd_automated_assembly_desc:0 "Flesh is slow, tires, and complains. Scurry robots never do. Hand the assembly lines over to the machines."
+ tnkd_mojave_economic_miracle:0 "The Mojave Economic Miracle"
+ tnkd_mojave_economic_miracle_desc:0 "A factory is only as useful as the economy that feeds it. Rebuild trade, supply and consumer production across the Mojave and let prosperity follow the smokestacks."
+ tnkd_unlock_megafactory_decisions_tt:0 "Unlocks the §YMojave Megafactory§! construction decisions in §YMojave Revitalization§!.\n"
+ tnkd_unlock_robotic_workforce_tt:0 "Unlocks the decision §YRobotic Workforce§!.\n"
+ tnkd_unlock_consumer_programme_tt:0 "Unlocks the decision §YMojave Consumer Programme§!.\n"

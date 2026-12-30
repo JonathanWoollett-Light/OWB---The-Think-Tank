@@ -28,3 +28,32 @@ tnk_broken_mojave_dynamic_modifier = {
 	resistance_activity = tnk_broken_mojave_resistance_activity_var
 	compliance_gain = tnk_broken_mojave_compliance_gain_var
 }
+# Mojave Megafactory (tnkd_mojave_megafactory branch + tnkd_revitalization_category).
+# No single init point: every update_tnk_megafactory_*_var adds it once (Brain Drain variant).
+tnk_megafactory_dynamic_modifier = {
+	icon = GFX_idea_COM_american_industrial_might
+	industrial_capacity_factory = tnk_megafactory_output_var
+	production_speed_buildings_factor = tnk_megafactory_construction_var
+	consumer_goods_factor = tnk_megafactory_consumer_goods_var
+}
+
+# The Great Rebuilding (tnk_rebuild_* in tnkd_scripted_effect.txt). Added by
+# tnk_rebuild_start, magnitudes recomputed by tnk_rebuild_refresh / tnk_rebuild_monthly.
+tnk_rebuild_dynamic_modifier = {
+	icon = GFX_idea_chc_construction_corps
+	production_speed_industrial_complex_factor = tnk_rebuild_civ_spec_var
+	production_speed_arms_factory_factor = tnk_rebuild_mil_spec_var
+	production_speed_infrastructure_factor = tnk_rebuild_log_spec_var
+	production_speed_supply_node_factor = tnk_rebuild_log_spec_var
+	production_speed_rail_way_factor = tnk_rebuild_log_spec_var
+	production_speed_buildings_factor = tnk_rebuild_build_speed_var
+	industrial_capacity_factory = tnk_rebuild_output_var
+	consumer_goods_factor = tnk_rebuild_consumer_goods_var
+}
+# Permanent remainder of the specializations, added by tnk_rebuild_conclude.
+tnk_rebuild_legacy_dynamic_modifier = {
+	icon = GFX_idea_chc_construction_corps
+	production_speed_industrial_complex_factor = tnk_rebuild_legacy_civ_var
+	production_speed_arms_factory_factor = tnk_rebuild_legacy_mil_var
+	production_speed_infrastructure_factor = tnk_rebuild_legacy_log_var
+}

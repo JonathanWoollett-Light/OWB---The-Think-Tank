@@ -1729,3 +1729,579 @@ country_event = {
 		}
 	}
 }
+# Fired by tnkd_megafactory_activation (final Mojave Megafactory stage).
+country_event = {
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.98" }
+	id = nf_tnk.98
+	title = nf_tnk.98.t
+	desc = nf_tnk.98.d
+	picture = GFX_event_securitron_assembly_line
+
+	is_triggered_only = yes
+
+	option = {
+		name = nf_tnk.98.a
+		add_offsite_building = {
+			type = arms_factory
+			level = 4
+		}
+		add_offsite_building = {
+			type = industrial_complex
+			level = 4
+		}
+		set_temp_variable = { tnk_megafactory_output_var_change = 0.05 }
+		update_tnk_megafactory_output_var = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# THE GREAT REBUILDING events (fired by tnk_rebuild_monthly / tnk_rebuild_random_event).
+# nf_tnk.100-102 milestones, .111 uprising, .112/.113 endings, the rest are random
+# wasteland events with a cooldown flag tnk_rebuild_ev_<id>.
+# ---------------------------------------------------------------------------
+
+# Raiders on the Long 15
+country_event = {
+	id = nf_tnk.99
+	title = nf_tnk.99.t
+	desc = nf_tnk.99.d
+	picture = GFX_event_generic_raider_1
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.99"
+		set_country_flag = { flag = tnk_rebuild_ev_99 days = 240 value = 1 }
+	}
+	option = {
+		name = nf_tnk.99.a
+		ai_chance = { base = 40 }
+		set_temp_variable = { tnk_rebuild_crews_var_change = -2 }
+		update_tnk_rebuild_crews_var = yes
+	}
+	option = {
+		name = nf_tnk.99.b
+		ai_chance = { base = 40 }
+		set_temp_variable = { tnk_rebuild_logistics_var_change = -4 }
+		update_tnk_rebuild_logistics_var = yes
+	}
+	option = {
+		name = nf_tnk.99.c
+		ai_chance = { base = 20 }
+		add_political_power = -30
+	}
+}
+
+# Milestone 1 (25%)
+country_event = {
+	id = nf_tnk.100
+	title = nf_tnk.100.t
+	desc = nf_tnk.100.d
+	picture = GFX_event_com_reconstruction1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.100" }
+	option = {
+		name = nf_tnk.100.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = tnk_rebuild_milestone_districts_3_civ_tt
+		hidden_effect = {
+			tnk_rebuild_snapshot = yes
+			every_owned_state = {
+				limit = {
+					tnk_is_mojave_state = yes
+					is_controlled_by = ROOT
+				}
+				random_select_amount = 3
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			tnk_rebuild_exclude = yes
+		}
+	}
+	option = {
+		name = nf_tnk.100.b
+		ai_chance = { base = 25 }
+		set_temp_variable = { tnk_rebuild_civ_cap_var_change = 0.05 }
+		update_tnk_rebuild_civ_cap_var = yes
+		set_temp_variable = { tnk_rebuild_mil_cap_var_change = 0.05 }
+		update_tnk_rebuild_mil_cap_var = yes
+		set_temp_variable = { tnk_rebuild_log_cap_var_change = 0.05 }
+		update_tnk_rebuild_log_cap_var = yes
+	}
+	option = {
+		name = nf_tnk.100.c
+		ai_chance = { base = 25 }
+		set_temp_variable = { tnk_rebuild_logistics_var_change = 10 }
+		update_tnk_rebuild_logistics_var = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -20 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+}
+
+# Milestone 2 (50%)
+country_event = {
+	id = nf_tnk.101
+	title = nf_tnk.101.t
+	desc = nf_tnk.101.d
+	picture = GFX_event_generic_factory_3
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.101" }
+	option = {
+		name = nf_tnk.101.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = tnk_rebuild_milestone_districts_4_mil_tt
+		hidden_effect = {
+			tnk_rebuild_snapshot = yes
+			every_owned_state = {
+				limit = {
+					tnk_is_mojave_state = yes
+					is_controlled_by = ROOT
+				}
+				random_select_amount = 4
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			tnk_rebuild_exclude = yes
+		}
+	}
+	option = {
+		name = nf_tnk.101.b
+		ai_chance = { base = 25 }
+		set_temp_variable = { tnk_rebuild_projects_max_var_change = 1 }
+		update_tnk_rebuild_projects_max_var = yes
+		set_temp_variable = { tnk_rebuild_civ_cap_var_change = 0.05 }
+		update_tnk_rebuild_civ_cap_var = yes
+		set_temp_variable = { tnk_rebuild_mil_cap_var_change = 0.05 }
+		update_tnk_rebuild_mil_cap_var = yes
+	}
+	option = {
+		name = nf_tnk.101.c
+		ai_chance = { base = 25 }
+		set_temp_variable = { tnk_rebuild_logistics_var_change = 12 }
+		update_tnk_rebuild_logistics_var = yes
+		set_temp_variable = { tnk_rebuild_crews_var_change = 6 }
+		update_tnk_rebuild_crews_var = yes
+	}
+}
+
+# Milestone 3 (75%)
+country_event = {
+	id = nf_tnk.102
+	title = nf_tnk.102.t
+	desc = nf_tnk.102.d
+	picture = GFX_event_com_reconstruction_road
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.102" }
+	option = {
+		name = nf_tnk.102.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = tnk_rebuild_milestone_districts_5_civ_tt
+		hidden_effect = {
+			tnk_rebuild_snapshot = yes
+			every_owned_state = {
+				limit = {
+					tnk_is_mojave_state = yes
+					is_controlled_by = ROOT
+				}
+				random_select_amount = 5
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			tnk_rebuild_exclude = yes
+		}
+	}
+	option = {
+		name = nf_tnk.102.b
+		ai_chance = { base = 25 }
+		set_temp_variable = { tnk_rebuild_active_spec_change = 0.10 }
+		tnk_rebuild_boost_active_track = yes
+	}
+	option = {
+		name = nf_tnk.102.c
+		ai_chance = { base = 25 }
+		custom_effect_tooltip = tnk_rebuild_deadline_90_tt
+		add_to_variable = { tnk_rebuild_deadline_var = 90 }
+		set_temp_variable = { tnk_rebuild_logistics_var_change = 8 }
+		update_tnk_rebuild_logistics_var = yes
+	}
+}
+
+# Saturnite turbine overload
+country_event = {
+	id = nf_tnk.103
+	title = nf_tnk.103.t
+	desc = nf_tnk.103.d
+	picture = GFX_event_NCR_hoover_dam
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.103"
+		set_country_flag = { flag = tnk_rebuild_ev_103 days = 300 value = 1 }
+	}
+	option = {
+		name = nf_tnk.103.a
+		ai_chance = { base = 60 }
+		set_temp_variable = { tnk_rebuild_logistics_var_change = -4 }
+		update_tnk_rebuild_logistics_var = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -10 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+	option = {
+		name = nf_tnk.103.b
+		ai_chance = { base = 40 }
+		random_list = {
+			50 = {
+				set_temp_variable = { tnk_rebuild_logistics_var_change = 6 }
+				update_tnk_rebuild_logistics_var = yes
+			}
+			50 = {
+				set_temp_variable = { tnk_rebuild_logistics_var_change = -8 }
+				update_tnk_rebuild_logistics_var = yes
+				add_stability = -0.02
+			}
+		}
+	}
+}
+
+# The crew that forgot how to stop (overworked)
+country_event = {
+	id = nf_tnk.104
+	title = nf_tnk.104.t
+	desc = nf_tnk.104.d
+	picture = GFX_event_generic_factory_2
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.104"
+		set_country_flag = { flag = tnk_rebuild_ev_104 days = 180 value = 1 }
+	}
+	option = {
+		name = nf_tnk.104.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_rebuild_active_spec_change = 0.05 }
+		tnk_rebuild_boost_active_track = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = 15 }
+		update_tnk_rebuild_fatigue_var = yes
+		set_temp_variable = { tnk_rebuild_crews_var_change = -1 }
+		update_tnk_rebuild_crews_var = yes
+	}
+	option = {
+		name = nf_tnk.104.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -10 }
+		update_tnk_rebuild_fatigue_var = yes
+		set_temp_variable = { tnk_rebuild_active_spec_change = -0.03 }
+		tnk_rebuild_boost_active_track = yes
+	}
+}
+
+# Walkout to Primm (fatigue)
+country_event = {
+	id = nf_tnk.105
+	title = nf_tnk.105.t
+	desc = nf_tnk.105.d
+	picture = GFX_event_generic_desert_1
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.105"
+		set_country_flag = { flag = tnk_rebuild_ev_105 days = 180 value = 1 }
+	}
+	option = {
+		name = nf_tnk.105.a
+		ai_chance = { base = 40 }
+		add_manpower = -1000
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -5 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+	option = {
+		name = nf_tnk.105.b
+		ai_chance = { base = 30 }
+		set_temp_variable = { tnk_rebuild_crews_var_change = -3 }
+		update_tnk_rebuild_crews_var = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -15 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+	option = {
+		name = nf_tnk.105.c
+		ai_chance = { base = 30 }
+		add_political_power = -25
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -20 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+}
+
+# The statue of Dr. Klein (idle crews)
+country_event = {
+	id = nf_tnk.106
+	title = nf_tnk.106.t
+	desc = nf_tnk.106.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.106"
+		set_country_flag = { flag = tnk_rebuild_ev_106 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.106.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		set_temp_variable = { tnk_rebuild_crews_var_change = -2 }
+		update_tnk_rebuild_crews_var = yes
+	}
+	option = {
+		name = nf_tnk.106.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_rebuild_progress_var_change = 2 }
+		update_tnk_rebuild_progress_var = yes
+	}
+}
+
+# Mobius' Mentats (fatigue)
+country_event = {
+	id = nf_tnk.107
+	title = nf_tnk.107.t
+	desc = nf_tnk.107.d
+	picture = GFX_event_chem_addiction
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.107"
+		set_country_flag = { flag = tnk_rebuild_ev_107 days = 240 value = 1 }
+	}
+	option = {
+		name = nf_tnk.107.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -40 }
+		update_tnk_rebuild_fatigue_var = yes
+		custom_effect_tooltip = tnk_rebuild_mentat_debt_tt
+		add_to_variable = { tnk_rebuild_mentat_debt = 25 }
+	}
+	option = {
+		name = nf_tnk.107.b
+		ai_chance = { base = 50 }
+	}
+}
+
+# Blueprints beneath Nellis
+country_event = {
+	id = nf_tnk.108
+	title = nf_tnk.108.t
+	desc = nf_tnk.108.d
+	picture = GFX_event_clk_vault_office
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.108"
+		set_country_flag = { flag = tnk_rebuild_ev_108 days = 720 value = 1 }
+	}
+	option = {
+		name = nf_tnk.108.a
+		ai_chance = { base = 35 }
+		set_temp_variable = { tnk_rebuild_civ_cap_var_change = 0.05 }
+		update_tnk_rebuild_civ_cap_var = yes
+		set_temp_variable = { tnk_rebuild_civ_spec_var_change = 0.05 }
+		update_tnk_rebuild_civ_spec_var = yes
+	}
+	option = {
+		name = nf_tnk.108.b
+		ai_chance = { base = 35 }
+		set_temp_variable = { tnk_rebuild_mil_cap_var_change = 0.05 }
+		update_tnk_rebuild_mil_cap_var = yes
+		set_temp_variable = { tnk_rebuild_mil_spec_var_change = 0.05 }
+		update_tnk_rebuild_mil_spec_var = yes
+	}
+	option = {
+		name = nf_tnk.108.c
+		ai_chance = { base = 30 }
+		set_temp_variable = { tnk_rebuild_logistics_var_change = 8 }
+		update_tnk_rebuild_logistics_var = yes
+	}
+}
+
+# Followers of the Apocalypse offer medics
+country_event = {
+	id = nf_tnk.109
+	title = nf_tnk.109.t
+	desc = nf_tnk.109.d
+	picture = GFX_event_followers_medicine
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.109"
+		set_country_flag = { flag = tnk_rebuild_ev_109 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.109.a
+		ai_chance = { base = 70 }
+		add_political_power = -25
+		custom_effect_tooltip = tnk_rebuild_medics_tt
+		set_country_flag = { flag = tnk_rebuild_medics days = 365 value = 1 }
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -10 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+	option = {
+		name = nf_tnk.109.b
+		ai_chance = { base = 30 }
+	}
+}
+
+# Crimson Caravan freight contract (shortages)
+country_event = {
+	id = nf_tnk.110
+	title = nf_tnk.110.t
+	desc = nf_tnk.110.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.110"
+		set_country_flag = { flag = tnk_rebuild_ev_110 days = 300 value = 1 }
+	}
+	option = {
+		name = nf_tnk.110.a
+		ai_chance = { base = 50 }
+		add_political_power = -40
+		set_temp_variable = { tnk_rebuild_logistics_var_change = 10 }
+		update_tnk_rebuild_logistics_var = yes
+	}
+	option = {
+		name = nf_tnk.110.b
+		ai_chance = { base = 25 }
+		add_stability = -0.03
+		set_temp_variable = { tnk_rebuild_logistics_var_change = 10 }
+		update_tnk_rebuild_logistics_var = yes
+	}
+	option = {
+		name = nf_tnk.110.c
+		ai_chance = { base = 25 }
+	}
+}
+
+# Lobotomite uprising (fatigue 100)
+country_event = {
+	id = nf_tnk.111
+	title = nf_tnk.111.t
+	desc = nf_tnk.111.d
+	picture = GFX_event_com_riot_control_1
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.111"
+		# The uprising is the first sign the lobotomites can want things.
+	}
+	option = {
+		name = nf_tnk.111.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_rebuild_crews_var_change = tnk_rebuild_crews_var }
+		multiply_temp_variable = { tnk_rebuild_crews_var_change = -0.5 }
+		update_tnk_rebuild_crews_var = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -60 }
+		update_tnk_rebuild_fatigue_var = yes
+		add_stability = -0.05
+	}
+	option = {
+		name = nf_tnk.111.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_rebuild_crews_var_change = tnk_rebuild_crews_var }
+		multiply_temp_variable = { tnk_rebuild_crews_var_change = -0.25 }
+		update_tnk_rebuild_crews_var = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = -80 }
+		update_tnk_rebuild_fatigue_var = yes
+		set_temp_variable = { tnk_rebuild_active_spec_change = -0.10 }
+		tnk_rebuild_boost_active_track = yes
+	}
+}
+
+# Success: the Mojave rebuilt
+country_event = {
+	id = nf_tnk.112
+	title = nf_tnk.112.t
+	desc = nf_tnk.112.d
+	picture = GFX_event_generic_factory_5
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.112" }
+	option = {
+		name = nf_tnk.112.a
+		add_stability = 0.05
+		if = {
+			limit = { check_variable = { tnk_rebuild_days_left_var > 179 } }
+			add_offsite_building = {
+				type = industrial_complex
+				level = 3
+			}
+		}
+		set_country_flag = tnk_rebuild_success
+		set_variable = { tnk_rebuild_legacy_share = 0.25 }
+		custom_effect_tooltip = tnk_rebuild_legacy_25_tt
+		hidden_effect = { tnk_rebuild_conclude = yes }
+	}
+}
+
+# Deadline reached
+country_event = {
+	id = nf_tnk.113
+	title = nf_tnk.113.t
+	desc = {
+		text = nf_tnk.113.d_partial
+		trigger = { check_variable = { tnk_rebuild_progress_pct > 59.99 } }
+	}
+	desc = {
+		text = nf_tnk.113.d_failed
+		trigger = { check_variable = { tnk_rebuild_progress_pct < 60 } }
+	}
+	picture = GFX_event_generic_factory_ruins_2
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.113" }
+	option = {
+		name = nf_tnk.113.a
+		trigger = { check_variable = { tnk_rebuild_progress_pct > 59.99 } }
+		set_variable = { tnk_rebuild_legacy_share = 0.15 }
+		custom_effect_tooltip = tnk_rebuild_legacy_15_tt
+		hidden_effect = { tnk_rebuild_conclude = yes }
+	}
+	option = {
+		name = nf_tnk.113.b
+		trigger = { check_variable = { tnk_rebuild_progress_pct < 60 } }
+		add_stability = -0.05
+		set_variable = { tnk_rebuild_legacy_share = 0 }
+		custom_effect_tooltip = tnk_rebuild_legacy_0_tt
+		hidden_effect = { tnk_rebuild_conclude = yes }
+	}
+}
+
+# 8 and 0 argue over the blueprints
+country_event = {
+	id = nf_tnk.114
+	title = nf_tnk.114.t
+	desc = nf_tnk.114.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.114"
+		set_country_flag = { flag = tnk_rebuild_ev_114 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.114.a
+		ai_chance = { base = 35 }
+		set_temp_variable = { tnk_rebuild_civ_spec_var_change = 0.04 }
+		update_tnk_rebuild_civ_spec_var = yes
+	}
+	option = {
+		name = nf_tnk.114.b
+		ai_chance = { base = 35 }
+		set_temp_variable = { tnk_rebuild_mil_spec_var_change = 0.04 }
+		update_tnk_rebuild_mil_spec_var = yes
+	}
+	option = {
+		name = nf_tnk.114.c
+		ai_chance = { base = 30 }
+		set_temp_variable = { tnk_rebuild_progress_var_change = 2 }
+		update_tnk_rebuild_progress_var = yes
+		set_temp_variable = { tnk_rebuild_fatigue_var_change = 10 }
+		update_tnk_rebuild_fatigue_var = yes
+	}
+}
+

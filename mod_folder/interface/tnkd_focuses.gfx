@@ -1,4 +1,9 @@
 spriteTypes = {
+	# Borrowed from the OWB submod "Rustbelt Rising" (MIDWEST_INDUSTRY.dds).
+	spriteType = {
+		name = "GFX_goal_tnkd_megafactory"
+		texturefile = "gfx/interface/goals/tnkd_megafactory.dds"
+	}
     spriteType = {
 		name = "GFX_goal_tnkd_next_steps"
 		texturefile = "gfx/interface/goals/tnkd_onwards.dds"

@@ -3806,57 +3806,35 @@ focus_tree = {
 			focus = tnkd_the_future_vision
 		}
 		available = {
-			all_core_state = {
-				is_owned_and_controlled_by = ROOT	
-			}
-			has_completed_focus = tnkd_northern_mojave
-			has_completed_focus = tnkd_southern_mojave
-			has_stability > 0.8
+			has_stability > 0.6
 			custom_trigger_tooltip = {
 				tooltip = tnkd_reindustrialization_tt
-				all_state = {
-					if = {
-						limit = {
-							OR = {
-								region = 3
-								region = 32
-							}
-						}
-						is_owned_and_controlled_by = TNK
-						has_active_resistance = no
-					}
-				}
+				controls_state = 47
+				controls_state = 67
+				controls_state = 137
+				controls_state = 417
+				controls_state = 46
+				controls_state = 573
+				controls_state = 552
+				controls_state = 252
 			}
 		}
 		completion_reward = {
-			every_state = {
-				limit = {
-					OR = {
-						region = 3
-						region = 32
-					}
-				}
-				add_extra_state_shared_building_slots = 8
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
+			# The old all-at-once reward (+2 civ / +2 mil / +8 slots in every Mojave state) is now
+			# earned through the Great Rebuilding (tnk_rebuild_* / tnkd_revitalization_category).
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 1
 					instant_build = yes
 				}
-				add_resource = {
-					type = metal
-					amount = -2
-					show_state_in_tooltip = no
-				}
-				add_resource = {
-					type = water
-					amount = -1
-					show_state_in_tooltip = no
-				}
+			}
+			custom_effect_tooltip = tnk_rebuild_start_tt
+			custom_effect_tooltip = { localization_key = adds_dynamic_modifier_tt MODIFIER = tnk_rebuild_dynamic_modifier }
+			custom_effect_tooltip = tnk_rebuild_start_modifier_tt
+			hidden_effect = {
+				tnk_rebuild_start = yes
 			}
 		}
 	}
@@ -3895,6 +3873,86 @@ focus_tree = {
 				amount = 40
 				state = 252
 			}
+		}
+	}
+	focus = {
+		id = tnkd_mojave_megafactory
+		icon = GFX_goal_tnkd_megafactory
+		cost = 60
+		y = 1
+		x = 1
+		relative_position_id = tnkd_dam
+		prerequisite = {
+			focus = tnkd_dam
+		}
+		prerequisite = {
+			focus = tnkd_theoretical_production_focus
+		}
+		available = {
+			154 = {
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_unlock_megafactory_decisions_tt
+			set_country_flag = tnkd_megafactory_project
+			154 = {
+				add_extra_state_shared_building_slots = 6
+			}
+			set_temp_variable = { tnk_rebuild_mil_cap_var_change = 0.10 }
+			update_tnk_rebuild_mil_cap_var = yes
+			set_temp_variable = { tnk_megafactory_output_var_change = 0.05 }
+			update_tnk_megafactory_output_var = yes
+		}
+	}
+	focus = {
+		id = tnkd_automated_assembly
+		icon = GFX_goal_ARM_robco_factory_reactivation
+		cost = 60
+		y = 1
+		x = -1
+		relative_position_id = tnkd_mojave_megafactory
+		prerequisite = {
+			focus = tnkd_mojave_megafactory
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_unlock_robotic_workforce_tt
+			hidden_effect = { tnk_rebuild_snapshot = yes }
+			154 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			hidden_effect = { tnk_rebuild_exclude = yes }
+			set_temp_variable = { tnk_rebuild_projects_max_var_change = 1 }
+			update_tnk_rebuild_projects_max_var = yes
+			set_temp_variable = { tnk_megafactory_output_var_change = 0.05 }
+			update_tnk_megafactory_output_var = yes
+		}
+	}
+	focus = {
+		id = tnkd_mojave_economic_miracle
+		icon = GFX_goal_as_industrial_investment
+		cost = 60
+		y = 1
+		x = 1
+		relative_position_id = tnkd_mojave_megafactory
+		prerequisite = {
+			focus = tnkd_mojave_megafactory
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_unlock_consumer_programme_tt
+			add_stability = 0.05
+			set_temp_variable = { tnk_rebuild_civ_cap_var_change = 0.10 }
+			update_tnk_rebuild_civ_cap_var = yes
+			set_temp_variable = { tnk_rebuild_logistics_var_change = 6 }
+			update_tnk_rebuild_logistics_var = yes
+			set_temp_variable = { tnk_megafactory_construction_var_change = 0.10 }
+			update_tnk_megafactory_construction_var = yes
+			set_temp_variable = { tnk_megafactory_consumer_goods_var_change = -0.05 }
+			update_tnk_megafactory_consumer_goods_var = yes
 		}
 	}
 	focus = {

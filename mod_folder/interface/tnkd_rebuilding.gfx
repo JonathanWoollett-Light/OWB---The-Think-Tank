@@ -1,0 +1,84 @@
+spriteTypes = {
+	# Progress bars for the Great Rebuilding status window (tnkd_rebuilding.gui).
+	# Frames 0-100 are driven by tnk_rebuild_*_pct variables (tnkd_rebuilding_gui).
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_progress"
+		color = { 0.35 0.75 0.30 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 250 y = 12 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_time"
+		color = { 0.85 0.70 0.20 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 250 y = 12 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_civ"
+		color = { 0.95 0.80 0.30 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 150 y = 10 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_mil"
+		color = { 0.80 0.25 0.20 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 150 y = 10 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_log"
+		color = { 0.30 0.55 0.85 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 150 y = 10 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_load"
+		color = { 0.55 0.55 0.85 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 150 y = 10 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_fatigue"
+		color = { 0.85 0.35 0.15 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 150 y = 10 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_tnkd_rb_bar_supply"
+		color = { 0.30 0.70 0.60 }
+		colortwo = { 0.12 0.12 0.12 }
+		textureFile1 = "gfx/interface/pol_goal_progress.dds"
+		textureFile2 = "gfx/interface/pol_goal_progress_bg.dds"
+		size = { x = 150 y = 10 }
+		effectFile = "gfx/FX/progress_startend.lua"
+		horizontal = yes
+	}
+}

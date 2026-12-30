@@ -96,6 +96,854 @@ update_tnk_decohesion_org_var = {
 	custom_effect_tooltip = tnk_decohesion_org_var_tt
 	add_to_variable = { tnk_decohesion_org_var = tnk_decohesion_org_var_change }
 }
+# Mojave Megafactory: the modifier can be established by several focuses/decisions,
+# so each update_ effect adds it once (guarded - add_dynamic_modifier stacks).
+add_tnk_megafactory_dynamic_modifier_once = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_dynamic_modifier = { modifier = tnk_megafactory_dynamic_modifier } }
+			}
+			add_dynamic_modifier = {
+				modifier = tnk_megafactory_dynamic_modifier
+			}
+		}
+	}
+}
+update_tnk_megafactory_output_var = {
+	add_tnk_megafactory_dynamic_modifier_once = yes
+	custom_effect_tooltip = tnk_megafactory_output_var_tt
+	add_to_variable = { tnk_megafactory_output_var = tnk_megafactory_output_var_change }
+}
+update_tnk_megafactory_construction_var = {
+	add_tnk_megafactory_dynamic_modifier_once = yes
+	custom_effect_tooltip = tnk_megafactory_construction_var_tt
+	add_to_variable = { tnk_megafactory_construction_var = tnk_megafactory_construction_var_change }
+}
+update_tnk_megafactory_consumer_goods_var = {
+	add_tnk_megafactory_dynamic_modifier_once = yes
+	custom_effect_tooltip = tnk_megafactory_consumer_goods_var_tt
+	add_to_variable = { tnk_megafactory_consumer_goods_var = tnk_megafactory_consumer_goods_var_change }
+}
+# Advances the megafactory construction stage shown in the Mojave Revitalization category.
+advance_tnk_megafactory_stage = {
+	custom_effect_tooltip = tnk_megafactory_stage_tt
+	add_to_variable = { tnk_megafactory_stage = 1 }
+}
+# ===========================================================================
+# THE GREAT REBUILDING
+# Time-limited construction minigame started by tnkd_reindustrialization and
+# played through tnkd_revitalization_category (status GUI: tnkd_rebuilding_gui).
+#
+# Moving parts (all country variables on TNK):
+#  - Specialization (tnk_rebuild_<civ|mil|log>_spec_var): like production
+#    efficiency, but for construction. Grows each month only for the ACTIVE
+#    track (tnk_rebuild_track_var 1=civ 2=mil 3=log, 0=retraining) and only if
+#    the player actually completed that building type (tnk_rebuild_focus_var).
+#    Growth accelerates with the current level; inactive tracks decay to 40% of
+#    their peak. tnk_rebuild_dynamic_modifier reads the spec vars as
+#    construction speed for that building type.
+#  - Workforce (tnk_rebuild_crews_var): lobotomite labour crews, raised from
+#    manpower. Smoothed monthly work / crews = load. Overworked crews tire
+#    (tnk_rebuild_fatigue_var), idle crews eat consumer goods. Crews wear out.
+#  - Logistics: capacity (2/state + tnk_rebuild_logistics_var) vs demand
+#    (1.5/state + tnk_rebuild_demand_var). Every factory raises demand, every
+#    infrastructure level / supply hub raises capacity. Shortages slow everything.
+#  - Projects (tnkd_rebuild_project, state-targeted): pay out the old focus
+#    reward state by state; the payout tier (1-4) is the ACTIVE track's spec
+#    when the project completes: 1 + floor(spec / 0.2).
+#  - Progress (tnk_rebuild_progress_var / tnk_rebuild_target_var) and a
+#    deadline; milestone events at 25/50/75%; ends in nf_tnk.112 / nf_tnk.113.
+# ===========================================================================
+
+# Called once by tnkd_reindustrialization.
+tnk_rebuild_start = {
+	set_country_flag = tnk_rebuild_active
+	set_variable = { tnk_rebuild_start_day = global.num_days }
+	set_variable = { tnk_rebuild_deadline_var = 900 }
+	set_variable = { tnk_rebuild_crews_var = 6 }
+	set_variable = { tnk_rebuild_fatigue_var = 0 }
+	set_variable = { tnk_rebuild_track_var = 1 }
+	set_variable = { tnk_rebuild_pending_track_var = 0 }
+	set_variable = { tnk_rebuild_labour_state = 1 }
+	set_variable = { tnk_rebuild_load_var = 1 }
+	set_variable = { tnk_rebuild_work_var = 0 }
+	set_variable = { tnk_rebuild_focus_var = 0 }
+	# add_to_variable so cap / project bonuses from earlier sources are kept.
+	add_to_variable = { tnk_rebuild_civ_cap_var = 0.5 }
+	add_to_variable = { tnk_rebuild_mil_cap_var = 0.5 }
+	add_to_variable = { tnk_rebuild_log_cap_var = 0.5 }
+	add_to_variable = { tnk_rebuild_projects_max_var = 2 }
+	set_variable = { tnk_rebuild_base_civ = total_constructed_civilian_factory }
+	set_variable = { tnk_rebuild_base_mil = total_constructed_military_factory }
+	set_variable = { tnk_rebuild_base_infra = total_constructed_infrastructure }
+	set_variable = { tnk_rebuild_base_node = total_constructed_supply_node }
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = tnk_rebuild_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = tnk_rebuild_dynamic_modifier }
+		}
+	}
+	tnk_rebuild_refresh = yes
+}
+
+# Buildings created by script (projects, megafactory, events) must not count as player
+# construction. Wrap such effects in tnk_rebuild_snapshot / tnk_rebuild_exclude (country
+# scope): whatever the counters gained in between is moved into the baselines.
+tnk_rebuild_snapshot = {
+	set_temp_variable = { tnk_rb_snap_civ = total_constructed_civilian_factory }
+	set_temp_variable = { tnk_rb_snap_mil = total_constructed_military_factory }
+	set_temp_variable = { tnk_rb_snap_infra = total_constructed_infrastructure }
+	set_temp_variable = { tnk_rb_snap_node = total_constructed_supply_node }
+}
+tnk_rebuild_exclude = {
+	set_temp_variable = { tnk_rb_ex = total_constructed_civilian_factory }
+	subtract_from_temp_variable = { tnk_rb_ex = tnk_rb_snap_civ }
+	add_to_variable = { tnk_rebuild_base_civ = tnk_rb_ex }
+	set_temp_variable = { tnk_rb_ex = total_constructed_military_factory }
+	subtract_from_temp_variable = { tnk_rb_ex = tnk_rb_snap_mil }
+	add_to_variable = { tnk_rebuild_base_mil = tnk_rb_ex }
+	set_temp_variable = { tnk_rb_ex = total_constructed_infrastructure }
+	subtract_from_temp_variable = { tnk_rb_ex = tnk_rb_snap_infra }
+	add_to_variable = { tnk_rebuild_base_infra = tnk_rb_ex }
+	set_temp_variable = { tnk_rb_ex = total_constructed_supply_node }
+	subtract_from_temp_variable = { tnk_rb_ex = tnk_rb_snap_node }
+	add_to_variable = { tnk_rebuild_base_node = tnk_rb_ex }
+}
+
+# --- update_ effects (CLAUDE.md pattern: set <var>_change, then call) ---
+update_tnk_rebuild_crews_var = {
+	custom_effect_tooltip = tnk_rebuild_crews_var_tt
+	add_to_variable = { tnk_rebuild_crews_var = tnk_rebuild_crews_var_change }
+	clamp_variable = { var = tnk_rebuild_crews_var min = 0 }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_committed_var = {
+	custom_effect_tooltip = tnk_rebuild_committed_var_tt
+	add_to_variable = { tnk_rebuild_committed_var = tnk_rebuild_committed_var_change }
+	subtract_from_variable = { tnk_rebuild_crews_var = tnk_rebuild_committed_var_change }
+	clamp_variable = { var = tnk_rebuild_committed_var min = 0 }
+	clamp_variable = { var = tnk_rebuild_crews_var min = 0 }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_fatigue_var = {
+	custom_effect_tooltip = tnk_rebuild_fatigue_var_tt
+	add_to_variable = { tnk_rebuild_fatigue_var = tnk_rebuild_fatigue_var_change }
+	clamp_variable = { var = tnk_rebuild_fatigue_var min = 0 max = 100 }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_logistics_var = {
+	custom_effect_tooltip = tnk_rebuild_logistics_var_tt
+	add_to_variable = { tnk_rebuild_logistics_var = tnk_rebuild_logistics_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_demand_var = {
+	custom_effect_tooltip = tnk_rebuild_demand_var_tt
+	add_to_variable = { tnk_rebuild_demand_var = tnk_rebuild_demand_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_progress_var = {
+	custom_effect_tooltip = tnk_rebuild_progress_var_tt
+	add_to_variable = { tnk_rebuild_progress_var = tnk_rebuild_progress_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_civ_spec_var = {
+	custom_effect_tooltip = tnk_rebuild_civ_spec_var_tt
+	add_to_variable = { tnk_rebuild_civ_spec_var = tnk_rebuild_civ_spec_var_change }
+	clamp_variable = { var = tnk_rebuild_civ_spec_var min = 0 max = tnk_rebuild_civ_cap_var }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_mil_spec_var = {
+	custom_effect_tooltip = tnk_rebuild_mil_spec_var_tt
+	add_to_variable = { tnk_rebuild_mil_spec_var = tnk_rebuild_mil_spec_var_change }
+	clamp_variable = { var = tnk_rebuild_mil_spec_var min = 0 max = tnk_rebuild_mil_cap_var }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_log_spec_var = {
+	custom_effect_tooltip = tnk_rebuild_log_spec_var_tt
+	add_to_variable = { tnk_rebuild_log_spec_var = tnk_rebuild_log_spec_var_change }
+	clamp_variable = { var = tnk_rebuild_log_spec_var min = 0 max = tnk_rebuild_log_cap_var }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_civ_cap_var = {
+	custom_effect_tooltip = tnk_rebuild_civ_cap_var_tt
+	add_to_variable = { tnk_rebuild_civ_cap_var = tnk_rebuild_civ_cap_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_mil_cap_var = {
+	custom_effect_tooltip = tnk_rebuild_mil_cap_var_tt
+	add_to_variable = { tnk_rebuild_mil_cap_var = tnk_rebuild_mil_cap_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_log_cap_var = {
+	custom_effect_tooltip = tnk_rebuild_log_cap_var_tt
+	add_to_variable = { tnk_rebuild_log_cap_var = tnk_rebuild_log_cap_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+update_tnk_rebuild_projects_max_var = {
+	custom_effect_tooltip = tnk_rebuild_projects_max_var_tt
+	add_to_variable = { tnk_rebuild_projects_max_var = tnk_rebuild_projects_max_var_change }
+	hidden_effect = { tnk_rebuild_refresh = yes }
+}
+
+# Applies tnk_rebuild_active_spec_change to whichever track is active (events).
+tnk_rebuild_boost_active_track = {
+	if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 1 } }
+		set_temp_variable = { tnk_rebuild_civ_spec_var_change = tnk_rebuild_active_spec_change }
+		update_tnk_rebuild_civ_spec_var = yes
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 2 } }
+		set_temp_variable = { tnk_rebuild_mil_spec_var_change = tnk_rebuild_active_spec_change }
+		update_tnk_rebuild_mil_spec_var = yes
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 3 } }
+		set_temp_variable = { tnk_rebuild_log_spec_var_change = tnk_rebuild_active_spec_change }
+		update_tnk_rebuild_log_spec_var = yes
+	}
+}
+
+# Recomputes every derived value (logistics, modifier magnitudes, GUI bars) without
+# advancing time. Safe to call any time (country scope); called by every
+# update_tnk_rebuild_* effect.
+tnk_rebuild_refresh = {
+	# Mojave states held
+	set_variable = { tnk_rebuild_mojave_states = 0 }
+	every_owned_state = {
+		limit = {
+			tnk_is_mojave_state = yes
+			is_controlled_by = ROOT
+		}
+		ROOT = { add_to_variable = { tnk_rebuild_mojave_states = 1 } }
+	}
+	# Logistics capacity vs demand
+	set_temp_variable = { tnk_rb_t = tnk_rebuild_mojave_states }
+	multiply_temp_variable = { tnk_rb_t = 2 }
+	add_to_temp_variable = { tnk_rb_t = tnk_rebuild_logistics_var }
+	clamp_temp_variable = { var = tnk_rb_t min = 0 }
+	set_variable = { tnk_rebuild_capacity_var = tnk_rb_t }
+	set_temp_variable = { tnk_rb_d = tnk_rebuild_mojave_states }
+	multiply_temp_variable = { tnk_rb_d = 1.5 }
+	add_to_temp_variable = { tnk_rb_d = tnk_rebuild_demand_var }
+	clamp_temp_variable = { var = tnk_rb_d min = 1 }
+	set_variable = { tnk_rebuild_total_demand_var = tnk_rb_d }
+	set_variable = { tnk_rebuild_supply_var = tnk_rebuild_capacity_var }
+	divide_variable = { tnk_rebuild_supply_var = tnk_rb_d }
+	clamp_variable = { var = tnk_rebuild_supply_var min = 0 max = 2 }
+
+	# Construction speed / output / consumer goods read by tnk_rebuild_dynamic_modifier
+	set_variable = { tnk_rebuild_build_speed_var = 0 }
+	set_variable = { tnk_rebuild_output_var = 0 }
+	set_variable = { tnk_rebuild_consumer_goods_var = 0 }
+	set_variable = { tnk_rebuild_idle_crews_var = 0 }
+	if = {
+		limit = { has_country_flag = tnk_rebuild_active }
+		if = {
+			limit = { check_variable = { tnk_rebuild_supply_var < 1 } }
+			# Shortage: -0.5% construction and -0.15% output per 1% missing
+			set_temp_variable = { tnk_rb_t = 1 }
+			subtract_from_temp_variable = { tnk_rb_t = tnk_rebuild_supply_var }
+			set_temp_variable = { tnk_rb_p = tnk_rb_t }
+			multiply_temp_variable = { tnk_rb_p = -0.5 }
+			add_to_variable = { tnk_rebuild_build_speed_var = tnk_rb_p }
+			multiply_temp_variable = { tnk_rb_t = -0.15 }
+			add_to_variable = { tnk_rebuild_output_var = tnk_rb_t }
+		}
+		else_if = {
+			limit = { check_variable = { tnk_rebuild_supply_var > 1.249 } }
+			add_to_variable = { tnk_rebuild_build_speed_var = 0.05 }
+		}
+		if = {
+			limit = { check_variable = { tnk_rebuild_labour_state = 2 } }
+			# Crunch: overworked crews build faster, but tire (see tnk_rebuild_monthly)
+			add_to_variable = { tnk_rebuild_build_speed_var = 0.10 }
+		}
+		if = {
+			limit = { check_variable = { tnk_rebuild_track_var = 0 } }
+			add_to_variable = { tnk_rebuild_build_speed_var = -0.10 }
+		}
+		if = {
+			limit = { has_country_flag = tnk_rebuild_resting }
+			add_to_variable = { tnk_rebuild_build_speed_var = -0.15 }
+		}
+		if = {
+			limit = { check_variable = { tnk_rebuild_labour_state = 0 } }
+			# Idle: crews beyond twice the work done cost 0.5% consumer goods each
+			set_temp_variable = { tnk_rb_t = tnk_rebuild_work_var }
+			multiply_temp_variable = { tnk_rb_t = -2 }
+			add_to_temp_variable = { tnk_rb_t = tnk_rebuild_crews_var }
+			clamp_temp_variable = { var = tnk_rb_t min = 0 }
+			set_variable = { tnk_rebuild_idle_crews_var = tnk_rb_t }
+			multiply_temp_variable = { tnk_rb_t = 0.005 }
+			set_variable = { tnk_rebuild_consumer_goods_var = tnk_rb_t }
+		}
+	}
+	clamp_variable = { var = tnk_rebuild_build_speed_var min = -0.5 max = 0.25 }
+	clamp_variable = { var = tnk_rebuild_output_var min = -0.15 max = 0 }
+	clamp_variable = { var = tnk_rebuild_consumer_goods_var min = 0 max = 0.15 }
+
+	# Target scales with the Mojave held: 30 + 3 per state (3 = one project)
+	set_variable = { tnk_rebuild_target_var = tnk_rebuild_mojave_states }
+	multiply_variable = { tnk_rebuild_target_var = 3 }
+	add_to_variable = { tnk_rebuild_target_var = 30 }
+
+	# Timeline
+	set_temp_variable = { tnk_rb_t = global.num_days }
+	subtract_from_temp_variable = { tnk_rb_t = tnk_rebuild_start_day }
+	set_variable = { tnk_rebuild_elapsed_var = tnk_rb_t }
+	set_variable = { tnk_rebuild_days_left_var = tnk_rebuild_deadline_var }
+	subtract_from_variable = { tnk_rebuild_days_left_var = tnk_rb_t }
+	clamp_variable = { var = tnk_rebuild_days_left_var min = 0 }
+
+	# Project tiers: 1 + floor(spec / 0.2), 1-4
+	set_variable = { tnk_rebuild_civ_tier_var = tnk_rebuild_civ_spec_var }
+	set_variable = { tnk_rebuild_mil_tier_var = tnk_rebuild_mil_spec_var }
+	set_variable = { tnk_rebuild_log_tier_var = tnk_rebuild_log_spec_var }
+	divide_variable = { tnk_rebuild_civ_tier_var = 0.2 }
+	divide_variable = { tnk_rebuild_mil_tier_var = 0.2 }
+	divide_variable = { tnk_rebuild_log_tier_var = 0.2 }
+	add_to_variable = { tnk_rebuild_civ_tier_var = 0.501 }
+	add_to_variable = { tnk_rebuild_mil_tier_var = 0.501 }
+	add_to_variable = { tnk_rebuild_log_tier_var = 0.501 }
+	round_variable = tnk_rebuild_civ_tier_var
+	round_variable = tnk_rebuild_mil_tier_var
+	round_variable = tnk_rebuild_log_tier_var
+	clamp_variable = { var = tnk_rebuild_civ_tier_var min = 1 max = 4 }
+	clamp_variable = { var = tnk_rebuild_mil_tier_var min = 1 max = 4 }
+	clamp_variable = { var = tnk_rebuild_log_tier_var min = 1 max = 4 }
+	set_variable = { tnk_rebuild_tier_var = 1 }
+	if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 1 } }
+		set_variable = { tnk_rebuild_tier_var = tnk_rebuild_civ_tier_var }
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 2 } }
+		set_variable = { tnk_rebuild_tier_var = tnk_rebuild_mil_tier_var }
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 3 } }
+		set_variable = { tnk_rebuild_tier_var = tnk_rebuild_log_tier_var }
+	}
+
+	# GUI bars (frames 0-100). Spec bars are scaled to 80% (the highest reachable cap).
+	set_variable = { tnk_rebuild_progress_pct = tnk_rebuild_progress_var }
+	divide_variable = { tnk_rebuild_progress_pct = tnk_rebuild_target_var }
+	multiply_variable = { tnk_rebuild_progress_pct = 100 }
+	clamp_variable = { var = tnk_rebuild_progress_pct min = 0 max = 100 }
+	set_variable = { tnk_rebuild_time_pct = tnk_rebuild_elapsed_var }
+	divide_variable = { tnk_rebuild_time_pct = tnk_rebuild_deadline_var }
+	multiply_variable = { tnk_rebuild_time_pct = 100 }
+	clamp_variable = { var = tnk_rebuild_time_pct min = 0 max = 100 }
+	set_variable = { tnk_rebuild_supply_pct = tnk_rebuild_supply_var }
+	multiply_variable = { tnk_rebuild_supply_pct = 66.667 }
+	clamp_variable = { var = tnk_rebuild_supply_pct min = 0 max = 100 }
+	set_variable = { tnk_rebuild_civ_pct = tnk_rebuild_civ_spec_var }
+	multiply_variable = { tnk_rebuild_civ_pct = 125 }
+	set_variable = { tnk_rebuild_mil_pct = tnk_rebuild_mil_spec_var }
+	multiply_variable = { tnk_rebuild_mil_pct = 125 }
+	set_variable = { tnk_rebuild_log_pct = tnk_rebuild_log_spec_var }
+	multiply_variable = { tnk_rebuild_log_pct = 125 }
+	clamp_variable = { var = tnk_rebuild_civ_pct min = 0 max = 100 }
+	clamp_variable = { var = tnk_rebuild_mil_pct min = 0 max = 100 }
+	clamp_variable = { var = tnk_rebuild_log_pct min = 0 max = 100 }
+	set_variable = { tnk_rebuild_load_pct = tnk_rebuild_load_var }
+	multiply_variable = { tnk_rebuild_load_pct = 50 }
+	clamp_variable = { var = tnk_rebuild_load_pct min = 0 max = 100 }
+}
+
+# Monthly tick (tnkd_on_actions: on_monthly_TNK, only while tnk_rebuild_active).
+tnk_rebuild_monthly = {
+	# 1. What the player completed since last month
+	set_temp_variable = { tnk_rb_dc = total_constructed_civilian_factory }
+	subtract_from_temp_variable = { tnk_rb_dc = tnk_rebuild_base_civ }
+	set_variable = { tnk_rebuild_base_civ = total_constructed_civilian_factory }
+	set_temp_variable = { tnk_rb_dm = total_constructed_military_factory }
+	subtract_from_temp_variable = { tnk_rb_dm = tnk_rebuild_base_mil }
+	set_variable = { tnk_rebuild_base_mil = total_constructed_military_factory }
+	set_temp_variable = { tnk_rb_di = total_constructed_infrastructure }
+	subtract_from_temp_variable = { tnk_rb_di = tnk_rebuild_base_infra }
+	set_variable = { tnk_rebuild_base_infra = total_constructed_infrastructure }
+	set_temp_variable = { tnk_rb_dn = total_constructed_supply_node }
+	subtract_from_temp_variable = { tnk_rb_dn = tnk_rebuild_base_node }
+	set_variable = { tnk_rebuild_base_node = total_constructed_supply_node }
+	clamp_temp_variable = { var = tnk_rb_dc min = 0 }
+	clamp_temp_variable = { var = tnk_rb_dm min = 0 }
+	clamp_temp_variable = { var = tnk_rb_di min = 0 }
+	clamp_temp_variable = { var = tnk_rb_dn min = 0 }
+	set_variable = { tnk_rebuild_last_civ = tnk_rb_dc }
+	set_variable = { tnk_rebuild_last_mil = tnk_rb_dm }
+	set_variable = { tnk_rebuild_last_infra = tnk_rb_di }
+	set_variable = { tnk_rebuild_last_node = tnk_rb_dn }
+
+	# 2. Work this month (~2,700 CP per unit): civ 4, mil 3, infra 1, supply hub 3
+	set_temp_variable = { tnk_rb_w = tnk_rb_dc }
+	multiply_temp_variable = { tnk_rb_w = 4 }
+	set_temp_variable = { tnk_rb_t = tnk_rb_dm }
+	multiply_temp_variable = { tnk_rb_t = 3 }
+	add_to_temp_variable = { tnk_rb_w = tnk_rb_t }
+	add_to_temp_variable = { tnk_rb_w = tnk_rb_di }
+	set_temp_variable = { tnk_rb_t = tnk_rb_dn }
+	multiply_temp_variable = { tnk_rb_t = 3 }
+	add_to_temp_variable = { tnk_rb_w = tnk_rb_t }
+	set_variable = { tnk_rebuild_last_work = tnk_rb_w }
+	# Smoothed (completions are lumpy)
+	multiply_variable = { tnk_rebuild_work_var = 0.5 }
+	set_temp_variable = { tnk_rb_t = tnk_rb_w }
+	multiply_temp_variable = { tnk_rb_t = 0.5 }
+	add_to_variable = { tnk_rebuild_work_var = tnk_rb_t }
+
+	# On-track share of this month's work, smoothed
+	set_temp_variable = { tnk_rb_on = 0 }
+	if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 1 } }
+		set_temp_variable = { tnk_rb_on = tnk_rb_dc }
+		multiply_temp_variable = { tnk_rb_on = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 2 } }
+		set_temp_variable = { tnk_rb_on = tnk_rb_dm }
+		multiply_temp_variable = { tnk_rb_on = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 3 } }
+		set_temp_variable = { tnk_rb_on = tnk_rb_dn }
+		multiply_temp_variable = { tnk_rb_on = 3 }
+		add_to_temp_variable = { tnk_rb_on = tnk_rb_di }
+	}
+	set_temp_variable = { tnk_rb_share = 0 }
+	if = {
+		limit = { check_variable = { tnk_rb_w > 0 } }
+		set_temp_variable = { tnk_rb_share = tnk_rb_on }
+		divide_temp_variable = { tnk_rb_share = tnk_rb_w }
+	}
+	multiply_variable = { tnk_rebuild_focus_var = 0.5 }
+	multiply_temp_variable = { tnk_rb_share = 0.5 }
+	add_to_variable = { tnk_rebuild_focus_var = tnk_rb_share }
+
+	# 3. Progress, demand (factories) and capacity (infrastructure, supply hubs)
+	set_temp_variable = { tnk_rb_t = tnk_rb_dc }
+	add_to_temp_variable = { tnk_rb_t = tnk_rb_dm }
+	add_to_variable = { tnk_rebuild_demand_var = tnk_rb_t }
+	set_temp_variable = { tnk_rb_p = tnk_rb_di }
+	multiply_temp_variable = { tnk_rb_p = 0.25 }
+	add_to_temp_variable = { tnk_rb_t = tnk_rb_p }
+	set_temp_variable = { tnk_rb_p = tnk_rb_dn }
+	multiply_temp_variable = { tnk_rb_p = 0.5 }
+	add_to_temp_variable = { tnk_rb_t = tnk_rb_p }
+	add_to_variable = { tnk_rebuild_progress_var = tnk_rb_t }
+	set_temp_variable = { tnk_rb_t = tnk_rb_dn }
+	multiply_temp_variable = { tnk_rb_t = 3 }
+	add_to_temp_variable = { tnk_rb_t = tnk_rb_di }
+	add_to_variable = { tnk_rebuild_logistics_var = tnk_rb_t }
+
+	# 4. Workforce load: smoothed work per free crew
+	if = {
+		limit = { is_ai = yes }
+		# The AI cannot plan around the minigame: keep it roughly balanced.
+		set_temp_variable = { tnk_rb_t = tnk_rebuild_work_var }
+		add_to_temp_variable = { tnk_rb_t = 2 }
+		if = {
+			limit = { check_variable = { tnk_rebuild_crews_var < tnk_rb_t } }
+			set_variable = { tnk_rebuild_crews_var = tnk_rb_t }
+		}
+		clamp_variable = { var = tnk_rebuild_fatigue_var max = 40 }
+	}
+	set_temp_variable = { tnk_rb_c = tnk_rebuild_crews_var }
+	clamp_temp_variable = { var = tnk_rb_c min = 0.5 }
+	set_variable = { tnk_rebuild_load_var = tnk_rebuild_work_var }
+	divide_variable = { tnk_rebuild_load_var = tnk_rb_c }
+	set_temp_variable = { tnk_rb_labour = 1 }
+	if = {
+		limit = { check_variable = { tnk_rebuild_load_var > 1.5 } }
+		# Overworked: +10 fatigue, +10 per point of load above 1.5 (max +30)
+		set_temp_variable = { tnk_rb_labour = 0.7 }
+		set_temp_variable = { tnk_rb_t = tnk_rebuild_load_var }
+		subtract_from_temp_variable = { tnk_rb_t = 1.5 }
+		multiply_temp_variable = { tnk_rb_t = 10 }
+		add_to_temp_variable = { tnk_rb_t = 10 }
+		clamp_temp_variable = { var = tnk_rb_t max = 30 }
+		add_to_variable = { tnk_rebuild_fatigue_var = tnk_rb_t }
+		set_variable = { tnk_rebuild_labour_state = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_load_var < 0.5 } }
+		set_temp_variable = { tnk_rb_labour = 0.5 }
+		add_to_variable = { tnk_rebuild_fatigue_var = -5 }
+		set_variable = { tnk_rebuild_labour_state = 0 }
+	}
+	else = {
+		add_to_variable = { tnk_rebuild_fatigue_var = -8 }
+		set_variable = { tnk_rebuild_labour_state = 1 }
+	}
+	if = {
+		limit = { has_country_flag = tnk_rebuild_resting }
+		add_to_variable = { tnk_rebuild_fatigue_var = -10 }
+	}
+	# Mobius' Mentats come due (nf_tnk.107)
+	add_to_variable = { tnk_rebuild_fatigue_var = tnk_rebuild_mentat_debt }
+	set_variable = { tnk_rebuild_mentat_debt = 0 }
+	clamp_variable = { var = tnk_rebuild_fatigue_var min = 0 max = 100 }
+
+	tnk_rebuild_refresh = yes
+
+	# 5. Specialization
+	set_temp_variable = { tnk_rb_sup = tnk_rebuild_supply_var }
+	clamp_temp_variable = { var = tnk_rb_sup max = 1 }
+	set_temp_variable = { tnk_rb_mult = tnk_rebuild_focus_var }
+	multiply_temp_variable = { tnk_rb_mult = tnk_rb_labour }
+	multiply_temp_variable = { tnk_rb_mult = tnk_rb_sup }
+	if = {
+		limit = { check_variable = { tnk_rebuild_fatigue_var > 74 } }
+		set_temp_variable = { tnk_rb_mult = 0 }
+	}
+	# Growth of the active track: (0.03 + 0.25 x spec) x focus x labour x supply
+	if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 1 } }
+		set_temp_variable = { tnk_rb_g = tnk_rebuild_civ_spec_var }
+		multiply_temp_variable = { tnk_rb_g = 0.25 }
+		add_to_temp_variable = { tnk_rb_g = 0.03 }
+		multiply_temp_variable = { tnk_rb_g = tnk_rb_mult }
+		add_to_variable = { tnk_rebuild_civ_spec_var = tnk_rb_g }
+		if = {
+			limit = { check_variable = { tnk_rebuild_focus_var < 0.25 } }
+			add_to_variable = { tnk_rebuild_civ_spec_var = -0.02 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 2 } }
+		set_temp_variable = { tnk_rb_g = tnk_rebuild_mil_spec_var }
+		multiply_temp_variable = { tnk_rb_g = 0.25 }
+		add_to_temp_variable = { tnk_rb_g = 0.03 }
+		multiply_temp_variable = { tnk_rb_g = tnk_rb_mult }
+		add_to_variable = { tnk_rebuild_mil_spec_var = tnk_rb_g }
+		if = {
+			limit = { check_variable = { tnk_rebuild_focus_var < 0.25 } }
+			add_to_variable = { tnk_rebuild_mil_spec_var = -0.02 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_track_var = 3 } }
+		set_temp_variable = { tnk_rb_g = tnk_rebuild_log_spec_var }
+		multiply_temp_variable = { tnk_rb_g = 0.25 }
+		add_to_temp_variable = { tnk_rb_g = 0.03 }
+		multiply_temp_variable = { tnk_rb_g = tnk_rb_mult }
+		add_to_variable = { tnk_rebuild_log_spec_var = tnk_rb_g }
+		if = {
+			limit = { check_variable = { tnk_rebuild_focus_var < 0.25 } }
+			add_to_variable = { tnk_rebuild_log_spec_var = -0.02 }
+		}
+	}
+	# Inactive tracks decay 0.04/month, never below 40% of their peak.
+	# While retraining (track 0) the track being trained towards is protected.
+	if = {
+		limit = {
+			NOT = { check_variable = { tnk_rebuild_track_var = 1 } }
+			NOT = { check_variable = { tnk_rebuild_pending_track_var = 1 } }
+		}
+		set_temp_variable = { tnk_rb_floor = tnk_rebuild_civ_peak_var }
+		multiply_temp_variable = { tnk_rb_floor = 0.4 }
+		add_to_variable = { tnk_rebuild_civ_spec_var = -0.04 }
+		if = {
+			limit = { check_variable = { tnk_rebuild_civ_spec_var < tnk_rb_floor } }
+			set_variable = { tnk_rebuild_civ_spec_var = tnk_rb_floor }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { tnk_rebuild_track_var = 2 } }
+			NOT = { check_variable = { tnk_rebuild_pending_track_var = 2 } }
+		}
+		set_temp_variable = { tnk_rb_floor = tnk_rebuild_mil_peak_var }
+		multiply_temp_variable = { tnk_rb_floor = 0.4 }
+		add_to_variable = { tnk_rebuild_mil_spec_var = -0.04 }
+		if = {
+			limit = { check_variable = { tnk_rebuild_mil_spec_var < tnk_rb_floor } }
+			set_variable = { tnk_rebuild_mil_spec_var = tnk_rb_floor }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { tnk_rebuild_track_var = 3 } }
+			NOT = { check_variable = { tnk_rebuild_pending_track_var = 3 } }
+		}
+		set_temp_variable = { tnk_rb_floor = tnk_rebuild_log_peak_var }
+		multiply_temp_variable = { tnk_rb_floor = 0.4 }
+		add_to_variable = { tnk_rebuild_log_spec_var = -0.04 }
+		if = {
+			limit = { check_variable = { tnk_rebuild_log_spec_var < tnk_rb_floor } }
+			set_variable = { tnk_rebuild_log_spec_var = tnk_rb_floor }
+		}
+	}
+	clamp_variable = { var = tnk_rebuild_civ_spec_var min = 0 max = tnk_rebuild_civ_cap_var }
+	clamp_variable = { var = tnk_rebuild_mil_spec_var min = 0 max = tnk_rebuild_mil_cap_var }
+	clamp_variable = { var = tnk_rebuild_log_spec_var min = 0 max = tnk_rebuild_log_cap_var }
+	if = {
+		limit = { check_variable = { tnk_rebuild_civ_spec_var > tnk_rebuild_civ_peak_var } }
+		set_variable = { tnk_rebuild_civ_peak_var = tnk_rebuild_civ_spec_var }
+	}
+	if = {
+		limit = { check_variable = { tnk_rebuild_mil_spec_var > tnk_rebuild_mil_peak_var } }
+		set_variable = { tnk_rebuild_mil_peak_var = tnk_rebuild_mil_spec_var }
+	}
+	if = {
+		limit = { check_variable = { tnk_rebuild_log_spec_var > tnk_rebuild_log_peak_var } }
+		set_variable = { tnk_rebuild_log_peak_var = tnk_rebuild_log_spec_var }
+	}
+
+	# 6. Crews wear out: 5%/month (halved by purifiers/medics), +0.5 crew if overworked
+	set_temp_variable = { tnk_rb_t = tnk_rebuild_crews_var }
+	multiply_temp_variable = { tnk_rb_t = 0.05 }
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = tnk_rebuild_purifiers
+				has_country_flag = tnk_rebuild_medics
+			}
+		}
+		multiply_temp_variable = { tnk_rb_t = 0.5 }
+	}
+	if = {
+		limit = { check_variable = { tnk_rebuild_labour_state = 2 } }
+		add_to_temp_variable = { tnk_rb_t = 0.5 }
+	}
+	set_variable = { tnk_rebuild_last_crews_lost = tnk_rb_t }
+	subtract_from_variable = { tnk_rebuild_crews_var = tnk_rb_t }
+	clamp_variable = { var = tnk_rebuild_crews_var min = 0 }
+
+	tnk_rebuild_refresh = yes
+
+	# 7. Endings, milestones, events
+	if = {
+		limit = { check_variable = { tnk_rebuild_progress_var > tnk_rebuild_target_var } }
+		country_event = nf_tnk.112
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_days_left_var < 1 } }
+		country_event = nf_tnk.113
+	}
+	else_if = {
+		limit = { check_variable = { tnk_rebuild_fatigue_var > 99 } }
+		country_event = nf_tnk.111
+	}
+	else_if = {
+		limit = {
+			check_variable = { tnk_rebuild_progress_pct > 24.99 }
+			NOT = { has_country_flag = tnk_rebuild_milestone_1 }
+		}
+		set_country_flag = tnk_rebuild_milestone_1
+		country_event = nf_tnk.100
+	}
+	else_if = {
+		limit = {
+			check_variable = { tnk_rebuild_progress_pct > 49.99 }
+			NOT = { has_country_flag = tnk_rebuild_milestone_2 }
+		}
+		set_country_flag = tnk_rebuild_milestone_2
+		country_event = nf_tnk.101
+	}
+	else_if = {
+		limit = {
+			check_variable = { tnk_rebuild_progress_pct > 74.99 }
+			NOT = { has_country_flag = tnk_rebuild_milestone_3 }
+		}
+		set_country_flag = tnk_rebuild_milestone_3
+		country_event = nf_tnk.102
+	}
+	else = {
+		tnk_rebuild_random_event = yes
+	}
+}
+
+# ~40% chance a month of a wasteland event; weights follow the state of the workforce,
+# logistics and fatigue. Each event sets its own cooldown flag (tnk_rebuild_ev_<id>).
+tnk_rebuild_random_event = {
+	set_temp_variable_to_random = { var = tnk_rb_roll min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { tnk_rb_roll < 40 } }
+		random_list = {
+			# Raiders on the Long 15 - more likely during shortages
+			10 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_99 }
+				modifier = { factor = 3 check_variable = { tnk_rebuild_supply_var < 1 } }
+				country_event = nf_tnk.99
+			}
+			# Saturnite turbine overload - needs the dam
+			6 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_103 }
+				modifier = { factor = 0 NOT = { has_completed_focus = tnkd_dam } }
+				country_event = nf_tnk.103
+			}
+			# The crew that forgot how to stop - overworked
+			8 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_104 }
+				modifier = { factor = 0 NOT = { check_variable = { tnk_rebuild_labour_state = 2 } } }
+				country_event = nf_tnk.104
+			}
+			# Walkout to Primm - fatigue 50+
+			8 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_105 }
+				modifier = { factor = 0 check_variable = { tnk_rebuild_fatigue_var < 50 } }
+				country_event = nf_tnk.105
+			}
+			# The statue of Dr. Klein - idle crews
+			8 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_106 }
+				modifier = { factor = 0 NOT = { check_variable = { tnk_rebuild_labour_state = 0 } } }
+				modifier = { factor = 0 check_variable = { tnk_rebuild_crews_var < 4 } }
+				country_event = nf_tnk.106
+			}
+			# Mobius' Mentats - fatigue 30+
+			6 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_107 }
+				modifier = { factor = 0 check_variable = { tnk_rebuild_fatigue_var < 30 } }
+				country_event = nf_tnk.107
+			}
+			# Blueprints beneath Nellis - needs Nellis, likelier when well supplied
+			5 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_108 }
+				modifier = { factor = 0 NOT = { controls_state = 154 } }
+				modifier = { factor = 2 check_variable = { tnk_rebuild_supply_var > 1.249 } }
+				country_event = nf_tnk.108
+			}
+			# Followers offer medics - likelier when crews are wearing out fast
+			5 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_109 }
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_medics }
+				modifier = { factor = 2 check_variable = { tnk_rebuild_last_crews_lost > 1 } }
+				country_event = nf_tnk.109
+			}
+			# Crimson Caravan contract - only when supply is tight
+			6 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_110 }
+				modifier = { factor = 0 check_variable = { tnk_rebuild_supply_var > 1.1 } }
+				country_event = nf_tnk.110
+			}
+			# 8 and 0 argue over the blueprints
+			5 = {
+				modifier = { factor = 0 has_country_flag = tnk_rebuild_ev_114 }
+				country_event = nf_tnk.114
+			}
+		}
+	}
+}
+
+# Ends the minigame. Set tnk_rebuild_legacy_share first (share of each final
+# specialization kept forever as tnk_rebuild_legacy_dynamic_modifier).
+tnk_rebuild_conclude = {
+	clr_country_flag = tnk_rebuild_active
+	clr_country_flag = tnk_rebuild_resting
+	set_country_flag = tnk_rebuild_concluded
+	# Surviving crews return half their manpower (crews are 500 men)
+	set_temp_variable = { tnk_rb_t = tnk_rebuild_crews_var }
+	add_to_temp_variable = { tnk_rb_t = tnk_rebuild_committed_var }
+	multiply_temp_variable = { tnk_rb_t = 250 }
+	round_temp_variable = tnk_rb_t
+	add_manpower = tnk_rb_t
+	set_variable = { tnk_rebuild_crews_var = 0 }
+	set_variable = { tnk_rebuild_committed_var = 0 }
+	set_variable = { tnk_rebuild_legacy_civ_var = tnk_rebuild_civ_spec_var }
+	set_variable = { tnk_rebuild_legacy_mil_var = tnk_rebuild_mil_spec_var }
+	set_variable = { tnk_rebuild_legacy_log_var = tnk_rebuild_log_spec_var }
+	multiply_variable = { tnk_rebuild_legacy_civ_var = tnk_rebuild_legacy_share }
+	multiply_variable = { tnk_rebuild_legacy_mil_var = tnk_rebuild_legacy_share }
+	multiply_variable = { tnk_rebuild_legacy_log_var = tnk_rebuild_legacy_share }
+	remove_dynamic_modifier = { modifier = tnk_rebuild_dynamic_modifier }
+	if = {
+		limit = {
+			check_variable = { tnk_rebuild_legacy_share > 0 }
+			NOT = { has_dynamic_modifier = { modifier = tnk_rebuild_legacy_dynamic_modifier } }
+		}
+		add_dynamic_modifier = { modifier = tnk_rebuild_legacy_dynamic_modifier }
+	}
+	tnk_rebuild_refresh = yes
+}
+
+# Reindustrialization project payout, in the target state's scope (FROM of
+# tnkd_rebuild_project). ROOT = TNK. Tier = the active track's tier at completion.
+tnk_rebuild_project_payout = {
+	ROOT = { tnk_rebuild_snapshot = yes }
+	set_temp_variable = { tnk_rb_tier = ROOT.tnk_rebuild_tier_var }
+	if = {
+		limit = { ROOT = { check_variable = { tnk_rebuild_track_var = 3 } } }
+		# Road gangs: infrastructure, +3 logistics, metal and water per tier, 2 slots
+		add_extra_state_shared_building_slots = 2
+		for_loop_effect = {
+			start = 0
+			end = tnk_rb_tier
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = metal
+				amount = 1
+				show_state_in_tooltip = no
+			}
+			add_resource = {
+				type = water
+				amount = 1
+				show_state_in_tooltip = no
+			}
+		}
+		ROOT = {
+			set_temp_variable = { tnk_rebuild_logistics_var_change = tnk_rb_tier }
+			multiply_temp_variable = { tnk_rebuild_logistics_var_change = 3 }
+			update_tnk_rebuild_logistics_var = yes
+		}
+	}
+	else = {
+		# Masons (civ) / riveters (mil); while retraining: tier 1 civilian.
+		# Per tier: 2 slots + 1 factory; demand +1.5 per factory.
+		for_loop_effect = {
+			start = 0
+			end = tnk_rb_tier
+			add_extra_state_shared_building_slots = 2
+			if = {
+				limit = { ROOT = { check_variable = { tnk_rebuild_track_var = 2 } } }
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			else = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ROOT = {
+			set_temp_variable = { tnk_rebuild_demand_var_change = tnk_rb_tier }
+			multiply_temp_variable = { tnk_rebuild_demand_var_change = 1.5 }
+			update_tnk_rebuild_demand_var = yes
+		}
+	}
+	set_state_flag = tnk_rebuild_reindustrialized
+	ROOT = {
+		tnk_rebuild_exclude = yes
+		add_to_variable = { tnk_rebuild_projects_done_var = 1 }
+		set_temp_variable = { tnk_rebuild_progress_var_change = 3 }
+		update_tnk_rebuild_progress_var = yes
+	}
+}
+
+# Megafactory stage completed (tnkd_megafactory_* decisions): +4 progress, +3 demand
+# while the Great Rebuilding runs.
+tnk_rebuild_megafactory_stage_hook = {
+	if = {
+		limit = { has_country_flag = tnk_rebuild_active }
+		set_temp_variable = { tnk_rebuild_progress_var_change = 4 }
+		update_tnk_rebuild_progress_var = yes
+		set_temp_variable = { tnk_rebuild_demand_var_change = 3 }
+		update_tnk_rebuild_demand_var = yes
+	}
+}
+
 # Inserts a blank line in a tooltip, e.g. between effects in a focus completion_reward. Use as: newline = yes
 newline = {
 	custom_effect_tooltip = tnkd_newline_tt

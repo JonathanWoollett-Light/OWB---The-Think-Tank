@@ -47,3 +47,17 @@ tnkd_mojave_category = {
 	}
 	priority = 1000
 }
+
+tnkd_revitalization_category = {
+	icon = generic_industry
+	allowed = {
+		original_tag = TNK
+	}
+	visible = {
+		has_completed_focus = tnkd_reindustrialization
+	}
+	# Great Rebuilding status window (common/scripted_guis/tnkd_rebuilding_gui.txt)
+	scripted_gui = tnkd_rebuilding_gui
+	visible_when_empty = yes
+	priority = 1000
+}

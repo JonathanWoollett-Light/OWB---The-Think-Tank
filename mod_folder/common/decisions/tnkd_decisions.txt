@@ -1967,3 +1967,704 @@ tnkd_mojave_category = {
         }
     }
 }
+
+tnkd_revitalization_category = {
+    # --------------------------------------------------------------------------
+    # Mojave Revitalization - follows tnkd_reindustrialization and hosts THE GREAT
+    # REBUILDING (tnk_rebuild_* effects in tnkd_scripted_effect.txt, status window
+    # tnkd_rebuilding_gui). Groups:
+    #   workforce      - raise / stand down / rest the lobotomite labour crews
+    #   specialization - retrain the crews (switching costs 21 days of no growth)
+    #   projects       - per-state reindustrialization (the old focus reward, paid
+    #                    out by tier of the active specialization)
+    #   logistics      - one-off capacity investments
+    #   megafactory    - staged construction at Nellis AFB (state 154)
+    # --------------------------------------------------------------------------
+
+    # ---- Workforce ----
+    tnkd_rebuild_requisition_crews = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            has_manpower > 2000
+        }
+        cost = 10
+        days_remove = 14
+        ai_will_do = {
+            base = 5
+            modifier = { factor = 0 has_manpower < 10000 }
+        }
+        complete_effect = {
+            add_manpower = -2000
+        }
+        remove_effect = {
+            set_temp_variable = { tnk_rebuild_crews_var_change = 4 }
+            update_tnk_rebuild_crews_var = yes
+        }
+    }
+    tnkd_rebuild_mass_lobotomy = {
+        icon = generic_prepare_civil_war
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            has_manpower > 5000
+        }
+        cost = 25
+        days_remove = 30
+        days_re_enable = 90
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            add_manpower = -5000
+            add_stability = -0.03
+        }
+        remove_effect = {
+            set_temp_variable = { tnk_rebuild_crews_var_change = 10 }
+            update_tnk_rebuild_crews_var = yes
+        }
+    }
+    tnkd_rebuild_stand_down_crews = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_4_tt
+                check_variable = { tnk_rebuild_crews_var > 3.99 }
+            }
+        }
+        cost = 0
+        days_re_enable = 14
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_crews_var_change = -4 }
+            update_tnk_rebuild_crews_var = yes
+            add_manpower = 1500
+        }
+    }
+    tnkd_rebuild_rest_rotation = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            check_variable = { tnk_rebuild_fatigue_var > 19 }
+        }
+        cost = 15
+        days_remove = 30
+        days_re_enable = 60
+        ai_will_do = {
+            base = 0
+            modifier = { add = 10 check_variable = { tnk_rebuild_fatigue_var > 59 } }
+        }
+        complete_effect = {
+            custom_effect_tooltip = tnk_rebuild_resting_tt
+            set_country_flag = tnk_rebuild_resting
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+        remove_effect = {
+            clr_country_flag = tnk_rebuild_resting
+            set_temp_variable = { tnk_rebuild_fatigue_var_change = -30 }
+            update_tnk_rebuild_fatigue_var = yes
+        }
+    }
+
+    # ---- Specialization: switching starts 21 days of retraining (track 0) ----
+    tnkd_rebuild_retrain_civ = {
+        icon = generic_industry
+        allowed = { original_tag = TNK }
+        visible = {
+            has_country_flag = tnk_rebuild_active
+            NOT = { check_variable = { tnk_rebuild_track_var = 1 } }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_not_retraining_tt
+                NOT = { check_variable = { tnk_rebuild_track_var = 0 } }
+            }
+        }
+        cost = 10
+        days_remove = 21
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            custom_effect_tooltip = tnk_rebuild_retrain_tt
+            set_variable = { tnk_rebuild_pending_track_var = 1 }
+            set_variable = { tnk_rebuild_track_var = 0 }
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+        remove_effect = {
+            custom_effect_tooltip = tnk_rebuild_track_set_civ_tt
+            set_variable = { tnk_rebuild_track_var = 1 }
+            set_variable = { tnk_rebuild_pending_track_var = 0 }
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+    }
+    tnkd_rebuild_retrain_mil = {
+        icon = generic_factory
+        allowed = { original_tag = TNK }
+        visible = {
+            has_country_flag = tnk_rebuild_active
+            NOT = { check_variable = { tnk_rebuild_track_var = 2 } }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_not_retraining_tt
+                NOT = { check_variable = { tnk_rebuild_track_var = 0 } }
+            }
+        }
+        cost = 10
+        days_remove = 21
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            custom_effect_tooltip = tnk_rebuild_retrain_tt
+            set_variable = { tnk_rebuild_pending_track_var = 2 }
+            set_variable = { tnk_rebuild_track_var = 0 }
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+        remove_effect = {
+            custom_effect_tooltip = tnk_rebuild_track_set_mil_tt
+            set_variable = { tnk_rebuild_track_var = 2 }
+            set_variable = { tnk_rebuild_pending_track_var = 0 }
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+    }
+    tnkd_rebuild_retrain_log = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        visible = {
+            has_country_flag = tnk_rebuild_active
+            NOT = { check_variable = { tnk_rebuild_track_var = 3 } }
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_not_retraining_tt
+                NOT = { check_variable = { tnk_rebuild_track_var = 0 } }
+            }
+        }
+        cost = 10
+        days_remove = 21
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            custom_effect_tooltip = tnk_rebuild_retrain_tt
+            set_variable = { tnk_rebuild_pending_track_var = 3 }
+            set_variable = { tnk_rebuild_track_var = 0 }
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+        remove_effect = {
+            custom_effect_tooltip = tnk_rebuild_track_set_log_tt
+            set_variable = { tnk_rebuild_track_var = 3 }
+            set_variable = { tnk_rebuild_pending_track_var = 0 }
+            hidden_effect = { tnk_rebuild_refresh = yes }
+        }
+    }
+
+    # ---- Reindustrialization projects (one per Mojave state) ----
+    # The old tnkd_reindustrialization reward, state by state. Payout depends on the
+    # ACTIVE specialization when the project ends (tnk_rebuild_project_payout).
+    tnkd_rebuild_project = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        state_target = yes
+        targets = { 13 45 46 47 67 77 106 137 154 173 211 236 241 243 252 271 293 301 313 329 344 347 380 417 500 552 573 589 592 603 613 620 939 940 941 }
+        target_trigger = {
+            FROM = {
+                is_owned_and_controlled_by = ROOT
+                tnk_is_mojave_state = yes
+                NOT = { has_state_flag = tnk_rebuild_reindustrialized }
+            }
+        }
+        on_map_mode = map_and_decisions_view
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            FROM = { has_active_resistance = no }
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_2_tt
+                check_variable = { tnk_rebuild_crews_var > 1.99 }
+            }
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_project_slot_tt
+                check_variable = { tnk_rebuild_projects_active_var < tnk_rebuild_projects_max_var }
+            }
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_supply_75_tt
+                check_variable = { tnk_rebuild_supply_var > 0.749 }
+            }
+        }
+        fire_only_once = yes
+        cost = 15
+        days_remove = 60
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_committed_var_change = 2 }
+            update_tnk_rebuild_committed_var = yes
+            add_to_variable = { tnk_rebuild_projects_active_var = 1 }
+        }
+        remove_effect = {
+            custom_effect_tooltip = tnk_rebuild_project_payout_tt
+            hidden_effect = {
+                FROM = { tnk_rebuild_project_payout = yes }
+            }
+            set_temp_variable = { tnk_rebuild_committed_var_change = -2 }
+            update_tnk_rebuild_committed_var = yes
+            subtract_from_variable = { tnk_rebuild_projects_active_var = 1 }
+            clamp_variable = { var = tnk_rebuild_projects_active_var min = 0 }
+        }
+    }
+
+    # ---- Logistics and resources ----
+    tnkd_rebuild_long_15 = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_3_tt
+                check_variable = { tnk_rebuild_crews_var > 2.99 }
+            }
+        }
+        cost = 40
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_committed_var_change = 3 }
+            update_tnk_rebuild_committed_var = yes
+        }
+        remove_effect = {
+            set_temp_variable = { tnk_rebuild_logistics_var_change = 8 }
+            update_tnk_rebuild_logistics_var = yes
+            set_temp_variable = { tnk_rebuild_committed_var_change = -3 }
+            update_tnk_rebuild_committed_var = yes
+        }
+    }
+    tnkd_rebuild_rail_spur = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = {
+                OR = {
+                    state = 154
+                    state = 252
+                }
+            }
+        }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            controls_state = 154
+            controls_state = 252
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_log_spec_20_tt
+                check_variable = { tnk_rebuild_log_spec_var > 0.199 }
+            }
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_4_tt
+                check_variable = { tnk_rebuild_crews_var > 3.99 }
+            }
+        }
+        cost = 50
+        days_remove = 90
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_committed_var_change = 4 }
+            update_tnk_rebuild_committed_var = yes
+        }
+        remove_effect = {
+            set_temp_variable = { tnk_rebuild_logistics_var_change = 12 }
+            update_tnk_rebuild_logistics_var = yes
+            set_temp_variable = { tnk_rebuild_committed_var_change = -4 }
+            update_tnk_rebuild_committed_var = yes
+        }
+    }
+    tnkd_revitalize_rebuild_roads = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_4_tt
+                check_variable = { tnk_rebuild_crews_var > 3.99 }
+            }
+        }
+        cost = 40
+        days_remove = 45
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_committed_var_change = 4 }
+            update_tnk_rebuild_committed_var = yes
+        }
+        remove_effect = {
+            tnk_rebuild_snapshot = yes
+            every_owned_state = {
+                limit = {
+                    tnk_is_mojave_state = yes
+                    is_controlled_by = ROOT
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            hidden_effect = { tnk_rebuild_exclude = yes }
+            # +1 logistics per Mojave state (one infrastructure level each)
+            set_temp_variable = { tnk_rebuild_logistics_var_change = tnk_rebuild_mojave_states }
+            update_tnk_rebuild_logistics_var = yes
+            set_temp_variable = { tnk_rebuild_committed_var_change = -4 }
+            update_tnk_rebuild_committed_var = yes
+        }
+    }
+    tnkd_revitalize_water_purifiers = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            has_completed_focus = tnkd_dam
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_3_tt
+                check_variable = { tnk_rebuild_crews_var > 2.99 }
+            }
+        }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_committed_var_change = 3 }
+            update_tnk_rebuild_committed_var = yes
+        }
+        remove_effect = {
+            every_owned_state = {
+                limit = {
+                    tnk_is_mojave_state = yes
+                    is_controlled_by = ROOT
+                }
+                add_resource = {
+                    type = water
+                    amount = 1
+                    show_state_in_tooltip = no
+                }
+            }
+            custom_effect_tooltip = tnk_rebuild_purifiers_tt
+            set_country_flag = tnk_rebuild_purifiers
+            set_temp_variable = { tnk_rebuild_logistics_var_change = 4 }
+            update_tnk_rebuild_logistics_var = yes
+            set_temp_variable = { tnk_rebuild_committed_var_change = -3 }
+            update_tnk_rebuild_committed_var = yes
+        }
+    }
+    tnkd_revitalize_reopen_mines = {
+        icon = generic_industry
+        allowed = { original_tag = TNK }
+        visible = { has_country_flag = tnk_rebuild_active }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnk_rebuild_free_crews_3_tt
+                check_variable = { tnk_rebuild_crews_var > 2.99 }
+            }
+        }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            set_temp_variable = { tnk_rebuild_committed_var_change = 3 }
+            update_tnk_rebuild_committed_var = yes
+        }
+        remove_effect = {
+            every_owned_state = {
+                limit = {
+                    tnk_is_mojave_state = yes
+                    is_controlled_by = ROOT
+                }
+                add_resource = {
+                    type = metal
+                    amount = 1
+                    show_state_in_tooltip = no
+                }
+            }
+            # Ore trains need hauling.
+            set_temp_variable = { tnk_rebuild_demand_var_change = 4 }
+            update_tnk_rebuild_demand_var = yes
+            set_temp_variable = { tnk_rebuild_committed_var_change = -3 }
+            update_tnk_rebuild_committed_var = yes
+        }
+    }
+    tnkd_revitalize_resettlement = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        cost = 35
+        days_remove = 30
+        days_re_enable = 180
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            add_manpower = 3000
+            add_stability = 0.02
+        }
+    }
+
+    # ---- The Mojave Megafactory (sequential stages) ----
+    # While the Great Rebuilding runs each stage adds +4 progress and +3 demand
+    # (tnk_rebuild_megafactory_stage_hook); its buildings never count as player builds.
+    tnkd_megafactory_foundations = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 154 }
+        }
+        visible = {
+            has_country_flag = tnkd_megafactory_project
+            check_variable = { tnk_megafactory_stage = 0 }
+        }
+        available = {
+            controls_state = 154
+            has_manpower > 2000
+        }
+        cost = 75
+        days_remove = 90
+        fire_only_once = yes
+        ai_will_do = { base = 20 }
+        complete_effect = {
+            add_manpower = -2000
+        }
+        remove_effect = {
+            advance_tnk_megafactory_stage = yes
+            154 = {
+                add_extra_state_shared_building_slots = 4
+            }
+            set_temp_variable = { tnk_megafactory_construction_var_change = 0.05 }
+            update_tnk_megafactory_construction_var = yes
+            tnk_rebuild_megafactory_stage_hook = yes
+        }
+    }
+    tnkd_megafactory_superstructure = {
+        icon = generic_construction
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 154 }
+        }
+        visible = {
+            has_country_flag = tnkd_megafactory_project
+            check_variable = { tnk_megafactory_stage = 1 }
+        }
+        available = {
+            controls_state = 154
+            has_equipment = {
+                infantry_equipment > 999
+            }
+        }
+        cost = 100
+        days_remove = 120
+        fire_only_once = yes
+        ai_will_do = { base = 20 }
+        complete_effect = {
+            add_equipment_to_stockpile = {
+                type = infantry_equipment
+                amount = -1000
+            }
+        }
+        remove_effect = {
+            advance_tnk_megafactory_stage = yes
+            hidden_effect = { tnk_rebuild_snapshot = yes }
+            154 = {
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 2
+                    instant_build = yes
+                }
+            }
+            hidden_effect = { tnk_rebuild_exclude = yes }
+            tnk_rebuild_megafactory_stage_hook = yes
+        }
+    }
+    tnkd_megafactory_power_grid = {
+        icon = generic_industry
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = {
+                OR = {
+                    state = 154
+                    state = 252
+                }
+            }
+        }
+        visible = {
+            has_country_flag = tnkd_megafactory_project
+            check_variable = { tnk_megafactory_stage = 2 }
+        }
+        available = {
+            controls_state = 154
+            controls_state = 252
+        }
+        cost = 75
+        days_remove = 90
+        fire_only_once = yes
+        ai_will_do = { base = 20 }
+        remove_effect = {
+            advance_tnk_megafactory_stage = yes
+            # Saturnite turbines at the dam feed the megafactory.
+            154 = {
+                add_resource = {
+                    type = energy
+                    amount = 20
+                }
+            }
+            set_temp_variable = { tnk_megafactory_output_var_change = 0.03 }
+            update_tnk_megafactory_output_var = yes
+            tnk_rebuild_megafactory_stage_hook = yes
+        }
+    }
+    tnkd_megafactory_assembly_halls = {
+        icon = generic_factory
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 154 }
+        }
+        visible = {
+            has_country_flag = tnkd_megafactory_project
+            check_variable = { tnk_megafactory_stage = 3 }
+        }
+        available = {
+            controls_state = 154
+            has_manpower > 2000
+        }
+        cost = 100
+        days_remove = 120
+        fire_only_once = yes
+        ai_will_do = { base = 20 }
+        complete_effect = {
+            add_manpower = -2000
+        }
+        remove_effect = {
+            advance_tnk_megafactory_stage = yes
+            hidden_effect = { tnk_rebuild_snapshot = yes }
+            154 = {
+                add_building_construction = {
+                    type = arms_factory
+                    level = 3
+                    instant_build = yes
+                }
+            }
+            hidden_effect = { tnk_rebuild_exclude = yes }
+            tnk_rebuild_megafactory_stage_hook = yes
+        }
+    }
+    tnkd_megafactory_activation = {
+        icon = generic_factory
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 154 }
+        }
+        visible = {
+            has_country_flag = tnkd_megafactory_project
+            check_variable = { tnk_megafactory_stage = 4 }
+        }
+        available = {
+            controls_state = 154
+            has_stability > 0.6
+        }
+        cost = 150
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 20 }
+        remove_effect = {
+            advance_tnk_megafactory_stage = yes
+            tnk_rebuild_megafactory_stage_hook = yes
+            # The megafactory takes over a share of the projects.
+            if = {
+                limit = { has_country_flag = tnk_rebuild_active }
+                set_temp_variable = { tnk_rebuild_projects_max_var_change = 1 }
+                update_tnk_rebuild_projects_max_var = yes
+                set_temp_variable = { tnk_rebuild_mil_cap_var_change = 0.10 }
+                update_tnk_rebuild_mil_cap_var = yes
+            }
+            country_event = nf_tnk.98
+        }
+    }
+    tnkd_megafactory_expansion = {
+        icon = generic_factory
+        allowed = { original_tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 154 }
+        }
+        visible = {
+            check_variable = { tnk_megafactory_stage > 4 }
+        }
+        available = {
+            check_variable = { tnk_megafactory_expansions < 5 }
+            has_manpower > 1000
+        }
+        cost = 100
+        days_remove = 90
+        days_re_enable = 90
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            add_manpower = -1000
+        }
+        remove_effect = {
+            custom_effect_tooltip = tnk_megafactory_expansions_tt
+            add_to_variable = { tnk_megafactory_expansions = 1 }
+            add_offsite_building = {
+                type = arms_factory
+                level = 2
+            }
+        }
+    }
+    tnkd_megafactory_robotic_workforce = {
+        icon = generic_industry
+        allowed = { original_tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_automated_assembly
+        }
+        available = {
+            check_variable = { tnk_megafactory_stage > 2 }
+            has_equipment = {
+                support_robot_scurry_equipment > 499
+            }
+        }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 15 }
+        complete_effect = {
+            add_equipment_to_stockpile = {
+                type = support_robot_scurry_equipment
+                amount = -500
+            }
+        }
+        remove_effect = {
+            set_temp_variable = { tnk_megafactory_output_var_change = 0.05 }
+            update_tnk_megafactory_output_var = yes
+            set_temp_variable = { tnk_megafactory_consumer_goods_var_change = -0.02 }
+            update_tnk_megafactory_consumer_goods_var = yes
+            # Robots never tire: permanent crews for the Great Rebuilding
+            if = {
+                limit = { has_country_flag = tnk_rebuild_active }
+                set_temp_variable = { tnk_rebuild_crews_var_change = 6 }
+                update_tnk_rebuild_crews_var = yes
+                set_temp_variable = { tnk_rebuild_fatigue_var_change = -20 }
+                update_tnk_rebuild_fatigue_var = yes
+            }
+        }
+    }
+    tnkd_megafactory_consumer_programme = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_mojave_economic_miracle
+        }
+        available = {
+            check_variable = { tnk_megafactory_consumer_programmes < 3 }
+            check_variable = { tnk_megafactory_stage > 1 }
+        }
+        cost = 60
+        days_remove = 60
+        days_re_enable = 120
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            add_to_variable = { tnk_megafactory_consumer_programmes = 1 }
+            set_temp_variable = { tnk_megafactory_consumer_goods_var_change = -0.03 }
+            update_tnk_megafactory_consumer_goods_var = yes
+        }
+    }
+}

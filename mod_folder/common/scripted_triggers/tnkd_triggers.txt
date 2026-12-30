@@ -13,3 +13,12 @@ tnkd_sphere_controls_state = {
         }
 	}
 }
+
+# State scope: the state is part of the Mojave (strategic regions 3 and 32) - the area
+# tnkd_reindustrialization and the Great Rebuilding work on.
+tnk_is_mojave_state = {
+	OR = {
+		region = 3
+		region = 32
+	}
+}

@@ -1,0 +1,24 @@
+scripted_gui = {
+	# The Great Rebuilding status window inside tnkd_revitalization_category.
+	# Layout: interface/tnkd_rebuilding.gui; bar sprites: interface/tnkd_rebuilding.gfx.
+	# All values are kept current by tnk_rebuild_refresh (tnkd_scripted_effect.txt).
+	tnkd_rebuilding_gui = {
+		context_type = decision_category
+		window_name = "tnkd_rebuilding_window"
+
+		visible = {
+			original_tag = TNK
+		}
+
+		properties = {
+			tnkd_rb_progress_bar = { frame = tnk_rebuild_progress_pct }
+			tnkd_rb_time_bar = { frame = tnk_rebuild_time_pct }
+			tnkd_rb_civ_bar = { frame = tnk_rebuild_civ_pct }
+			tnkd_rb_mil_bar = { frame = tnk_rebuild_mil_pct }
+			tnkd_rb_log_bar = { frame = tnk_rebuild_log_pct }
+			tnkd_rb_load_bar = { frame = tnk_rebuild_load_pct }
+			tnkd_rb_fatigue_bar = { frame = tnk_rebuild_fatigue_var }
+			tnkd_rb_supply_bar = { frame = tnk_rebuild_supply_pct }
+		}
+	}
+}

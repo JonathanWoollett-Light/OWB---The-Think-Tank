@@ -177,6 +177,9 @@ TNK_crisis_behavior = {
 		tnkd_reindustrialization
 		tnkd_theoretical_production_focus
 		tnkd_dam
+		tnkd_mojave_megafactory
+		tnkd_automated_assembly
+		tnkd_mojave_economic_miracle
 		tnkd_clean_slate
 		tnkd_war_simulations
 		tnkd_dna_shattering

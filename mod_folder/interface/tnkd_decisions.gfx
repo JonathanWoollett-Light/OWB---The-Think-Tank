@@ -15,6 +15,11 @@ spriteTypes = {
         legacy_lazy_load = no
 	}
 	spriteType = {
+		name = "GFX_decision_cat_picture_megafactory"
+		texturefile = "gfx/interface/decisions/decision_cat_picture_megafactory.dds"
+        legacy_lazy_load = no
+	}
+	spriteType = {
 		name = "GFX_decision_cat_picture_mojave"
 		texturefile = "gfx/interface/decisions/decision_cat_picture_mojave.dds"
         legacy_lazy_load = no

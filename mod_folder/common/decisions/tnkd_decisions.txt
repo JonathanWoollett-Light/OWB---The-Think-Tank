@@ -1161,7 +1161,7 @@ tnkd_minor_category = {
             }
         }
         available = {
-            has_completed_focus = tnkd_offensive_infrastructure
+            has_completed_focus = tnkd_new_mojave
             owns_state = 106
             SKY = {
                 owns_state = 12
@@ -1202,7 +1202,7 @@ tnkd_minor_category = {
             }
         }
         available = {
-            has_completed_focus = tnkd_offensive_infrastructure
+            has_completed_focus = tnkd_new_mojave
             owns_state = 12
             WHT = {
                 owns_state = 72

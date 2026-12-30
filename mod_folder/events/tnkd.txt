@@ -3764,3 +3764,261 @@ country_event = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# Think Tank ultimatums nf_tnk.176-179 (conquest focuses send these instead of declaring war)
+# ---------------------------------------------------------------------------
+
+# The ultimatum (target; FROM = TNK)
+country_event = {
+	id = nf_tnk.176
+	title = nf_tnk.176.t
+	desc = nf_tnk.176.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.176" }
+	option = {
+		name = nf_tnk.176.a
+		ai_chance = {
+			base = 10
+			modifier = { factor = 3 FROM = { strength_ratio = { tag = ROOT ratio > 2 } } }
+			modifier = { factor = 3 FROM = { strength_ratio = { tag = ROOT ratio > 4 } } }
+			modifier = { factor = 2 OR = { has_idea = tnkd_doubting_the_goddess has_idea = tnkd_wht_horns_broken } }
+			modifier = { factor = 0 has_war = yes }
+		}
+		FROM = {
+			puppet = ROOT
+			country_event = { id = nf_tnk.177 days = 1 }
+		}
+	}
+	option = {
+		name = nf_tnk.176.b
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2 FROM = { strength_ratio = { tag = ROOT ratio > 1.5 } } }
+			modifier = { factor = 2 OR = { has_idea = tnkd_doubting_the_goddess has_idea = tnkd_wht_horns_broken } }
+		}
+		set_country_flag = tnk_tributary
+		add_ideas = tnkd_tribute_to_tnk
+		add_manpower = -1500
+		add_political_power = -50
+		diplomatic_relation = {
+			country = FROM
+			relation = non_aggression_pact
+			active = yes
+		}
+		FROM = { country_event = { id = nf_tnk.178 days = 1 } }
+	}
+	option = {
+		name = nf_tnk.176.c
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.3 FROM = { strength_ratio = { tag = ROOT ratio > 2 } } }
+			modifier = { factor = 0.5 OR = { has_idea = tnkd_doubting_the_goddess has_idea = tnkd_wht_horns_broken } }
+		}
+		FROM = {
+			declare_war_on = {
+				target = ROOT
+				type = annex_everything
+			}
+			country_event = { id = nf_tnk.179 days = 1 }
+		}
+	}
+}
+
+# They submit (TNK; FROM = target)
+country_event = {
+	id = nf_tnk.177
+	title = nf_tnk.177.t
+	desc = nf_tnk.177.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.177" }
+	option = {
+		name = nf_tnk.177.a
+		add_political_power = 25
+	}
+}
+
+# They pay tribute (TNK; FROM = target)
+country_event = {
+	id = nf_tnk.178
+	title = nf_tnk.178.t
+	desc = nf_tnk.178.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.178" }
+	option = {
+		name = nf_tnk.178.a
+		add_manpower = 1500
+		add_political_power = 50
+	}
+}
+
+# They refuse - war (TNK; FROM = target). The war is already declared in nf_tnk.176.c.
+country_event = {
+	id = nf_tnk.179
+	title = nf_tnk.179.t
+	desc = nf_tnk.179.d
+	picture = GFX_event_generic_raider_1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.179" }
+	option = {
+		name = nf_tnk.179.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Conquest build-up nf_tnk.180-185 (the focuses before the Ouroboros and White Legs ultimatums)
+# The weakening spirits they hand out also make the target likelier to accept nf_tnk.176.
+# ---------------------------------------------------------------------------
+
+# The Dark Pyramid - survey of Ouroboros (TNK)
+country_event = {
+	id = nf_tnk.180
+	title = nf_tnk.180.t
+	desc = nf_tnk.180.d
+	picture = GFX_event_oro_ouroboros
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.180" }
+	option = {
+		name = nf_tnk.180.a
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			name = tnkd_ouroboros_pyramid
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+	}
+	option = {
+		name = nf_tnk.180.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+		set_country_flag = tnk_oro_mapped
+		custom_effect_tooltip = tnkd_oro_mapped_tt
+	}
+}
+
+# A Voice in the Pyramid (ORO; FROM = TNK)
+country_event = {
+	id = nf_tnk.181
+	title = nf_tnk.181.t
+	desc = nf_tnk.181.d
+	picture = GFX_event_daughters_of_hecate
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.181" }
+	option = {
+		name = nf_tnk.181.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+		if = {
+			limit = { FROM = { has_country_flag = tnk_oro_mapped } }
+			add_timed_idea = { idea = tnkd_doubting_the_goddess days = 540 }
+		}
+		else = {
+			add_timed_idea = { idea = tnkd_doubting_the_goddess days = 365 }
+		}
+		FROM = { country_event = { id = nf_tnk.182 days = 1 } }
+	}
+	option = {
+		name = nf_tnk.181.b
+		ai_chance = { base = 40 }
+		add_political_power = -75
+		if = {
+			limit = { FROM = { has_country_flag = tnk_oro_mapped } }
+			add_timed_idea = { idea = tnkd_doubting_the_goddess days = 270 }
+		}
+		else = {
+			add_timed_idea = { idea = tnkd_doubting_the_goddess days = 180 }
+		}
+		FROM = { country_event = { id = nf_tnk.182 days = 1 } }
+	}
+}
+
+# Doubt in Ouroboros (TNK; FROM = ORO)
+country_event = {
+	id = nf_tnk.182
+	title = nf_tnk.182.t
+	desc = nf_tnk.182.d
+	picture = GFX_event_oro_ouroboros
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.182" }
+	option = {
+		name = nf_tnk.182.a
+		add_political_power = 25
+	}
+}
+
+# Tracking the White Legs (TNK)
+country_event = {
+	id = nf_tnk.183
+	title = nf_tnk.183.t
+	desc = nf_tnk.183.d
+	picture = GFX_event_CES_whitelegs
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.183" }
+	option = {
+		name = nf_tnk.183.a
+		ai_chance = { base = 50 }
+		army_experience = 20
+	}
+	option = {
+		name = nf_tnk.183.b
+		ai_chance = { base = 50 }
+		set_country_flag = tnk_wht_mapped
+		custom_effect_tooltip = tnkd_wht_mapped_tt
+	}
+}
+
+# Caravans Gone Silent (WHT; FROM = TNK)
+country_event = {
+	id = nf_tnk.184
+	title = nf_tnk.184.t
+	desc = nf_tnk.184.d
+	picture = GFX_event_CES_whitelegs
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.184" }
+	option = {
+		name = nf_tnk.184.a
+		ai_chance = { base = 60 }
+		add_manpower = -1000
+		if = {
+			limit = { FROM = { has_country_flag = tnk_wht_mapped } }
+			add_timed_idea = { idea = tnkd_wht_horns_broken days = 540 }
+		}
+		else = {
+			add_timed_idea = { idea = tnkd_wht_horns_broken days = 365 }
+		}
+		FROM = { country_event = { id = nf_tnk.185 days = 1 } }
+	}
+	option = {
+		name = nf_tnk.184.b
+		ai_chance = { base = 40 }
+		add_political_power = -50
+		if = {
+			limit = { FROM = { has_country_flag = tnk_wht_mapped } }
+			add_timed_idea = { idea = tnkd_wht_horns_broken days = 270 }
+		}
+		else = {
+			add_timed_idea = { idea = tnkd_wht_horns_broken days = 180 }
+		}
+		FROM = { country_event = { id = nf_tnk.185 days = 1 } }
+	}
+}
+
+# Spoils of the Ambush (TNK; FROM = WHT)
+country_event = {
+	id = nf_tnk.185
+	title = nf_tnk.185.t
+	desc = nf_tnk.185.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.185" }
+	option = {
+		name = nf_tnk.185.a
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 300
+		}
+	}
+}

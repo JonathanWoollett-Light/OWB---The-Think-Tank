@@ -125,13 +125,16 @@ TNK_crisis_behavior = {
 		# Stand alone, then expand outward into the wasteland.
 		tnkd_picking_sides
 		tnkd_going_alone
-		tnkd_offensive_infrastructure
 		tnkd_ally_sleepers
 		tnkd_waking_sleepers
 		tnkd_taking_sorrows
 		tnkd_taking_dead_horses
+		tnkd_ouroboros_pyramid
+		tnkd_ouroboros_whispers
 		tnkd_taking_ouroboros
 		tnkd_sky_1
+		tnkd_white_legs_tracking
+		tnkd_white_legs_horns
 		tnkd_taking_white_legs
 		tnkd_taking_tarwalkers
 		tnkd_larping_luddites

@@ -22,3 +22,12 @@ tnk_is_mojave_state = {
 		region = 32
 	}
 }
+
+# Country scope: this nation has been dealt with by the Think Tank without (or after) war -
+# it is TNK's subject, or it pays tribute after accepting an ultimatum (nf_tnk.176).
+tnk_pacified = {
+	OR = {
+		is_subject_of = TNK
+		has_country_flag = tnk_tributary
+	}
+}

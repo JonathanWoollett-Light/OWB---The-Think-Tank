@@ -850,6 +850,38 @@ ideas = {
 				army_org_factor = 0.05
 			}
 		}
+		# Given to a nation that pays tribute instead of fighting the Think Tank (nf_tnk.176.b).
+		tnkd_tribute_to_tnk = {
+			picture = caps_crown_jewel
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.10
+				political_power_gain = -0.10
+			}
+		}
+		# Given to Ouroboros by nf_tnk.181; makes them likelier to accept the nf_tnk.176 ultimatum.
+		tnkd_doubting_the_goddess = {
+			picture = generic_political_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = -0.10
+				political_power_gain = -0.10
+			}
+		}
+		# Given to the White Legs by nf_tnk.184; makes them likelier to accept the nf_tnk.176 ultimatum.
+		tnkd_wht_horns_broken = {
+			picture = pls_broken_warband
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.10
+				army_org_factor = -0.10
+				war_support_factor = -0.05
+			}
+		}
 		tnkd_veg_concessions = {
 			picture = VEG_The_House_Always_Wins
 			allowed = {

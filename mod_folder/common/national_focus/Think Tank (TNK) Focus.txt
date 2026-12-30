@@ -138,6 +138,9 @@ focus_tree = {
 		}
 		relative_position_id = tnk_personality_restoration
 		completion_reward = {
+			# Border wars with the Sky Reavers / White Legs open here (formerly behind
+			# the old Offensive infrastructure focus) so the New Mojave arc has fighting in it.
+			custom_effect_tooltip = tnkd_taking_sky_reavers_tt
 			custom_effect_tooltip = tnkd_new_mojave_tt_2
 			# Display what the Broken Mojave dynamic modifier brings, following the CLAUDE.md
 			# "adds_dynamic_modifier_tt" pattern. The modifier itself is added via the
@@ -2597,7 +2600,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		cost = 30
 		y = 7
-		x = 11
+		x = 12
 		relative_position_id = tnk_personality_restoration
 		available = {
 			has_completed_focus = tnk_personality_restoration
@@ -2974,145 +2977,27 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = tnkd_offensive_infrastructure
-		icon = GFX_goal_generic_construct_infrastructure
-		cost = 30
-		y = 0
-		x = 8
-		relative_position_id = tnkd_defensive_infrastructure
-		available = {
-			has_completed_focus = tnk_personality_restoration
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			custom_effect_tooltip = tnkd_taking_sky_reavers_tt
-			every_owned_state = {
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-			
-		}
-	}
-	focus = {
-		id = tnkd_ally_sleepers
-		icon = GFX_goal_tripartite_pact
-		cost = 30
-		y = 1
-		x = 0
-		relative_position_id = tnkd_offensive_infrastructure
-		prerequisite = {
-			focus = tnkd_offensive_infrastructure
-		}
-		bypass = {
-			NOT = { country_exists = SLE }
-		}
-		completion_reward = {
-			if = {
-				limit = {
-					TNK = { is_in_faction = no }
-				}
-				add_ideas = tnkd_humility
-			}
-			# Two nations of mad scientists - they like each other more.
-			add_opinion_modifier = { target = SLE modifier = tnkd_mad_scientists }
-			reverse_add_opinion_modifier = { target = SLE modifier = tnkd_mad_scientists }
-			SLE = { country_event = nf_tnk.61 }
-		}
-	}
-	focus = {
-		id = tnkd_waking_sleepers
-		icon = GFX_goal_CES_Sleepers
-		cost = 60
-		y = 1
-		relative_position_id = tnkd_ally_sleepers
-		prerequisite = {
-			focus = tnkd_ally_sleepers
-		}
-		available = {
-			1032 = {
-				tnkd_sphere_controls_state = yes
-			}
-			217 = {
-				tnkd_sphere_controls_state = yes
-			}
-		}
-		completion_reward = {
-			set_temp_variable = { tnk_brain_drain_var_change = -0.02 }
-			update_tnk_brain_drain_var = yes
-			if = {
-				limit = {
-					country_exists = SLE
-				}
-				SLE = {
-					add_offsite_building = {
-						type = arms_factory
-						level = 8
-					}
-					add_offsite_building = {
-						type = industrial_complex
-						level = 8
-					}
-					add_manpower = 4000
-				}
-			}
-			
-			1032 = {
-				add_extra_state_shared_building_slots = 8
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-				set_temp_variable = { pop_add = 4000 }
-				add_state_population = yes
-			}
-			217 = {
-				add_extra_state_shared_building_slots = 8
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-				set_temp_variable = { pop_add = 4000 }
-				add_state_population = yes
-			}
-		}
-	}
-	focus = {
 		id = tnkd_taking_sorrows
 		icon = GFX_goal_tnkd_sorrows
 		cost = 40
-		y = 1
-		x = 2
-		relative_position_id = tnkd_offensive_infrastructure
+		x = -3
+		y = 4
 		prerequisite = {
-			focus = tnkd_offensive_infrastructure
+			focus = tnkd_unity
+		}
+		relative_position_id = tnkd_next_steps
+		available = {
+			OR = {
+				is_neighbor_of = SOR
+				any_subject_country = { is_neighbor_of = SOR }
+			}
+			NOT = { has_war_with = SOR }
 		}
 		bypass = {
-			not = { country_exists = SOR }
+			OR = {
+				NOT = { country_exists = SOR }
+				SOR = { tnk_pacified = yes }
+			}
 		}
 		bypass_effect = {
 			add_war_support = 0.05
@@ -3120,10 +3005,8 @@ focus_tree = {
 		will_lead_to_war_with = SOR
 		completion_reward = {
 			add_war_support = 0.05
-			declare_war_on = {
-                target = SOR
-                type = annex_everything
-            }
+			custom_effect_tooltip = tnkd_ultimatum_tt
+			SOR = { country_event = nf_tnk.176 }
 		}
 	}
 	focus = {
@@ -3132,14 +3015,25 @@ focus_tree = {
 		cost = 40
 		y = 1
 		relative_position_id = tnkd_taking_sorrows
-		available = {
-			not = { country_exists = SOR }
-		}
 		prerequisite = {
 			focus = tnkd_taking_sorrows
 		}
+		available = {
+			OR = {
+				NOT = { country_exists = SOR }
+				SOR = { tnk_pacified = yes }
+			}
+			OR = {
+				is_neighbor_of = DEA
+				any_subject_country = { is_neighbor_of = DEA }
+			}
+			NOT = { has_war_with = DEA }
+		}
 		bypass = {
-			not = { country_exists = DEA }
+			OR = {
+				NOT = { country_exists = DEA }
+				DEA = { tnk_pacified = yes }
+			}
 		}
 		bypass_effect = {
 			add_war_support = 0.05
@@ -3147,26 +3041,88 @@ focus_tree = {
 		will_lead_to_war_with = DEA
 		completion_reward = {
 			add_war_support = 0.05
-			declare_war_on = {
-                target = DEA
-                type = annex_everything
-            }
+			custom_effect_tooltip = tnkd_ultimatum_tt
+			DEA = { country_event = nf_tnk.176 }
+		}
+	}
+	focus = {
+		id = tnkd_ouroboros_pyramid
+		icon = GFX_goal_ORO_Pyramid
+		cost = 30
+		y = 1
+		relative_position_id = tnkd_taking_dead_horses
+		prerequisite = {
+			focus = tnkd_taking_dead_horses
+		}
+		available = {
+			OR = {
+				NOT = { country_exists = DEA }
+				DEA = { tnk_pacified = yes }
+			}
+			OR = {
+				is_neighbor_of = ORO
+				any_subject_country = { is_neighbor_of = ORO }
+			}
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = ORO }
+				ORO = { tnk_pacified = yes }
+			}
+		}
+		completion_reward = {
+			country_event = nf_tnk.180
+		}
+	}
+	focus = {
+		id = tnkd_ouroboros_whispers
+		icon = GFX_goal_ORO_Molech
+		cost = 30
+		y = 1
+		relative_position_id = tnkd_ouroboros_pyramid
+		prerequisite = {
+			focus = tnkd_ouroboros_pyramid
+		}
+		available = {
+			country_exists = ORO
+			NOT = { has_war_with = ORO }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = ORO }
+				ORO = { tnk_pacified = yes }
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_ouroboros_whispers_tt
+			ORO = { country_event = nf_tnk.181 }
 		}
 	}
 	focus = {
 		id = tnkd_taking_ouroboros
-		icon = GFX_goal_tnkd_dead_horses
+		icon = GFX_goal_TTM_Ouroboros_Destroyed
 		cost = 40
 		y = 1
-		relative_position_id = tnkd_taking_dead_horses
-		available = {
-			not = { country_exists = DEA }
-		}
+		relative_position_id = tnkd_ouroboros_whispers
 		prerequisite = {
-			focus = tnkd_taking_dead_horses
+			focus = tnkd_ouroboros_whispers
+		}
+		available = {
+			OR = {
+				NOT = { country_exists = DEA }
+				DEA = { tnk_pacified = yes }
+			}
+			OR = {
+				is_neighbor_of = ORO
+				any_subject_country = { is_neighbor_of = ORO }
+			}
+			NOT = { has_war_with = ORO }
 		}
 		bypass = {
-			not = { country_exists = ORO }
+			OR = {
+				NOT = { country_exists = ORO }
+				ORO = { tnk_pacified = yes }
+			}
 		}
 		bypass_effect = {
 			add_war_support = 0.05
@@ -3174,10 +3130,8 @@ focus_tree = {
 		will_lead_to_war_with = ORO
 		completion_reward = {
 			add_war_support = 0.05
-			declare_war_on = {
-                target = ORO
-                type = annex_everything
-            }
+			custom_effect_tooltip = tnkd_ultimatum_tt
+			ORO = { country_event = nf_tnk.176 }
 		}
 	}
 	focus = {
@@ -3390,20 +3344,84 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = tnkd_white_legs_tracking
+		icon = GFX_goal_CES_White_Legs
+		cost = 30
+		x = 3
+		y = 4
+		prerequisite = {
+			focus = tnkd_unity
+		}
+		relative_position_id = tnkd_next_steps
+		available = {
+			OR = {
+				NOT = { country_exists = SKY }
+				SKY = { tnk_pacified = yes }
+			}
+			OR = {
+				is_neighbor_of = WHT
+				any_subject_country = { is_neighbor_of = WHT }
+			}
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = WHT }
+				WHT = { tnk_pacified = yes }
+			}
+		}
+		completion_reward = {
+			country_event = nf_tnk.183
+		}
+	}
+	focus = {
+		id = tnkd_white_legs_horns
+		icon = GFX_goal_CES_WHT_Cohort
+		cost = 30
+		y = 1
+		relative_position_id = tnkd_white_legs_tracking
+		prerequisite = {
+			focus = tnkd_white_legs_tracking
+		}
+		available = {
+			country_exists = WHT
+			NOT = { has_war_with = WHT }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = WHT }
+				WHT = { tnk_pacified = yes }
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = tnkd_white_legs_horns_tt
+			WHT = { country_event = nf_tnk.184 }
+		}
+	}
+	focus = {
 		id = tnkd_taking_white_legs
 		icon = GFX_goal_tnkd_white_legs
 		cost = 40
-		x = -2
 		y = 1
-		relative_position_id = tnkd_offensive_infrastructure
-		available = {
-			not = { country_exists = SKY }
-		}
 		prerequisite = {
-			focus = tnkd_offensive_infrastructure
+			focus = tnkd_white_legs_horns
+		}
+		relative_position_id = tnkd_white_legs_horns
+		available = {
+			OR = {
+				NOT = { country_exists = SKY }
+				SKY = { tnk_pacified = yes }
+			}
+			OR = {
+				is_neighbor_of = WHT
+				any_subject_country = { is_neighbor_of = WHT }
+			}
+			NOT = { has_war_with = WHT }
 		}
 		bypass = {
-			not = { country_exists = WHT }
+			OR = {
+				NOT = { country_exists = WHT }
+				WHT = { tnk_pacified = yes }
+			}
 		}
 		bypass_effect = {
 			add_war_support = 0.05
@@ -3411,26 +3429,36 @@ focus_tree = {
 		will_lead_to_war_with = WHT
 		completion_reward = {
 			add_war_support = 0.05
-			declare_war_on = {
-                target = WHT
-                type = annex_everything
-            }
+			custom_effect_tooltip = tnkd_ultimatum_tt
+			WHT = { country_event = nf_tnk.176 }
 		}
 	}
 	focus = {
 		id = tnkd_taking_tarwalkers
-		icon = GFX_goal_tnkd_white_legs
+		icon = GFX_goal_NCN_The_Tar_Walkers
 		cost = 40
+		x = -1
 		y = 1
 		relative_position_id = tnkd_taking_white_legs
-		available = {
-			not = { country_exists = WHT }
-		}
 		prerequisite = {
 			focus = tnkd_taking_white_legs
 		}
+		available = {
+			OR = {
+				NOT = { country_exists = WHT }
+				WHT = { tnk_pacified = yes }
+			}
+			OR = {
+				is_neighbor_of = TAR
+				any_subject_country = { is_neighbor_of = TAR }
+			}
+			NOT = { has_war_with = TAR }
+		}
 		bypass = {
-			not = { country_exists = TAR }
+			OR = {
+				NOT = { country_exists = TAR }
+				TAR = { tnk_pacified = yes }
+			}
 		}
 		bypass_effect = {
 			add_war_support = 0.05
@@ -3438,10 +3466,113 @@ focus_tree = {
 		will_lead_to_war_with = TAR
 		completion_reward = {
 			add_war_support = 0.05
-			declare_war_on = {
-                target = TAR
-                type = annex_everything
-            }
+			custom_effect_tooltip = tnkd_ultimatum_tt
+			TAR = { country_event = nf_tnk.176 }
+		}
+	}
+	focus = {
+		id = tnkd_ally_sleepers
+		icon = GFX_goal_tripartite_pact
+		cost = 30
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = tnkd_taking_white_legs
+		}
+		relative_position_id = tnkd_taking_white_legs
+		bypass = {
+			NOT = { country_exists = SLE }
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					TNK = { is_in_faction = no }
+				}
+				add_ideas = tnkd_humility
+			}
+			# Two nations of mad scientists - they like each other more.
+			add_opinion_modifier = { target = SLE modifier = tnkd_mad_scientists }
+			reverse_add_opinion_modifier = { target = SLE modifier = tnkd_mad_scientists }
+			SLE = { country_event = nf_tnk.61 }
+		}
+	}
+	focus = {
+		id = tnkd_waking_sleepers
+		icon = GFX_goal_CES_Sleepers
+		cost = 60
+		y = 1
+		relative_position_id = tnkd_ally_sleepers
+		prerequisite = {
+			focus = tnkd_ally_sleepers
+		}
+		available = {
+			1032 = {
+				tnkd_sphere_controls_state = yes
+			}
+			217 = {
+				tnkd_sphere_controls_state = yes
+			}
+		}
+		completion_reward = {
+			set_temp_variable = { tnk_brain_drain_var_change = -0.02 }
+			update_tnk_brain_drain_var = yes
+			if = {
+				limit = {
+					country_exists = SLE
+				}
+				SLE = {
+					add_offsite_building = {
+						type = arms_factory
+						level = 8
+					}
+					add_offsite_building = {
+						type = industrial_complex
+						level = 8
+					}
+					add_manpower = 4000
+				}
+			}
+			
+			1032 = {
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				set_temp_variable = { pop_add = 4000 }
+				add_state_population = yes
+			}
+			217 = {
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				set_temp_variable = { pop_add = 4000 }
+				add_state_population = yes
+			}
 		}
 	}
 	focus = {
@@ -3668,7 +3799,7 @@ focus_tree = {
 		id = tnkd_convergance
 		icon = GFX_goal_TEU_hail_the_brain
 		cost = 7
-		y=4
+		y = 6
 		relative_position_id = tnkd_unity
 		prerequisite = {
 			focus = tnkd_unity
@@ -3720,7 +3851,7 @@ focus_tree = {
 		id = tnkd_perfection_sync
 		icon = GFX_goal_tnkd_perfection_sync
 		cost = 30
-		y = 2
+		y = 3
 		relative_position_id = tnkd_convergance
 		prerequisite = {
 			focus = tnkd_true_convergance
@@ -3963,10 +4094,10 @@ focus_tree = {
 		icon = GFX_goal_NCR_Propaganda_1
 		cost = 90
 		y = 1
-		x = -3
-		relative_position_id = tnkd_unity
+		x = -1
+		relative_position_id = tnkd_convergance
 		prerequisite = {
-			focus = tnkd_unity
+			focus = tnkd_convergance
 		}
 		available = {
 			all_core_state = {
@@ -4002,10 +4133,10 @@ focus_tree = {
 		icon = GFX_goal_brahmin_cart
 		cost = 90
 		y = 1
-		x = 3
-		relative_position_id = tnkd_unity
+		x = 1
+		relative_position_id = tnkd_convergance
 		prerequisite = {
-			focus = tnkd_unity
+			focus = tnkd_convergance
 		}
 		available = {
 			all_core_state = {
@@ -4162,7 +4293,7 @@ focus_tree = {
 		id = tnkd_true_convergance
 		icon = GFX_goal_tnkd_true_convergance
 		cost = 120
-		y = 1
+		y = 2
 		x = 4
 		relative_position_id = tnkd_convergance
 		prerequisite = {
@@ -4457,7 +4588,7 @@ focus_tree = {
 		id = tnkd_mobius_convergance
 		icon = GFX_goal_tnkd_mobius_convergance
 		cost = 160
-		y = 1
+		y = 2
 		x = -4
 		relative_position_id = tnkd_convergance
 		prerequisite = {

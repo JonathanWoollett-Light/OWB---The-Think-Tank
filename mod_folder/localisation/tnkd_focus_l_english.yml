@@ -10,7 +10,11 @@
  tnkd_taking_dead_horses_desc:0 "Another petty thief plaguing the wasteland, another rodent to exterminate."
 
  tnkd_taking_ouroboros:0 "Ending the cycle"
- tnkd_taking_ouroboros_desc:0 "Another one of the victims Caesar traumatised so much they started larping too."
+ tnkd_taking_ouroboros_desc:0 "Hecate calls it a cycle of death and rebirth. We call it a loop with a broken exit condition. Ouroboros will kneel to Big Mountain, or the cycle ends here."
+ tnkd_ouroboros_pyramid:0 "The Dark Pyramid"
+ tnkd_ouroboros_pyramid_desc:0 "Beyond the Dead Horses lies Ouroboros, a city of the cast-out built around a black pyramid and a woman who claims a goddess speaks through her. Its generators are suspiciously good. Send the drones."
+ tnkd_ouroboros_whispers:0 "Whispers Beneath the Pyramid"
+ tnkd_ouroboros_whispers_desc:0 "A faith built on one voice can be broken by a second one. The Pyramid is full of pre-war speakers, and we are very good with speakers."
 
  tnkd_waking_sleepers:0 "Waking up"
  tnkd_waking_sleepers_desc:0 "For long has this land slept, unlike much of the wasteland there are resources unexploited, scraps not yet stolen, if we give a jump start with some of our technology the economic engine of this region can outperform expectations."
@@ -25,10 +29,11 @@
  tnkd_ces_treaty_mission:0 "Treaty of Boulder City"
 
  tnkd_taking_white_legs:0 "Hacking off the legs"
- tnkd_taking_white_legs_desc:0 "The bastard child of Ceasar's legion is just another barbarian plaguing the wasteland, like the others we will purge the infestation."
-
- tnkd_taking_white_legs:0 "Hacking off the legs"
- tnkd_taking_white_legs_desc:0 "The bastard child of Ceasar's legion is just another barbarian plaguing the wasteland, like the others we will purge the infestation."
+ tnkd_taking_white_legs_desc:0 "The bastard child of Caesar's Legion is just another barbarian plaguing the wasteland. Starved, unarmed and watched from the sky, Salt-Upon-Wounds may yet see sense. If not, like the others, we will purge the infestation."
+ tnkd_white_legs_tracking:0 "Tracking the Tribe"
+ tnkd_white_legs_tracking_desc:0 "The White Legs never stay in one place for long, which makes them hard to find and harder to reason with. A few dozen survey drones should fix the first problem."
+ tnkd_white_legs_horns:0 "Severing the Horns"
+ tnkd_white_legs_horns_desc:0 "The White Legs fancy themselves the horns of Caesar's bull, but their guns and denarii come up the same few caravan trails. Remove the caravans, and the horns are just bone."
  
  tnkd_taking_tarwalkers:0 "Scrubbing off"
  tnkd_taking_tarwalkers_desc:0 "More mess to clean up..."
@@ -44,8 +49,6 @@
  tnkd_defensive_infrastructure:0 "Defensive infrastructure"
  tnkd_defensive_infrastructure_desc:0 "We live in the fulcrum of the new world, they will come.. and we must defend it."
 
- tnkd_offensive_infrastructure:0 "Offensive infrastructure"
- tnkd_offensive_infrastructure_desc:0 "If we can secure our border regions and industrial power within them we will greatly raise our probability of survival."
  
  tnkd_new_mojave:0 "The New Mojave"
  tnkd_new_mojave_tt:0 "Controls §Y[47.GetName]§!, §Y[67.GetName]§!, §Y[137.GetName]§!, §Y[417.GetName]§!, §Y[46.GetName]§!, §Y[573.GetName]§! and §Y[552.GetName]§!."

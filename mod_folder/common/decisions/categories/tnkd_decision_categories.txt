@@ -61,3 +61,14 @@ tnkd_revitalization_category = {
 	visible_when_empty = yes
 	priority = 1000
 }
+
+tnkd_xenotech_category = {
+	icon = generic_operation
+	allowed = {
+		original_tag = TNK
+	}
+	visible = {
+		has_completed_focus = tnkd_sky_4
+	}
+	priority = 900
+}

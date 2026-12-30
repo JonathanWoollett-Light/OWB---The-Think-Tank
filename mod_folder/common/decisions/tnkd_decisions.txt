@@ -1621,6 +1621,103 @@ tnkd_minor_category = {
             add_popularity = { ideology = ruler popularity = 0.05 }
         }
     }
+
+    # ---- Brain Drain recovery (while tnk_brain_drain_dynamic_modifier is active) ----
+    tnkd_brain_recruit_savants = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        visible = {
+            has_dynamic_modifier = { modifier = tnk_brain_drain_dynamic_modifier }
+        }
+        available = {
+            check_variable = { tnk_brain_drain_var < 0 }
+        }
+        cost = 50
+        days_remove = 30
+        days_re_enable = 120
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_temp_variable = { tnk_brain_drain_var_change = 0.03 }
+            update_tnk_brain_drain_var = yes
+        }
+    }
+    tnkd_brain_reconstruct_research = {
+        icon = generic_operation
+        allowed = { tag = TNK }
+        visible = {
+            has_dynamic_modifier = { modifier = tnk_brain_drain_dynamic_modifier }
+        }
+        cost = 75
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_temp_variable = { tnk_brain_drain_var_change = 0.05 }
+            update_tnk_brain_drain_var = yes
+            add_tech_bonus = {
+                bonus = 0.5
+                uses = 1
+                category = industry_specialisation_category
+            }
+        }
+    }
+
+    # ---- House's personality matrix (after The Unlucky 38) ----
+    tnkd_house_matrix_decision = {
+        icon = generic_operation
+        allowed = { tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 211 }
+        }
+        visible = {
+            has_completed_focus = tnk_0_bitterness_against_robco_the_unlucky_38
+            NOT = { has_country_flag = tnk_house_matrix_decided }
+        }
+        cost = 50
+        days_remove = 45
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            country_event = nf_tnk.130
+        }
+    }
+    tnkd_securitron_sweep = {
+        icon = generic_prepare_civil_war
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnk_0_bitterness_against_robco
+            NOT = { has_country_flag = tnk_house_matrix_wiped }
+        }
+        cost = 25
+        days_remove = 30
+        days_re_enable = 180
+        ai_will_do = { base = 3 }
+        remove_effect = {
+            custom_effect_tooltip = tnkd_securitron_sweep_tt
+            clr_country_flag = tnk_story_ev_131
+            set_country_flag = { flag = tnk_story_ev_131 days = 365 value = 1 }
+            add_stability = 0.01
+        }
+    }
+
+    # ---- Mediating the Brain Trust (while Decohesion lasts) ----
+    tnkd_mediate_brain_trust = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        visible = {
+            has_dynamic_modifier = { modifier = tnk_decohesion_dynamic_modifier }
+        }
+        cost = 50
+        days_remove = 21
+        days_re_enable = 90
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_temp_variable = { tnk_decohesion_stability_var_change = 0.01 }
+            update_tnk_decohesion_stability_var = yes
+            set_temp_variable = { tnk_decohesion_org_var_change = 0.005 }
+            update_tnk_decohesion_org_var = yes
+        }
+    }
 }
 
 tnkd_mojave_category = {
@@ -2222,6 +2319,78 @@ tnkd_mojave_category = {
         }
     }
     # ---- Northern / Southern Mojave landmarks (one event each, nf_tnk.142-147) ----
+    tnkd_landmark_jacobstown = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = { highlight_states_trigger = { state = 313 } }
+        visible = { has_completed_focus = tnkd_northern_mojave }
+        available = { controls_state = 313 }
+        cost = 30
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = { country_event = nf_tnk.142 }
+    }
+    tnkd_landmark_bitter_springs = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = { highlight_states_trigger = { state = 106 } }
+        visible = { has_completed_focus = tnkd_northern_mojave }
+        available = { controls_state = 106 }
+        cost = 30
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = { country_event = nf_tnk.143 }
+    }
+    tnkd_landmark_boulder_city = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = { highlight_states_trigger = { state = 613 } }
+        visible = { has_completed_focus = tnkd_northern_mojave }
+        available = { controls_state = 613 }
+        cost = 30
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = { country_event = nf_tnk.144 }
+    }
+    tnkd_landmark_needles = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = { highlight_states_trigger = { state = 620 } }
+        visible = { has_completed_focus = tnkd_southern_mojave }
+        available = { controls_state = 620 }
+        cost = 30
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = { country_event = nf_tnk.145 }
+    }
+    tnkd_landmark_baker = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = { highlight_states_trigger = { state = 589 } }
+        visible = { has_completed_focus = tnkd_southern_mojave }
+        available = { controls_state = 589 }
+        cost = 30
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = { country_event = nf_tnk.146 }
+    }
+    tnkd_landmark_death_valley = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = { highlight_states_trigger = { state = 45 } }
+        visible = { has_completed_focus = tnkd_southern_mojave }
+        available = { controls_state = 45 }
+        cost = 30
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = { country_event = nf_tnk.147 }
+    }
     tnkd_offmap_industry_mission = {
         allowed = { tag = TNK }
         visible = { has_completed_focus = tnkd_new_mojave }
@@ -2298,6 +2467,168 @@ tnkd_mojave_category = {
                 type = arms_factory
                 level = 1
             }
+        }
+    }
+}
+
+tnkd_xenotech_category = {
+    # --------------------------------------------------------------------------
+    # Xenotech (after Excavate the Facility, tnkd_sky_4). Reverse-engineering raises
+    # tnk_xenotech_instability_var (0-100, -5/month); at 60+ containment breaches
+    # (nf_tnk.133) become likely, at 100 certain. K'tarr can calm it - for a price.
+    # --------------------------------------------------------------------------
+    tnkd_xeno_alien_blaster = {
+        icon = generic_operation
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_country_flag = tnk_xeno_blaster_done
+            add_tech_bonus = {
+                bonus = 1
+                uses = 2
+                category = infantry_weapons_tech_category
+            }
+            set_temp_variable = { tnk_xenotech_instability_var_change = 25 }
+            update_tnk_xenotech_instability_var = yes
+        }
+    }
+    tnkd_xeno_drone_cells = {
+        icon = generic_operation
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_country_flag = tnk_xeno_drones_done
+            add_tech_bonus = {
+                bonus = 1
+                uses = 2
+                category = robotics_tech_category
+            }
+            set_temp_variable = { tnk_xenotech_instability_var_change = 20 }
+            update_tnk_xenotech_instability_var = yes
+        }
+    }
+    tnkd_xeno_shielding = {
+        icon = generic_operation
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_country_flag = tnk_xeno_shielding_done
+            add_tech_bonus = {
+                bonus = 1
+                uses = 2
+                category = power_armor_tech_category
+            }
+            set_temp_variable = { tnk_xenotech_instability_var_change = 25 }
+            update_tnk_xenotech_instability_var = yes
+        }
+    }
+    tnkd_xeno_biology = {
+        icon = generic_operation
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            set_country_flag = tnk_xeno_biology_done
+            add_tech_bonus = {
+                bonus = 1
+                uses = 2
+                category = support_medical_tech_category
+            }
+            set_temp_variable = { tnk_xenotech_instability_var_change = 30 }
+            update_tnk_xenotech_instability_var = yes
+        }
+    }
+    tnkd_xeno_mothership_core = {
+        icon = generic_operation
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        available = {
+            has_country_flag = tnk_xeno_blaster_done
+            has_country_flag = tnk_xeno_drones_done
+            has_country_flag = tnk_xeno_shielding_done
+            has_country_flag = tnk_xeno_biology_done
+            custom_trigger_tooltip = {
+                tooltip = tnk_xenotech_below_40_tt
+                check_variable = { tnk_xenotech_instability_var < 40 }
+            }
+        }
+        cost = 100
+        days_remove = 120
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            add_tech_bonus = {
+                bonus = 1
+                uses = 3
+                category = air_tech_category
+            }
+            add_research_slot = 1
+            set_temp_variable = { tnk_xenotech_instability_var_change = 40 }
+            update_tnk_xenotech_instability_var = yes
+        }
+    }
+    tnkd_xeno_consult_ktarr = {
+        icon = generic_civil_support
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        cost = 25
+        days_remove = 14
+        days_re_enable = 60
+        ai_will_do = {
+            base = 0
+            modifier = { add = 10 check_variable = { tnk_xenotech_instability_var > 49 } }
+        }
+        remove_effect = {
+            set_country_flag = tnk_ktarr_consulted
+            set_temp_variable = { tnk_xenotech_instability_var_change = -25 }
+            update_tnk_xenotech_instability_var = yes
+            custom_effect_tooltip = tnkd_xeno_ktarr_request_tt
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = tnk_story_ev_134 } }
+                    random = {
+                        chance = 50
+                        country_event = { id = nf_tnk.134 days = 5 }
+                    }
+                }
+            }
+        }
+    }
+    tnkd_xeno_containment = {
+        icon = generic_prepare_civil_war
+        allowed = { original_tag = TNK }
+        visible = { has_completed_focus = tnkd_sky_4 }
+        available = {
+            has_manpower > 500
+        }
+        cost = 40
+        days_remove = 21
+        days_re_enable = 90
+        ai_will_do = {
+            base = 0
+            modifier = { add = 10 check_variable = { tnk_xenotech_instability_var > 59 } }
+        }
+        complete_effect = {
+            add_manpower = -500
+        }
+        remove_effect = {
+            set_temp_variable = { tnk_xenotech_instability_var_change = -15 }
+            update_tnk_xenotech_instability_var = yes
         }
     }
 }

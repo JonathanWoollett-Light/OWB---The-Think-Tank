@@ -21,10 +21,14 @@ on_actions = {
 				}
 				tnk_mojave_arc_random_event = yes
 			}
+			# Story expansion pulse (nf_tnk.128-156)
+			tnk_story_monthly = yes
 		}
 	}
 	on_daily_TNK = {
 		effect = {
+			# War-countdown midpoint / final-month events (nf_tnk.148-151)
+			tnk_war_countdown_tracker = yes
 			if = {
 				limit = {
 					NOT = { country_exists = MOJ }

@@ -331,3 +331,10 @@
  tnk_rebuild_supply_short:0 "§YShortage§!"
  tnk_rebuild_supply_ok:0 "§GSupplied§!"
  tnk_rebuild_supply_surplus:0 "§GSurplus§!"
+
+ # --- Story expansion ---
+ tnkd_xenotech_category:0 "Xenotech"
+ tnkd_xenotech_category_desc:0 "The facility beneath the airfield held more than K'tarr. Every device we reverse-engineer makes us stronger - and the labs less stable.\n\nXenotech instability: §Y[?tnk_xenotech_instability_var|0]§!/100 (falls by 5 a month; breaches become likely at §Y60§!)"
+ tnk_xenotech_instability_var_tt:0 "Modifies §HXenotech Instability§! by [?tnk_xenotech_instability_var_change|-0] (Current: [?tnk_xenotech_instability_var|-0] / 100)"
+ tnk_xenotech_below_40_tt:0 "Xenotech instability below §Y40§! (now [?tnk_xenotech_instability_var|0])"
+ tnk_lobotomite_awareness_var_tt:0 "Modifies §HLobotomite Awareness§! by [?tnk_lobotomite_awareness_var_change|+0] (Current: [?tnk_lobotomite_awareness_var|0])"

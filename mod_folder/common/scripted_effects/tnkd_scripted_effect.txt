@@ -969,6 +969,256 @@ tnk_mojave_arc_random_event = {
 	}
 }
 
+# ===========================================================================
+# STORY EXPANSION (nf_tnk.128-165): Brain Drain recovery, House's matrix, xenotech,
+# decohesion personality events, landmark missions, war-countdown beats, lobotomite
+# awakening, Angels of Death reputation and endgame callbacks.
+# ===========================================================================
+
+# Xenotech instability (tnkd_xenotech_category), 0-100. Incidents at 60+.
+update_tnk_xenotech_instability_var = {
+	custom_effect_tooltip = tnk_xenotech_instability_var_tt
+	add_to_variable = { tnk_xenotech_instability_var = tnk_xenotech_instability_var_change }
+	clamp_variable = { var = tnk_xenotech_instability_var min = 0 max = 100 }
+}
+# Lobotomite awareness: rises with uprisings, kindness and neglect; drives nf_tnk.152/153.
+update_tnk_lobotomite_awareness_var = {
+	custom_effect_tooltip = tnk_lobotomite_awareness_var_tt
+	add_to_variable = { tnk_lobotomite_awareness_var = tnk_lobotomite_awareness_var_change }
+	clamp_variable = { var = tnk_lobotomite_awareness_var min = 0 }
+}
+
+# Monthly story pulse (on_monthly_TNK). Each block is independent.
+tnk_story_monthly = {
+	# Xenotech: instability settles by 5 a month; incidents at 60+ (forced at 100)
+	if = {
+		limit = { has_completed_focus = tnkd_sky_4 }
+		add_to_variable = { tnk_xenotech_instability_var = -5 }
+		clamp_variable = { var = tnk_xenotech_instability_var min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { tnk_xenotech_instability_var > 99 } }
+			country_event = nf_tnk.133
+		}
+		else_if = {
+			limit = { check_variable = { tnk_xenotech_instability_var > 59 } }
+			random = {
+				chance = 30
+				country_event = nf_tnk.133
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = tnk_ktarr_consulted
+				NOT = { has_country_flag = tnk_story_ev_136 }
+				check_variable = { tnk_xenotech_instability_var < 30 }
+			}
+			random = {
+				chance = 8
+				country_event = nf_tnk.136
+			}
+		}
+	}
+	# Angels of Death reputation thresholds (one-off)
+	if = {
+		limit = {
+			check_variable = { tnk_angels_of_death_var < -0.149 }
+			NOT = { has_country_flag = tnk_story_angels_feared }
+		}
+		set_country_flag = tnk_story_angels_feared
+		country_event = { id = nf_tnk.154 days = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { tnk_angels_of_death_var < -0.299 }
+			NOT = { has_country_flag = tnk_story_angels_exodus }
+		}
+		set_country_flag = tnk_story_angels_exodus
+		country_event = { id = nf_tnk.155 days = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { tnk_angels_of_death_var > 0.149 }
+			NOT = { has_country_flag = tnk_story_angels_saviours }
+		}
+		set_country_flag = tnk_story_angels_saviours
+		country_event = { id = nf_tnk.156 days = 3 }
+	}
+	# Lobotomite awakening
+	if = {
+		limit = {
+			check_variable = { tnk_lobotomite_awareness_var > 3.99 }
+			NOT = { has_country_flag = tnk_lobotomite_council_held }
+		}
+		set_country_flag = tnk_lobotomite_council_held
+		country_event = { id = nf_tnk.153 days = 5 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { tnk_lobotomite_awareness_var > 1.99 }
+			NOT = { has_country_flag = tnk_story_ev_152 }
+			NOT = { has_country_flag = tnk_lobotomite_council_held }
+		}
+		random = {
+			chance = 25
+			country_event = nf_tnk.152
+		}
+	}
+	# One random character event a month at most (~30%)
+	set_temp_variable_to_random = { var = tnk_story_roll min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { tnk_story_roll < 30 } }
+		random_list = {
+			# Decohesion: the five minds pull apart
+			10 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_decohesion_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_137 }
+				country_event = nf_tnk.137
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_decohesion_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_138 }
+				country_event = nf_tnk.138
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_decohesion_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_139 }
+				country_event = nf_tnk.139
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_decohesion_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_140 }
+				country_event = nf_tnk.140
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_decohesion_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_141 }
+				country_event = nf_tnk.141
+			}
+			# Brain Drain: lost colleagues resurface
+			8 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_brain_drain_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_128 }
+				modifier = { factor = 0 NOT = { country_exists = NCR } }
+				country_event = nf_tnk.128
+			}
+			8 = {
+				modifier = { factor = 0 NOT = { has_dynamic_modifier = { modifier = tnk_brain_drain_dynamic_modifier } } }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_129 }
+				country_event = nf_tnk.129
+			}
+			# House's ghost in the machine
+			8 = {
+				modifier = { factor = 0 NOT = { has_completed_focus = tnk_0_bitterness_against_robco } }
+				modifier = { factor = 0 has_country_flag = tnk_house_matrix_wiped }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_131 }
+				country_event = nf_tnk.131
+			}
+			6 = {
+				modifier = { factor = 0 NOT = { has_completed_focus = tnk_0_bitterness_against_robco_the_unlucky_38 } }
+				modifier = { factor = 0 has_country_flag = tnk_house_matrix_wiped }
+				modifier = { factor = 0 has_country_flag = tnk_story_ev_132 }
+				modifier = { factor = 2 has_country_flag = tnk_house_matrix_kept }
+				country_event = nf_tnk.132
+			}
+			40 = { }
+		}
+	}
+}
+
+# Daily (on_daily_TNK): notices when a war countdown starts or is extended and fires
+# its midpoint (nf_tnk.148 / .150) and final-month (nf_tnk.149 / .151) events.
+tnk_war_countdown_tracker = {
+	if = {
+		limit = { has_active_mission = tnkd_ncr_war_mission }
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_country_flag = tnk_ncr_countdown_tracked }
+					NOT = { check_variable = { tnk_ncr_countdown_len = global.tnk_ncr_war_countdown } }
+				}
+			}
+			set_country_flag = tnk_ncr_countdown_tracked
+			clr_country_flag = tnk_ncr_countdown_mid
+			clr_country_flag = tnk_ncr_countdown_end
+			set_variable = { tnk_ncr_countdown_start = global.num_days }
+			set_variable = { tnk_ncr_countdown_len = global.tnk_ncr_war_countdown }
+		}
+		set_temp_variable = { tnk_wc_left = tnk_ncr_countdown_start }
+		add_to_temp_variable = { tnk_wc_left = tnk_ncr_countdown_len }
+		subtract_from_temp_variable = { tnk_wc_left = global.num_days }
+		set_temp_variable = { tnk_wc_half = tnk_ncr_countdown_len }
+		multiply_temp_variable = { tnk_wc_half = 0.5 }
+		if = {
+			limit = {
+				check_variable = { tnk_wc_left < tnk_wc_half }
+				check_variable = { tnk_wc_left > 30 }
+				NOT = { has_country_flag = tnk_ncr_countdown_mid }
+			}
+			set_country_flag = tnk_ncr_countdown_mid
+			country_event = nf_tnk.148
+		}
+		if = {
+			limit = {
+				check_variable = { tnk_wc_left < 31 }
+				NOT = { has_country_flag = tnk_ncr_countdown_end }
+			}
+			set_country_flag = tnk_ncr_countdown_end
+			country_event = nf_tnk.149
+		}
+	}
+	else = {
+		clr_country_flag = tnk_ncr_countdown_tracked
+	}
+	if = {
+		limit = { has_active_mission = tnkd_ces_war_mission }
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_country_flag = tnk_ces_countdown_tracked }
+					NOT = { check_variable = { tnk_ces_countdown_len = global.tnk_ces_war_countdown } }
+				}
+			}
+			set_country_flag = tnk_ces_countdown_tracked
+			clr_country_flag = tnk_ces_countdown_mid
+			clr_country_flag = tnk_ces_countdown_end
+			set_variable = { tnk_ces_countdown_start = global.num_days }
+			set_variable = { tnk_ces_countdown_len = global.tnk_ces_war_countdown }
+		}
+		set_temp_variable = { tnk_wc_left = tnk_ces_countdown_start }
+		add_to_temp_variable = { tnk_wc_left = tnk_ces_countdown_len }
+		subtract_from_temp_variable = { tnk_wc_left = global.num_days }
+		set_temp_variable = { tnk_wc_half = tnk_ces_countdown_len }
+		multiply_temp_variable = { tnk_wc_half = 0.5 }
+		if = {
+			limit = {
+				check_variable = { tnk_wc_left < tnk_wc_half }
+				check_variable = { tnk_wc_left > 30 }
+				NOT = { has_country_flag = tnk_ces_countdown_mid }
+			}
+			set_country_flag = tnk_ces_countdown_mid
+			country_event = nf_tnk.150
+		}
+		if = {
+			limit = {
+				check_variable = { tnk_wc_left < 31 }
+				NOT = { has_country_flag = tnk_ces_countdown_end }
+			}
+			set_country_flag = tnk_ces_countdown_end
+			country_event = nf_tnk.151
+		}
+	}
+	else = {
+		clr_country_flag = tnk_ces_countdown_tracked
+	}
+}
+
+# Mojave Chapter landmark payout helper: +compliance gain for the Broken Mojave.
+tnk_landmark_secured = {
+	set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.05 }
+	update_tnk_broken_mojave_compliance_gain_var = yes
+}
+
+
 # Inserts a blank line in a tooltip, e.g. between effects in a focus completion_reward. Use as: newline = yes
 newline = {
 	custom_effect_tooltip = tnkd_newline_tt

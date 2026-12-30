@@ -502,7 +502,7 @@ country_event = {
 			country_event = nf_tnk.82
 		}
 		else = {
-			country_event = nf_tnk.83
+			country_event = nf_tnk.157
 		}
 	}
 }
@@ -517,7 +517,7 @@ country_event = {
 
 	option = {
 		name = nf_tnk.81.a
-		country_event = nf_tnk.83
+		country_event = nf_tnk.157
 	}
 }
 country_event = {
@@ -531,7 +531,7 @@ country_event = {
 
 	option = {
 		name = nf_tnk.82.a
-		country_event = nf_tnk.83
+		country_event = nf_tnk.157
 	}
 }
 # Epilogue - closing reflection
@@ -2052,6 +2052,8 @@ country_event = {
 	option = {
 		name = nf_tnk.106.a
 		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_lobotomite_awareness_var_change = 1 }
+		update_tnk_lobotomite_awareness_var = yes
 		add_stability = 0.03
 		set_temp_variable = { tnk_rebuild_crews_var_change = -2 }
 		update_tnk_rebuild_crews_var = yes
@@ -2191,6 +2193,8 @@ country_event = {
 	immediate = {
 		log = "[GetDateText]: [Root.GetName]: event nf_tnk.111"
 		# The uprising is the first sign the lobotomites can want things.
+		set_temp_variable = { tnk_lobotomite_awareness_var_change = 2 }
+		update_tnk_lobotomite_awareness_var = yes
 	}
 	option = {
 		name = nf_tnk.111.a
@@ -2709,6 +2713,8 @@ country_event = {
 	option = {
 		name = nf_tnk.127.a
 		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_lobotomite_awareness_var_change = 1 }
+		update_tnk_lobotomite_awareness_var = yes
 		add_stability = 0.02
 		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.02 }
 		update_tnk_broken_mojave_compliance_gain_var = yes
@@ -2717,6 +2723,986 @@ country_event = {
 		name = nf_tnk.127.b
 		ai_chance = { base = 50 }
 		add_manpower = 100
+	}
+}
+
+# ---------------------------------------------------------------------------
+# STORY EXPANSION events nf_tnk.128-165 (see tnk_story_monthly / tnk_war_countdown_tracker)
+# ---------------------------------------------------------------------------
+
+# --- Brain Drain ---
+# A familiar name in NCR records
+country_event = {
+	id = nf_tnk.128
+	title = nf_tnk.128.t
+	desc = nf_tnk.128.d
+	picture = GFX_event_clk_vault_office
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.128"
+		set_country_flag = { flag = tnk_story_ev_128 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.128.a
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		set_temp_variable = { tnk_brain_drain_var_change = 0.04 }
+		update_tnk_brain_drain_var = yes
+	}
+	option = {
+		name = nf_tnk.128.b
+		ai_chance = { base = 25 }
+		set_temp_variable = { tnk_brain_drain_var_change = 0.02 }
+		update_tnk_brain_drain_var = yes
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.03 }
+		update_tnk_angels_of_death_var = yes
+	}
+	option = {
+		name = nf_tnk.128.c
+		ai_chance = { base = 25 }
+	}
+}
+
+# The defector's notebook
+country_event = {
+	id = nf_tnk.129
+	title = nf_tnk.129.t
+	desc = nf_tnk.129.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.129"
+		set_country_flag = { flag = tnk_story_ev_129 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.129.a
+		ai_chance = { base = 60 }
+		add_political_power = -30
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = industry_specialisation_category
+		}
+		set_temp_variable = { tnk_brain_drain_var_change = 0.01 }
+		update_tnk_brain_drain_var = yes
+	}
+	option = {
+		name = nf_tnk.129.b
+		ai_chance = { base = 40 }
+	}
+}
+
+# --- House's matrix ---
+# The Matrix Speaks (tnkd_house_matrix_decision)
+country_event = {
+	id = nf_tnk.130
+	title = nf_tnk.130.t
+	desc = nf_tnk.130.d
+	picture = GFX_event_securitron_assembly_line
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.130"
+		set_country_flag = tnk_house_matrix_decided
+	}
+	option = {
+		name = nf_tnk.130.a
+		ai_chance = { base = 30 }
+		set_country_flag = tnk_house_matrix_kept
+		add_political_power = 100
+	}
+	option = {
+		name = nf_tnk.130.b
+		ai_chance = { base = 40 }
+		set_country_flag = tnk_house_matrix_wiped
+		add_stability = 0.05
+	}
+	option = {
+		name = nf_tnk.130.c
+		ai_chance = { base = 30 }
+		set_country_flag = tnk_house_matrix_interrogated
+		add_tech_bonus = {
+			bonus = 1
+			uses = 2
+			category = robotics_tech_category
+		}
+		add_stability = -0.02
+	}
+}
+
+# Securitron sabotage (random)
+country_event = {
+	id = nf_tnk.131
+	title = nf_tnk.131.t
+	desc = nf_tnk.131.d
+	picture = GFX_event_securitron_assembly_line
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.131"
+		set_country_flag = { flag = tnk_story_ev_131 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.131.a
+		ai_chance = { base = 40 }
+		add_manpower = -500
+	}
+	option = {
+		name = nf_tnk.131.b
+		ai_chance = { base = 40 }
+		add_political_power = -25
+	}
+	option = {
+		name = nf_tnk.131.c
+		ai_chance = { base = 20 }
+		add_stability = -0.03
+	}
+}
+
+# House's backup routine awakens (random; likelier if the matrix was kept)
+country_event = {
+	id = nf_tnk.132
+	title = nf_tnk.132.t
+	desc = nf_tnk.132.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.132"
+		set_country_flag = { flag = tnk_story_ev_132 days = 540 value = 1 }
+	}
+	option = {
+		name = nf_tnk.132.a
+		ai_chance = { base = 50 }
+		set_country_flag = tnk_house_matrix_wiped
+		clr_country_flag = tnk_house_matrix_kept
+		add_political_power = -50
+		add_stability = 0.02
+	}
+	option = {
+		name = nf_tnk.132.b
+		ai_chance = { base = 25 }
+		set_country_flag = tnk_house_bargain
+		add_political_power = 75
+		add_stability = -0.03
+	}
+	option = {
+		name = nf_tnk.132.c
+		ai_chance = { base = 25 }
+		set_country_flag = tnk_house_matrix_kept
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = robotics_tech_category
+		}
+	}
+}
+
+# --- Xenotech ---
+# Containment breach
+country_event = {
+	id = nf_tnk.133
+	title = nf_tnk.133.t
+	desc = nf_tnk.133.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.133" }
+	option = {
+		name = nf_tnk.133.a
+		ai_chance = { base = 50 }
+		add_manpower = -1000
+		set_temp_variable = { tnk_xenotech_instability_var_change = -30 }
+		update_tnk_xenotech_instability_var = yes
+	}
+	option = {
+		name = nf_tnk.133.b
+		ai_chance = { base = 50 }
+		add_stability = -0.05
+		set_temp_variable = { tnk_xenotech_instability_var_change = -50 }
+		update_tnk_xenotech_instability_var = yes
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = robotics_tech_category
+		}
+	}
+}
+
+# K'tarr's request (tnkd_xeno_consult_ktarr, 50%)
+country_event = {
+	id = nf_tnk.134
+	title = nf_tnk.134.t
+	desc = nf_tnk.134.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.134"
+		set_country_flag = tnk_story_ev_134
+	}
+	option = {
+		name = nf_tnk.134.a
+		ai_chance = { base = 40 }
+		add_manpower = -500
+		set_country_flag = tnk_ktarr_samples
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = support_medical_tech_category
+		}
+	}
+	option = {
+		name = nf_tnk.134.b
+		ai_chance = { base = 40 }
+		set_country_flag = tnk_ktarr_refused
+		set_temp_variable = { tnk_xenotech_instability_var_change = 20 }
+		update_tnk_xenotech_instability_var = yes
+	}
+	option = {
+		name = nf_tnk.134.c
+		ai_chance = { base = 20 }
+		set_country_flag = tnk_ktarr_signal_sent
+		add_research_slot = 1
+		custom_effect_tooltip = nf_tnk.134.c_tt
+		hidden_effect = { country_event = { id = nf_tnk.135 days = 120 } }
+	}
+}
+
+# The Signal (120 days after helping K'tarr signal the stars)
+country_event = {
+	id = nf_tnk.135
+	title = nf_tnk.135.t
+	desc = nf_tnk.135.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.135" }
+	option = {
+		name = nf_tnk.135.a
+		add_stability = -0.05
+		add_war_support = 0.05
+		add_tech_bonus = {
+			bonus = 1
+			uses = 2
+			category = air_tech_category
+		}
+	}
+}
+
+# K'tarr's gift (random, after consulting him, low instability)
+country_event = {
+	id = nf_tnk.136
+	title = nf_tnk.136.t
+	desc = nf_tnk.136.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.136"
+		set_country_flag = tnk_story_ev_136
+	}
+	option = {
+		name = nf_tnk.136.a
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = infantry_weapons_tech_category
+		}
+		set_temp_variable = { tnk_xenotech_instability_var_change = 10 }
+		update_tnk_xenotech_instability_var = yes
+	}
+}
+
+# --- Decohesion: the five minds pull apart ---
+# Klein vs Mobius
+country_event = {
+	id = nf_tnk.137
+	title = nf_tnk.137.t
+	desc = nf_tnk.137.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.137"
+		set_country_flag = { flag = tnk_story_ev_137 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.137.a
+		ai_chance = { base = 40 }
+		add_political_power = 50
+		set_temp_variable = { tnk_decohesion_stability_var_change = -0.01 }
+		update_tnk_decohesion_stability_var = yes
+	}
+	option = {
+		name = nf_tnk.137.b
+		ai_chance = { base = 30 }
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = robotics_tech_category
+		}
+		set_temp_variable = { tnk_decohesion_org_var_change = -0.01 }
+		update_tnk_decohesion_org_var = yes
+	}
+	option = {
+		name = nf_tnk.137.c
+		ai_chance = { base = 30 }
+		add_political_power = -40
+		set_temp_variable = { tnk_decohesion_stability_var_change = 0.01 }
+		update_tnk_decohesion_stability_var = yes
+	}
+}
+# Dala's cameras
+country_event = {
+	id = nf_tnk.138
+	title = nf_tnk.138.t
+	desc = nf_tnk.138.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.138"
+		set_country_flag = { flag = tnk_story_ev_138 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.138.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+		set_temp_variable = { tnk_decohesion_org_var_change = -0.01 }
+		update_tnk_decohesion_org_var = yes
+	}
+	option = {
+		name = nf_tnk.138.b
+		ai_chance = { base = 50 }
+		add_stability = -0.02
+		set_temp_variable = { tnk_decohesion_stability_var_change = 0.01 }
+		update_tnk_decohesion_stability_var = yes
+	}
+}
+# 8's song
+country_event = {
+	id = nf_tnk.139
+	title = nf_tnk.139.t
+	desc = nf_tnk.139.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.139"
+		set_country_flag = { flag = tnk_story_ev_139 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.139.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.03
+		set_temp_variable = { tnk_decohesion_stability_var_change = 0.01 }
+		update_tnk_decohesion_stability_var = yes
+		add_political_power = -20
+	}
+	option = {
+		name = nf_tnk.139.b
+		ai_chance = { base = 50 }
+		add_political_power = 30
+		set_temp_variable = { tnk_decohesion_stability_var_change = -0.01 }
+		update_tnk_decohesion_stability_var = yes
+	}
+}
+# 0's grudge
+country_event = {
+	id = nf_tnk.140
+	title = nf_tnk.140.t
+	desc = nf_tnk.140.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.140"
+		set_country_flag = { flag = tnk_story_ev_140 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.140.a
+		ai_chance = { base = 50 }
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 500
+		}
+		set_temp_variable = { tnk_decohesion_org_var_change = -0.01 }
+		update_tnk_decohesion_org_var = yes
+	}
+	option = {
+		name = nf_tnk.140.b
+		ai_chance = { base = 50 }
+		add_political_power = -30
+		set_temp_variable = { tnk_decohesion_org_var_change = 0.01 }
+		update_tnk_decohesion_org_var = yes
+	}
+}
+# Borous remembers
+country_event = {
+	id = nf_tnk.141
+	title = nf_tnk.141.t
+	desc = nf_tnk.141.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.141"
+		set_country_flag = { flag = tnk_story_ev_141 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.141.a
+		ai_chance = { base = 50 }
+		add_political_power = -25
+		set_temp_variable = { tnk_decohesion_stability_var_change = 0.01 }
+		update_tnk_decohesion_stability_var = yes
+		set_temp_variable = { tnk_decohesion_org_var_change = 0.005 }
+		update_tnk_decohesion_org_var = yes
+	}
+	option = {
+		name = nf_tnk.141.b
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = support_medical_tech_category
+		}
+		set_temp_variable = { tnk_decohesion_stability_var_change = -0.01 }
+		update_tnk_decohesion_stability_var = yes
+	}
+}
+
+# --- Landmarks of the Northern / Southern Mojave ---
+# Jacobstown
+country_event = {
+	id = nf_tnk.142
+	title = nf_tnk.142.t
+	desc = nf_tnk.142.d
+	picture = GFX_event_generic_desert_2
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.142" }
+	option = {
+		name = nf_tnk.142.a
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = support_medical_tech_category
+		}
+		313 = { add_compliance = 15 }
+		tnk_landmark_secured = yes
+	}
+	option = {
+		name = nf_tnk.142.b
+		ai_chance = { base = 50 }
+		add_manpower = 2000
+		313 = { add_resistance = 15 }
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.03 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+# Bitter Springs
+country_event = {
+	id = nf_tnk.143
+	title = nf_tnk.143.t
+	desc = nf_tnk.143.d
+	picture = GFX_event_generic_desert_1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.143" }
+	option = {
+		name = nf_tnk.143.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		106 = { add_compliance = 15 }
+		set_temp_variable = { tnk_angels_of_death_var_change = 0.03 }
+		update_tnk_angels_of_death_var = yes
+		tnk_landmark_secured = yes
+	}
+	option = {
+		name = nf_tnk.143.b
+		ai_chance = { base = 50 }
+		add_manpower = 1500
+		106 = { add_resistance = 10 }
+	}
+}
+# Boulder City
+country_event = {
+	id = nf_tnk.144
+	title = nf_tnk.144.t
+	desc = nf_tnk.144.d
+	picture = GFX_event_com_reconstruction1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.144" }
+	option = {
+		name = nf_tnk.144.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+		613 = { add_compliance = 10 }
+		tnk_landmark_secured = yes
+	}
+	option = {
+		name = nf_tnk.144.b
+		ai_chance = { base = 50 }
+		613 = {
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+# Needles
+country_event = {
+	id = nf_tnk.145
+	title = nf_tnk.145.t
+	desc = nf_tnk.145.d
+	picture = GFX_event_legion_slaves_2
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.145" }
+	option = {
+		name = nf_tnk.145.a
+		ai_chance = { base = 50 }
+		620 = {
+			add_compliance = 10
+			add_building_construction = {
+				type = bunker
+				level = 2
+				instant_build = yes
+			}
+		}
+		tnk_landmark_secured = yes
+	}
+	option = {
+		name = nf_tnk.145.b
+		ai_chance = { base = 50 }
+		add_manpower = 1000
+		add_war_support = 0.03
+	}
+}
+# Baker
+country_event = {
+	id = nf_tnk.146
+	title = nf_tnk.146.t
+	desc = nf_tnk.146.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.146" }
+	option = {
+		name = nf_tnk.146.a
+		ai_chance = { base = 50 }
+		589 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+			add_compliance = 10
+		}
+		tnk_landmark_secured = yes
+	}
+	option = {
+		name = nf_tnk.146.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+	}
+}
+# Death Valley
+country_event = {
+	id = nf_tnk.147
+	title = nf_tnk.147.t
+	desc = nf_tnk.147.d
+	picture = GFX_event_generic_desert
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.147" }
+	option = {
+		name = nf_tnk.147.a
+		ai_chance = { base = 50 }
+		45 = {
+			add_resource = {
+				type = energy
+				amount = 8
+			}
+		}
+		tnk_landmark_secured = yes
+	}
+	option = {
+		name = nf_tnk.147.b
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = power_armor_tech_category
+		}
+	}
+}
+
+# --- War countdowns ---
+# NCR midpoint: the Ranger envoy
+country_event = {
+	id = nf_tnk.148
+	title = nf_tnk.148.t
+	desc = nf_tnk.148.d
+	picture = GFX_event_desert_rangers_marching
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.148" }
+	option = {
+		name = nf_tnk.148.a
+		ai_chance = { base = 40 }
+		add_political_power = -40
+		add_stability = 0.03
+	}
+	option = {
+		name = nf_tnk.148.b
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+	}
+}
+# NCR final month: rangers at Big Mountain
+country_event = {
+	id = nf_tnk.149
+	title = nf_tnk.149.t
+	desc = nf_tnk.149.d
+	picture = GFX_event_desert_rangers_marching
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.149" }
+	option = {
+		name = nf_tnk.149.a
+		ai_chance = { base = 50 }
+		add_manpower = -500
+		add_war_support = 0.03
+	}
+	option = {
+		name = nf_tnk.149.b
+		ai_chance = { base = 50 }
+		add_political_power = 30
+		add_stability = -0.03
+	}
+}
+# CES midpoint: a frumentarius in the Mojave
+country_event = {
+	id = nf_tnk.150
+	title = nf_tnk.150.t
+	desc = nf_tnk.150.d
+	picture = GFX_event_legion_slaves
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.150" }
+	option = {
+		name = nf_tnk.150.a
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		add_war_support = 0.03
+	}
+	option = {
+		name = nf_tnk.150.b
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = infantry_tech_category
+		}
+	}
+}
+# CES final month: Caesar's ultimatum
+country_event = {
+	id = nf_tnk.151
+	title = nf_tnk.151.t
+	desc = nf_tnk.151.d
+	picture = GFX_event_legion_slaves_2
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.151" }
+	option = {
+		name = nf_tnk.151.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.05
+	}
+	option = {
+		name = nf_tnk.151.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		add_political_power = -30
+	}
+}
+
+# --- Lobotomite awakening ---
+# Questions in the Sink
+country_event = {
+	id = nf_tnk.152
+	title = nf_tnk.152.t
+	desc = nf_tnk.152.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.152"
+		set_country_flag = { flag = tnk_story_ev_152 days = 180 value = 1 }
+	}
+	option = {
+		name = nf_tnk.152.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_lobotomite_awareness_var_change = 1 }
+		update_tnk_lobotomite_awareness_var = yes
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = support_medical_tech_category
+		}
+	}
+	option = {
+		name = nf_tnk.152.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_lobotomite_awareness_var_change = -2 }
+		update_tnk_lobotomite_awareness_var = yes
+		add_stability = -0.02
+	}
+}
+# The First Lobotomite Council
+country_event = {
+	id = nf_tnk.153
+	title = nf_tnk.153.t
+	desc = nf_tnk.153.d
+	picture = GFX_event_com_riot_control_2
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.153" }
+	option = {
+		name = nf_tnk.153.a
+		ai_chance = { base = 35 }
+		set_country_flag = tnk_lobotomite_rights
+		add_stability = 0.05
+		add_manpower = -2000
+		set_temp_variable = { tnk_angels_of_death_var_change = 0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+	option = {
+		name = nf_tnk.153.b
+		ai_chance = { base = 35 }
+		set_country_flag = tnk_lobotomite_crushed
+		set_variable = { tnk_lobotomite_awareness_var = 0 }
+		add_stability = -0.03
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+	option = {
+		name = nf_tnk.153.c
+		ai_chance = { base = 30 }
+		set_country_flag = tnk_lobotomite_harnessed
+		add_research_slot = 1
+		add_stability = -0.05
+	}
+}
+
+# --- Angels of Death reputation ---
+# Feared (Angels of Death <= -15%)
+country_event = {
+	id = nf_tnk.154
+	title = nf_tnk.154.t
+	desc = nf_tnk.154.d
+	picture = GFX_event_generic_raider_1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.154" }
+	option = {
+		name = nf_tnk.154.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+		add_stability = -0.03
+	}
+	option = {
+		name = nf_tnk.154.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		set_temp_variable = { tnk_angels_of_death_var_change = 0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+# Exodus (Angels of Death <= -30%)
+country_event = {
+	id = nf_tnk.155
+	title = nf_tnk.155.t
+	desc = nf_tnk.155.d
+	picture = GFX_event_generic_desert_1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.155" }
+	option = {
+		name = nf_tnk.155.a
+		ai_chance = { base = 50 }
+		add_manpower = -3000
+		add_war_support = 0.05
+	}
+	option = {
+		name = nf_tnk.155.b
+		ai_chance = { base = 50 }
+		add_manpower = 2000
+		add_stability = -0.05
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+# Saviours (Angels of Death >= +15%)
+country_event = {
+	id = nf_tnk.156
+	title = nf_tnk.156.t
+	desc = nf_tnk.156.d
+	picture = GFX_event_followers_generic
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.156" }
+	option = {
+		name = nf_tnk.156.a
+		ai_chance = { base = 100 }
+		add_manpower = 3000
+		add_stability = 0.03
+	}
+}
+
+# --- Endgame callbacks: router between the retrospective (nf_tnk.80-82) and the
+# closing epilogue (nf_tnk.83). Each callback only fires if its trigger holds.
+country_event = {
+	id = nf_tnk.157
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.157"
+		country_event = { id = nf_tnk.158 days = 1 }
+		country_event = { id = nf_tnk.159 days = 1 }
+		country_event = { id = nf_tnk.160 days = 2 }
+		country_event = { id = nf_tnk.161 days = 3 }
+		country_event = { id = nf_tnk.162 days = 4 }
+		country_event = { id = nf_tnk.163 days = 5 }
+		country_event = { id = nf_tnk.164 days = 6 }
+		country_event = { id = nf_tnk.165 days = 7 }
+		country_event = { id = nf_tnk.83 days = 8 }
+	}
+}
+# The council's promise, kept
+country_event = {
+	id = nf_tnk.158
+	title = nf_tnk.158.t
+	desc = nf_tnk.158.d
+	picture = GFX_event_com_reconstruction1
+	is_triggered_only = yes
+	trigger = { has_country_flag = tnk_mojave_autonomy_promised }
+	option = {
+		name = nf_tnk.158.a
+		add_stability = 0.03
+	}
+}
+# The council's promise, broken
+country_event = {
+	id = nf_tnk.159
+	title = nf_tnk.159.t
+	desc = nf_tnk.159.d
+	picture = GFX_event_generic_factory_ruins_1
+	is_triggered_only = yes
+	trigger = { has_country_flag = tnk_mojave_autonomy_broken }
+	option = {
+		name = nf_tnk.159.a
+	}
+}
+# The Remnant oath
+country_event = {
+	id = nf_tnk.160
+	title = nf_tnk.160.t
+	desc = nf_tnk.160.d
+	picture = GFX_event_BOS_desert_patrol
+	is_triggered_only = yes
+	trigger = { has_country_flag = tnk_mojave_remnant_sanctuary }
+	option = {
+		name = nf_tnk.160.a
+		add_war_support = 0.03
+	}
+}
+# The Brains in the Sky
+country_event = {
+	id = nf_tnk.161
+	title = nf_tnk.161.t
+	desc = nf_tnk.161.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	trigger = { has_country_flag = tnk_mojave_brains_in_the_sky }
+	option = {
+		name = nf_tnk.161.a
+		add_stability = 0.02
+	}
+}
+# The Great Rebuilding remembered
+country_event = {
+	id = nf_tnk.162
+	title = nf_tnk.162.t
+	desc = {
+		text = nf_tnk.162.d_success
+		trigger = { has_country_flag = tnk_rebuild_success }
+	}
+	desc = {
+		text = nf_tnk.162.d_ended
+		trigger = { NOT = { has_country_flag = tnk_rebuild_success } }
+	}
+	picture = GFX_event_generic_factory_5
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_country_flag = tnk_rebuild_concluded
+			has_country_flag = tnk_rebuild_active
+		}
+	}
+	option = {
+		name = nf_tnk.162.a
+	}
+}
+# The ghost of House
+country_event = {
+	id = nf_tnk.163
+	title = nf_tnk.163.t
+	desc = {
+		text = nf_tnk.163.d_wiped
+		trigger = { has_country_flag = tnk_house_matrix_wiped }
+	}
+	desc = {
+		text = nf_tnk.163.d_bargain
+		trigger = {
+			NOT = { has_country_flag = tnk_house_matrix_wiped }
+			has_country_flag = tnk_house_bargain
+		}
+	}
+	desc = {
+		text = nf_tnk.163.d_kept
+		trigger = {
+			NOT = { has_country_flag = tnk_house_matrix_wiped }
+			NOT = { has_country_flag = tnk_house_bargain }
+		}
+	}
+	picture = GFX_event_securitron_assembly_line
+	is_triggered_only = yes
+	trigger = { has_country_flag = tnk_house_matrix_decided }
+	option = {
+		name = nf_tnk.163.a
+	}
+}
+# The visitor's legacy
+country_event = {
+	id = nf_tnk.164
+	title = nf_tnk.164.t
+	desc = {
+		text = nf_tnk.164.d_signal
+		trigger = { has_country_flag = tnk_ktarr_signal_sent }
+	}
+	desc = {
+		text = nf_tnk.164.d_quiet
+		trigger = { NOT = { has_country_flag = tnk_ktarr_signal_sent } }
+	}
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	trigger = { has_completed_focus = tnkd_sky_4 }
+	option = {
+		name = nf_tnk.164.a
+	}
+}
+# The lobotomites
+country_event = {
+	id = nf_tnk.165
+	title = nf_tnk.165.t
+	desc = {
+		text = nf_tnk.165.d_rights
+		trigger = { has_country_flag = tnk_lobotomite_rights }
+	}
+	desc = {
+		text = nf_tnk.165.d_crushed
+		trigger = { has_country_flag = tnk_lobotomite_crushed }
+	}
+	desc = {
+		text = nf_tnk.165.d_harnessed
+		trigger = { has_country_flag = tnk_lobotomite_harnessed }
+	}
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	trigger = { has_country_flag = tnk_lobotomite_council_held }
+	option = {
+		name = nf_tnk.165.a
 	}
 }
 

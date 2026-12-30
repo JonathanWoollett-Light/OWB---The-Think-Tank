@@ -1461,6 +1461,8 @@ focus_tree = {
 		}
 		relative_position_id = tnk_klein
 		completion_reward = {
+			set_temp_variable = { tnk_lobotomite_awareness_var_change = 1 }
+			update_tnk_lobotomite_awareness_var = yes
 			set_temp_variable = { science_change = -20000 }
 			tnk_change_science = yes
 			add_tech_bonus = {

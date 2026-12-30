@@ -1,5 +1,7 @@
 capital = 47
 
+set_country_flag = caps_exempt # As in base OWB: TNK sits outside the caps economy
+
 set_technology = {
 	basic_supply_transport_tech = 1
 	infantry_tech_level_tribal = 1 #They don't know how humans work
@@ -199,6 +201,7 @@ recruit_character = TNK_sink_book_chute
 recruit_character = TNK_sink_light_switch_01
 recruit_character = TNK_sink_light_switch_02
 recruit_character = TNK_sink_muggy
+recruit_character = TNK_stealth_suit
 
 # Field commanders. The base setup gave TNK no generals, so any war that broke out
 # before they researched/recruited one ran with no commander on the front. Spawn one

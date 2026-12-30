@@ -669,6 +669,7 @@ country_event = {
 				}
 			}
 			TNK = {
+				create_new_owb_country = yes
 				add_manpower = 100
 				47 = { add_core_of = TNK }
 				add_offsite_building = {
@@ -729,6 +730,7 @@ country_event = {
 					target = MOJ
 					type = annex_everything
 				}
+				create_or_join_big_mt = yes
 			}
 		}
 	}

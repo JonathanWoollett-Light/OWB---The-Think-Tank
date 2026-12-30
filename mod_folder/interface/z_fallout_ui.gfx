@@ -24,6 +24,10 @@ spriteTypes = {
 		name = "GFX_3d_view_placeholder_3"
 		textureFile = "gfx/interface/3d_view_placeholder.dds"
 	}
+	spriteType = {
+		name = "GFX_generic_text_bg_48_owb"
+		textureFile = "gfx/interface/stateview/generic_text_bg_48_owb.dds"
+	}
 	frameAnimatedSpriteType = {
 		name = "GFX_event_header_animated"
 		texturefile = "gfx/interface/decisionview/event_header_bg_animated.dds"

@@ -74,8 +74,8 @@ country_event = {
 	}
 }
 country_event = {
-	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.21" }
-	id = nf_tnk.21
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.92" }
+	id = nf_tnk.92
 	title = tnkd_next_steps
 	desc = tnkd_next_steps_desc
 	picture = GFX_event_big_mt_event_weird_science
@@ -83,7 +83,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		name = nf_tnk.21.a
+		name = nf_tnk.92.a
 		capital_scope = {
 			add_extra_state_shared_building_slots = 15
 			add_building_construction = {
@@ -108,7 +108,7 @@ country_event = {
 	}
 
 	option = {
-		name = nf_tnk.21.b
+		name = nf_tnk.92.b
         every_owned_state = {
 			add_building_construction = {
 				type = anti_air_building
@@ -132,62 +132,62 @@ country_event = {
 	}
 }
 country_event = {
-	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.22" }
-	id = nf_tnk.22
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.93" }
+	id = nf_tnk.93
 	title = tnkd_little_green_dot
-	desc = nf_tnk.22.d
+	desc = nf_tnk.93.d
 	picture = GFX_event_big_mt_event_weird_science
 
 	is_triggered_only = yes
 
 	option = {
-		name = nf_tnk.22.a
+		name = nf_tnk.93.a
 		add_war_support = 0.05
 	}
 
 	option = {
-		name = nf_tnk.22.b
+		name = nf_tnk.93.b
 		add_stability = 0.05
 	}
 }
 country_event = {
-	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.23" }
-	id = nf_tnk.23
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.94" }
+	id = nf_tnk.94
 	title = tnkd_mobius_convergance
-	desc = nf_tnk.23.d
+	desc = nf_tnk.94.d
 	picture = GFX_event_big_mt_event_weird_science
 
 	is_triggered_only = yes
 
 	option = {
-		name = nf_tnk.23.a
+		name = nf_tnk.94.a
 		country_event = nf_tnk.33
 	}
 }
 country_event = {
-	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.24" }
-	id = nf_tnk.24
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.95" }
+	id = nf_tnk.95
 	title = tnkd_true_convergance
-	desc = nf_tnk.24.d
+	desc = nf_tnk.95.d
 	picture = GFX_event_big_mt_event_weird_science
 
 	is_triggered_only = yes
 
 	option = {
-		name = nf_tnk.24.a
+		name = nf_tnk.95.a
 		country_event = nf_tnk.33
 	}
 }
 country_event = {
-	id = nf_tnk.26
+	id = nf_tnk.96
 	title = tnkd_shoot_it_down
-	desc = nf_tnk.26.d
+	desc = nf_tnk.96.d
 	picture = GFX_event_big_mt_event_weird_science
 
 	is_triggered_only = yes
 
 	option = {
-		name = nf_tnk.26.a
+		name = nf_tnk.96.a
 	}
 }
 country_event = {
@@ -292,7 +292,7 @@ country_event = {
 			country_event = nf_tnk.69
 		}
 		else = {
-			country_event = nf_tnk.70
+			country_event = nf_tnk.97
 		}
 	}
 }
@@ -307,7 +307,7 @@ country_event = {
 
 	option = {
 		name = nf_tnk.68.a
-		country_event = nf_tnk.70
+		country_event = nf_tnk.97
 	}
 }
 country_event = {
@@ -321,16 +321,16 @@ country_event = {
 
 	option = {
 		name = nf_tnk.69.a
-		country_event = nf_tnk.70
+		country_event = nf_tnk.97
 	}
 }
 # Decision 2 - Mojave Control: Reconciliation (71) vs Liquidation (72)
 country_event = {
-	id = nf_tnk.70
+	id = nf_tnk.97
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
-		log = "[GetDateText]: [Root.GetName]: event nf_tnk.70"
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.97"
 		if = {
 			limit = { has_completed_focus = tnkd_new_mojave_6 }
 			country_event = nf_tnk.71

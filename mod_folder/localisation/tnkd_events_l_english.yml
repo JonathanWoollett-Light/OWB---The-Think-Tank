@@ -18,27 +18,23 @@
   nf_tnk.43.d:0 "As we pick through the wreckage we discover most of the technology is unsalvageable, but even with their scraps we are enlightened."
   nf_tnk.43.a:0 "We use this specimen to greately advanced our aeronautical prowess"
 
-  nf_tnk.21.a:0 "We must consolidate our power"
-  nf_tnk.21.b:0 "We must protect our borders"
+  nf_tnk.92.a:0 "We must consolidate our power"
+  nf_tnk.92.b:0 "We must protect our borders"
 
-  nf_tnk.22.d:0 "I guess it was true all along"
-  nf_tnk.22.a:0 "ALIENS?!?"
-  nf_tnk.22.b:0 "ALIENS!?!"
+  nf_tnk.93.d:0 "I guess it was true all along"
+  nf_tnk.93.a:0 "ALIENS?!?"
+  nf_tnk.93.b:0 "ALIENS!?!"
   
-  nf_tnk.23.d:0 "Night gathers, and now my watch begins.\nWe will be the guadian of this wasteland."
-  nf_tnk.23.a:0 "§GWe shall build a paradise."
+  nf_tnk.94.d:0 "Night gathers, and now my watch begins.\nWe will be the guadian of this wasteland."
+  nf_tnk.94.a:0 "§GWe shall build a paradise."
 
-  nf_tnk.24.d:0 "We will clean the wasteland"
-  nf_tnk.24.a:0 "§MWe shall build a paradise"
+  nf_tnk.95.d:0 "We will clean the wasteland"
+  nf_tnk.95.a:0 "§MWe shall build a paradise"
 
-  nf_tnk.26.a:0 "They shall burn"
   
-  nf_tnk.25.t:0 "Retreating from the lion"
-  nf_tnk.25.d:0 "We do not need this territory, let us leave this patch of the wasteland to these fanatics."
-  nf_tnk.25.a:0 "Now is not the time."
 
-  nf_tnk.26.d:0 "As the air ripples with the power of the laser we see the craft crashing to ground."
-  nf_tnk.26.a:0 "There is so much to learn!"
+  nf_tnk.96.d:0 "As the air ripples with the power of the laser we see the craft crashing to ground."
+  nf_tnk.96.a:0 "There is so much to learn!"
 
   nf_tnk.29.t:0 "Returning the Jewels"
   nf_tnk.29.d:0 "The NCR has longed after these territories for long enough, let them have them, and they shall let us have peace."

@@ -1200,6 +1200,28 @@ focus_tree = {
 	}
 
 	focus = {
+		id = tnk_klein_leader_of_the_pack
+		icon = GFX_goal_PLT_science_scientists_research
+		cost = 15
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = tnk_klein
+		}
+
+		relative_position_id = tnk_klein
+		completion_reward = {
+			set_temp_variable = { science_change = -40000 }
+			tnk_change_science = yes
+			add_trait = {
+				 character = TNK_the_think_tank
+				 ideology = technocracy
+				 trait = TNK_eyesonprize_trait
+			}
+		}
+	}
+
+	focus = {
 		id = tnk_klein_mojave_experiments
 		icon = GFX_goal_usa_science_reform
 		cost = 15
@@ -1338,6 +1360,52 @@ focus_tree = {
 				damage_building = {
 					type = infrastructure
 					damage = 10
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = tnk_stealth_suit_loving
+		icon = GFX_goal_bos_generic_stealth_suit
+		cost = 15
+		x = 1
+		y = 1
+		available = {
+			set_temp_variable = { science_cost = 50000 }
+			science_cost_scripted_trigger = yes
+			has_tech = spec_ops_equipment_tech_4
+		}
+		prerequisite = {
+			focus = tnk_klein_mojave_experiments_recall_the_z35_satellite
+		}
+		prerequisite = {
+			focus = tnk_klein_mojave_experiments_set_up_the_new_x13_experiment
+		}
+
+		relative_position_id = tnk_klein_mojave_experiments_recall_the_z35_satellite
+		completion_reward = {
+			set_temp_variable = { science_change = -50000 }
+			tnk_change_science = yes
+			set_technology = {
+				spec_ops_equipment_tech_5 = 1
+				stealth_boy_tech = 1
+			}
+			TNK_stealth_suit = {
+				add_corps_commander_role  = {
+					desc = TNK_stealth_suit_DESC
+					traits = {
+						intelligent_trait
+						perceptive_trait
+						agile_trait
+						night_person_trait
+						ninja_trait
+					}
+					skill = 5
+					attack_skill = 4
+					defense_skill = 4
+					planning_skill = 2
+					logistics_skill = 5
 				}
 			}
 		}
@@ -1553,6 +1621,24 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = tnk_dala_porno_set
+		icon = GFX_goal_FRK_salesman_eyes_focus
+		cost = 30
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = tnk_dala_watch_them_move_watch_them_live
+		}
+
+		relative_position_id = tnk_dala_watch_them_move_watch_them_live
+		completion_reward = {
+			set_temp_variable = { science_change = 20000 }
+			tnk_change_science = yes
+			add_ideas = tnk_eyes_everywhere
+		}
+	}
 	focus = {
 		id = tnk_dala_my_little_teddies
 		icon = GFX_goal_generic_teddy
@@ -1585,6 +1671,28 @@ focus_tree = {
 			set_temp_variable = { science_change = 20000 }
 			tnk_change_science = yes
 			add_manpower = 333
+		}
+	}
+
+	focus = {
+		id = tnk_dala_plush_toys
+		icon = GFX_TOB_suits_of_iron_and_love
+		cost = 30
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = tnk_dala_teddy_bear_research
+		}
+
+		relative_position_id = tnk_dala_teddy_bear_research
+		completion_reward = {
+			set_temp_variable = { science_change = -20000 }
+			tnk_change_science = yes
+			add_equipment_to_stockpile = {
+				type = heavy_infantry_equipment_2
+				amount = 1000
+				producer = USA
+			}
 		}
 	}
 	focus = {
@@ -1684,6 +1792,61 @@ focus_tree = {
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
+
+	focus = {
+		id = tnk_dala_watching_the_bull_dance_supporting_teddies
+		icon = GFX_goal_lul_conversion
+		cost = 30
+		x = -2
+		y = 1
+		prerequisite = {
+			focus = tnk_dala_watching_the_bull_dance_show_them_something_beautiful
+		}
+		prerequisite = {
+			focus = tnk_dala_plush_toys
+		}
+
+		relative_position_id = tnk_dala_watching_the_bull_dance_show_them_something_beautiful
+		available = {
+			set_temp_variable = { science_cost = 20000 }
+			science_cost_scripted_trigger = yes
+			country_exists = LUL
+		}
+		completion_reward = {
+			set_temp_variable = { science_change = -20000 }
+			tnk_change_science = yes
+			LUL = {
+				add_manpower = 2000
+				custom_effect_tooltip = LUL_more_divisions_tt
+				hidden_effect = {
+					load_oob = LULextra
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = tnk_dala_watching_the_bull_dance_watching_teddies
+		icon = GFX_goal_lul_luna
+		cost = 30
+		x = 2
+		y = 1
+		prerequisite = {
+			focus = tnk_dala_watching_the_bull_dance_show_them_something_beautiful
+		}
+		prerequisite = {
+			focus = tnk_dala_porno_set
+		}
+		relative_position_id = tnk_dala_watching_the_bull_dance_show_them_something_beautiful
+		available = {
+			country_exists = LUL
+		}
+		completion_reward = {
+			set_temp_variable = { science_change = 20000 }
+			tnk_change_science = yes
+			add_political_power = 200
+		}
+	}
 	focus = {
 		id = tnk_borous
 		icon = GFX_goal_tnk_lobotomite_tank_borous
@@ -1747,11 +1910,53 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = tnk_creatureology
+		icon = GFX_goal_NIT_dogs_focus
+		cost = 30
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = tnk_my_best_friend_gabe
+		}
+
+		relative_position_id = tnk_my_best_friend_gabe
+		completion_reward = {
+			set_temp_variable = { science_change = 40000 }
+			tnk_change_science = yes
+			set_technology = {
+				creatures_tech_level_tribal = 1
+				beast_tech_access_tech = 1
+			}
+		}
+	}
+
+	focus = {
+		id = tnk_brains_best_friend
+		icon = GFX_goal_generic_creature_nightstalker
+		cost = 30
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = tnk_creatureology
+		}
+
+		relative_position_id = tnk_creatureology
+		completion_reward = {
+			set_temp_variable = { science_change = -40000 }
+			tnk_change_science = yes
+			set_technology = {
+				creatures_tech_level_settler = 1
+				creatures_tech_level_scientific = 1
+			}
+		}
+	}
 	focus = {
 		id = tnk_my_arch_nemesis_richie_marcus
 		icon = GFX_goal_tnk_richie_marcus
 		cost = 15
-		x = 1
+		x = 3
 		y = 1
 		prerequisite = {
 			focus = tnk_borous
@@ -1791,11 +1996,30 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = tnk_american_high_rebuilt
+		icon = GFX_goal_BTH_the_first_new_school
+		cost = 30
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = tnk_my_gal_pal_betsy_bright
+		}
+
+		relative_position_id = tnk_my_gal_pal_betsy_bright
+		completion_reward = {
+			set_temp_variable = { science_change = 100000 }
+			tnk_change_science = yes
+			add_stability = 0.1
+			add_ideas = tnk_american_high
+		}
+	}
 	focus = {
 		id = tnk_restart_the_x8_program
 		icon = GFX_goal_big_mt_x8
 		cost = 15
-		x = -1
+		x = 0
 		y = 1
 		available = {
 			set_temp_variable = { science_cost = 10000 }
@@ -1960,6 +2184,37 @@ focus_tree = {
 			set_temp_variable = { tnkd_broken_mojave_stat_tt = 2     tooltip = tnk_broken_mojave_resistance_activity_stat_tt }
 			set_temp_variable = { tnkd_broken_mojave_stat_tt = -0.5  tooltip = tnk_broken_mojave_compliance_gain_stat_tt }
 			set_temp_variable = { tnkd_broken_mojave_stat_tt = 1     tooltip = tnk_broken_mojave_no_compliance_gain_stat_tt }
+		}
+	}
+
+	focus = {
+		id = tnk_borous_of_the_oro_type
+		icon = GFX_goal_ORO_symbol
+		cost = 30
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = tnk_establish_the_tranquility_lane_schooling_board
+		}
+		prerequisite = {
+			focus = tnk_brains_best_friend
+		}
+		prerequisite = {
+			focus = tnk_american_high_rebuilt
+		}
+		available = {
+			ORO = {
+				all_core_land_owned_by_prev_sphere = yes
+			}
+			set_temp_variable = { science_cost = 50000 }
+			science_cost_scripted_trigger = yes
+		}
+
+		relative_position_id = tnk_establish_the_tranquility_lane_schooling_board
+		completion_reward = {
+			set_temp_variable = { science_change = -50000 }
+			tnk_change_science = yes
+			add_ideas = tnk_gene_warriors_idea
 		}
 	}
 	focus = {
@@ -3911,7 +4166,7 @@ focus_tree = {
 			set_temp_variable = { tnk_angels_of_death_var_change = -0.1 }
             update_tnk_angels_of_death_var = yes
 			newline = yes
-			country_event = nf_tnk.24
+			country_event = nf_tnk.95
 		}
 	}
 	focus = {
@@ -4213,7 +4468,7 @@ focus_tree = {
 				ruling_party = ruler
 			}
 			newline = yes
-			country_event = nf_tnk.23
+			country_event = nf_tnk.94
 		}
 	}
 	focus = {
@@ -4931,7 +5186,7 @@ focus_tree = {
 			focus = tnkd_exotic_research
 		}
 		completion_reward = {
-			country_event = nf_tnk.22
+			country_event = nf_tnk.93
 			add_tech_bonus = {
 				bonus = 0.3
 				uses = 3
@@ -4980,7 +5235,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			country_event = nf_tnk.26
+			country_event = nf_tnk.96
 			remove_ideas = {
 				tnkd_charging_laser
 			}
@@ -5136,7 +5391,7 @@ focus_tree = {
 		icon = GFX_goal_lul_undead_legion
 		cost = 15
 		y = 1
-		x = -1
+		x = 1
 		relative_position_id = tnkd_invite_lunar_legion
 		prerequisite = {
 			focus = tnkd_invite_lunar_legion
@@ -5158,7 +5413,7 @@ focus_tree = {
 		icon = GFX_goal_lul_denarius
 		cost = 15
 		y = 1
-		x = 1
+		x = 3
 		relative_position_id = tnkd_invite_lunar_legion
 		prerequisite = {
 			focus = tnkd_invite_lunar_legion
@@ -5180,6 +5435,7 @@ focus_tree = {
 		icon = GFX_goal_HEA_focus_wings_of_the_angels
 		cost = 15
 		y = 2
+		x = 2
 		relative_position_id = tnkd_invite_lunar_legion
 		prerequisite = {
 			focus = tnkd_lunar_legion_radar
@@ -5287,6 +5543,22 @@ focus_tree = {
 	}
 
 	focus = {
+		id = lul_legio_mortuorum
+		icon = GFX_goal_lul_undead_legion
+		cost = 30
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = lul_hero_legends
+		}
+		relative_position_id = lul_hero_legends
+
+		completion_reward = {
+			add_ideas = lul_legio_mortuorum_idea
+		}
+	}
+
+	focus = {
 		id = lul_equipment
 		icon = GFX_goal_roman_helmet
 		cost = 30
@@ -5302,6 +5574,22 @@ focus_tree = {
 				type = infantry_equipment
 				amount = 6000
 			}
+		}
+	}
+
+	focus = {
+		id = lul_corpus_et_machina
+		icon = GFX_goal_big_mt_x17
+		cost = 30
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = lul_equipment
+		}
+		relative_position_id = lul_equipment
+
+		completion_reward = {
+			country_event = nf_tnk.25
 		}
 	}
 
@@ -5440,6 +5728,22 @@ focus_tree = {
 	}
 
 	focus = {
+		id = lul_vox_lunae
+		icon = GFX_goal_pal_take_back_the_night
+		cost = 30
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = lul_pontifex_maximus
+		}
+		relative_position_id = lul_pontifex_maximus
+
+		completion_reward = {
+			country_event = nf_tnk.26
+		}
+	}
+
+	focus = {
 		id = lul_lunar_wealth
 		icon = GFX_generic_gold_bars
 		cost = 30
@@ -5455,6 +5759,22 @@ focus_tree = {
 				caps_to_add = 200
 			}
 			add_caps = yes
+		}
+	}
+
+	focus = {
+		id = lul_imperium_vivorum
+		icon = GFX_goal_MOJ_a_forgotten_hellscape
+		cost = 30
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = lul_lunar_wealth
+		}
+		relative_position_id = lul_lunar_wealth
+
+		completion_reward = {
+			country_event = nf_tnk.27
 		}
 	}
 

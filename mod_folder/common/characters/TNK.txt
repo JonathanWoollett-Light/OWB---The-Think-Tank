@@ -421,6 +421,14 @@ characters = {
 			}
 		}
 	}
+	TNK_stealth_suit = {
+		name = TNK_stealth_suit_NAME
+		portraits = {
+			army = {
+				large = GFX_Portrait_TNK_stealth_suit
+			}
+		}
+	}
 	# Granted when tnkd_sky_4 completes (nf_tnk.91). Themed as a Zetan recovered from
 	# the Area-51 facility excavation. Elite stats, infantry-leaning traits (TNK's
 	# armies are lobotomite infantry plus robots, so infantry_leader applies).

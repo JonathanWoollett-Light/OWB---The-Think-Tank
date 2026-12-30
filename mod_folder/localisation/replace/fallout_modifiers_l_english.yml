@@ -36,6 +36,7 @@
   specops_tech:0 "Special Forces"
 
  # weapon categories
+  infantry_training_tech_category_research:0 "Infantry Training Research Speed"
   infantry_weapons_tech_category_research:0 "Infantry Weaponry Research Speed"
   infantry_tech_category_research:0 "Infantry Technology Research Speed"
   enforcer_tech_category_research:0 "Enforcer Technology Research Speed"
@@ -79,6 +80,7 @@
   truck_tech_category_research:0 "Truck Technology Research Speed"
   tank_tech_category_research:0 "Tank Technology Research Speed"
   car_tech_category_research:0 "Car Technology Research Speed"
+  supply_tech_category_research:0 "Supply Technology Research Speed"
 
  # air tech
   naval_air_tech_category_research:0 "Naval Air Technology"
@@ -202,6 +204,11 @@
 #  modifier_production_speed_advanced_technology_generator_factor:0 "§YResearch Facility§! construction speed"
 #  modifier_production_speed_advanced_technology_generator_factor_desc:0 ""
 
+  modifier_production_speed_supply_node_factor:0 "§YSupply Hub§! construction speed"
+  modifier_production_speed_rail_way_factor:0 "§YRoads§! construction speed"
+  modifier_repair_speed_supply_node_factor:0 "§YSupply Hub§! Repair Speed"
+  modifier_repair_speed_rail_way_factor:0 "§YRoads§! Repair Speed"
+
   modifier_army_sub_unit_support_robot_attack_factor:0 "Support Robot Attack"
   modifier_army_sub_unit_combat_robot_speed_factor:0 "Combat Robot Speed"
   modifier_army_sub_unit_support_robot_defence_factor:0 "Support Robot Defence"
@@ -222,10 +229,10 @@
   modifier_army_sub_unit_militia_speed_factor:0 "Militia Speed"
   modifier_army_sub_unit_militia_defence_factor:0 "Militia Defence"
   modifier_army_sub_unit_militia_max_org_factor:0 "Militia Organisation"
-  modifier_army_sub_unit_ghoul_infantry_attack_factor:0 "Ghoul Attack"
-  modifier_army_sub_unit_ghoul_infantry_speed_factor:0 "Ghoul Speed"
-  modifier_army_sub_unit_ghoul_infantry_defence_factor:0 "Ghoul Defence"
-  modifier_army_sub_unit_ghoul_infantry_max_org_factor:0 "Ghoul Organisation"
+  modifier_army_sub_unit_ghoul_infantry_attack_factor:0 "Ghoul Infantry Attack"
+  modifier_army_sub_unit_ghoul_infantry_speed_factor:0 "Ghoul Infantry Speed"
+  modifier_army_sub_unit_ghoul_infantry_defence_factor:0 "Ghoul Infantry Defence"
+  modifier_army_sub_unit_ghoul_infantry_max_org_factor:0 "Ghoul Infantry Organisation"
   modifier_army_sub_unit_super_mutant_infantry_attack_factor:0 "Super Mutant Attack"
   modifier_army_sub_unit_super_mutant_infantry_speed_factor:0 "Super Mutant Speed"
   modifier_army_sub_unit_super_mutant_infantry_defence_factor:0 "Super Mutant Defence"
@@ -435,6 +442,14 @@
   modifier_army_sub_unit_spec_ops_cavalry_attack_factor:0 "Cavalry Attack"
   modifier_army_sub_unit_spec_ops_cavalry_speed_factor:0 "Cavalry Speed"
   modifier_army_sub_unit_spec_ops_cavalry_max_org_factor:0 "Cavalry Organisation"
+  modifier_army_sub_unit_combat_engineer_unit_attack_factor:0 "Combat Engineer Attack"
+  modifier_army_sub_unit_combat_engineer_unit_speed_factor:0 "Combat Engineer Speed"
+  modifier_army_sub_unit_combat_engineer_unit_defence_factor:0 "Combat Engineer Defence"
+  modifier_army_sub_unit_combat_engineer_unit_max_org_factor:0 "Combat Engineer Organisation"
+  modifier_army_sub_unit_plant_support_defence_factor:0 "Monstrous Plant Defence"
+  modifier_army_sub_unit_plant_support_attack_factor:0 "Monstrous Plant Attack"
+  modifier_army_sub_unit_plant_support_speed_factor:0 "Monstrous Plant Speed"
+  modifier_army_sub_unit_plant_support_max_org_factor:0 "Monstrous Plant Organisation"
 
   # Unit Categories
 	modifier_army_sub_unit_category_front_line_attack_factor:0 "Frontline Platoons Attack"
@@ -537,6 +552,11 @@
 	modifier_army_sub_unit_category_mutant_creatures_speed_factor:0 "Monstrous Creature Units Speed"
 	modifier_army_sub_unit_category_mutant_creatures_max_org_factor:0 "Monstrous Creature Units Organisation"
 
+    modifier_army_sub_unit_category_standard_creatures_attack_factor:0 "Standard Creature Units Attack"
+	modifier_army_sub_unit_category_standard_creatures_defence_factor:0 "Standard Creature Units Defence"
+	modifier_army_sub_unit_category_standard_creatures_speed_factor:0 "Standard Creature Units Speed"
+	modifier_army_sub_unit_category_standard_creatures_max_org_factor:0 "Standard Creature Units Organisation"
+
     modifier_army_sub_unit_category_amphibious_creatures_attack_factor:0 "Amphibious Creature Units Attack"
 	modifier_army_sub_unit_category_amphibious_creatures_defence_factor:0 "Amphibious Creature Units Defence"
 	modifier_army_sub_unit_category_amphibious_creatures_speed_factor:0 "Amphibious Creature Units Speed"
@@ -602,6 +622,16 @@
 	modifier_army_sub_unit_category_behemoth_speed_factor:0 "Behemoth Units Speed"
 	modifier_army_sub_unit_category_behemoth_max_org_factor:0 "Behemoth Units Organisation"
 
+	modifier_army_sub_unit_category_headquarters_attack_factor:0 "Headquarter Units Attack"
+	modifier_army_sub_unit_category_headquarters_defence_factor:0 "Headquarter Units Defence"
+	modifier_army_sub_unit_category_headquarters_speed_factor:0 "Headquarter Units Speed"
+	modifier_army_sub_unit_category_headquarters_max_org_factor:0 "Headquarter Units Organisation"
+
+	modifier_army_sub_unit_category_headquarters_line_attack_factor:0 "Headquarter Security Attack"
+	modifier_army_sub_unit_category_headquarters_line_defence_factor:0 "Headquarter Security Defence"
+	modifier_army_sub_unit_category_headquarters_line_speed_factor:0 "Headquarter Security Speed"
+	modifier_army_sub_unit_category_headquarters_line_org_factor:0 "Headquarter Security Organisation"
+
 
   # operations
   MODIFIER_COMMANDO_TRAIT_CHANCE_FACTOR:1 "Chance of recruiting an Operative with the §HIntensive Training§! trait"
@@ -640,6 +670,7 @@
   modifier_unit_motorized_heavy_infantry_design_cost_factor:0 "Motorized Enforcer Designer XP cost"
   modifier_unit_motorized_fireteam_design_cost_factor:0 "Motorized Fireteam Designer XP cost"
   modifier_unit_motorized_demoteam_design_cost_factor:0 "Motorized Demoteam Designer XP cost"
+  modifier_unit_motorized_maintenance_company_design_cost_factor:0 "Motorized Maintenance Company Designer XP cost"
   modifier_unit_tank_design_cost_factor:0 "Tank Designer XP cost"
   modifier_unit_apc_design_cost_factor:0 "APC Designer XP cost"
   modifier_unit_chariot_unit_design_cost_factor:0 "Legion Chariot Designer XP cost"
@@ -655,3 +686,4 @@
   modifier_unit_deathclaw_special_forces_design_cost_factor:0 "Alpha Deathclaws Designer XP cost"
   modifier_unit_feral_ghoul_design_cost_factor:0 "Feral Ghouls Designer XP cost"
   modifier_unit_beast_creature_design_cost_factor:0 "War Beasts Designer XP cost"
+  modifier_unit_combat_engineer_unit_design_cost_factor:0 "Combat Engineer Designer XP cost"

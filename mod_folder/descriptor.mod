@@ -10,5 +10,5 @@ dependencies={
 }
 picture="thumbnail.png"
 name="OWB - The Think Tank"
-supported_version="1.18.*"
+supported_version="1.20.*"
 remote_file_id="3342313594"

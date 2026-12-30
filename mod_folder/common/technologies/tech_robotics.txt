@@ -71,6 +71,10 @@ technologies = {
 		enable_subunits = {
 			support_robot
 		}
+		enable_subunits = {
+			limit = { has_dlc = "Thunder at Our Gates"}
+			hq_robot
+		}
 
 		enable_equipments = {
 			support_robot_scrap_equipment

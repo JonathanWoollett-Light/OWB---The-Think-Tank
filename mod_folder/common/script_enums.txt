@@ -353,8 +353,10 @@ script_enum_equipment_bonus_type = {
 	power_armor_equipment_5
 	power_armor_equipment_tbh
 	power_armor_equipment_midwest
+	enclave_power_armour_equipment_0
 	enclave_power_armour_equipment_1
 	enclave_power_armour_equipment_2
+	enclave_power_armour_equipment_3
 	skate_equipment_1
 	skate_equipment_2
 	spec_ops_equipment_1
@@ -410,6 +412,8 @@ script_enum_equipment_bonus_type = {
 	drug_equipment_coffee_2
 	supply_equipment
 	supply_equipment_1
+	supply_equipment_2
+	supply_equipment_3
 	amphibious_beast_equipment_1
 	amphibious_beast_equipment_2
 	amphibious_beast_equipment_armor

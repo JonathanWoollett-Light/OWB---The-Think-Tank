@@ -944,6 +944,31 @@ tnk_rebuild_megafactory_stage_hook = {
 	}
 }
 
+# New Mojave arc flavour events (on_monthly_TNK while the arc is in progress):
+# ~20% a month, each event on its own cooldown flag.
+tnk_mojave_arc_random_event = {
+	set_temp_variable_to_random = { var = tnk_mojave_roll min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { tnk_mojave_roll < 20 } }
+		random_list = {
+			10 = {
+				modifier = { factor = 0 has_country_flag = tnk_mojave_ev_125 }
+				modifier = { factor = 0 NOT = { controls_state = 552 } }
+				country_event = nf_tnk.125
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = tnk_mojave_ev_126 }
+				modifier = { factor = 0 NOT = { controls_state = 573 } }
+				country_event = nf_tnk.126
+			}
+			10 = {
+				modifier = { factor = 0 has_country_flag = tnk_mojave_ev_127 }
+				country_event = nf_tnk.127
+			}
+		}
+	}
+}
+
 # Inserts a blank line in a tooltip, e.g. between effects in a focus completion_reward. Use as: newline = yes
 newline = {
 	custom_effect_tooltip = tnkd_newline_tt

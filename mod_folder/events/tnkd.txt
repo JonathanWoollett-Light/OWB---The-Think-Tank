@@ -2305,3 +2305,418 @@ country_event = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# THE NEW MOJAVE story arc (tnkd_new_mojave -> tnkd_next_steps), nf_tnk.115-127.
+# Fired by the arc's decisions in tnkd_mojave_category; .125-.127 are random
+# flavour events from tnk_mojave_arc_random_event (on_monthly_TNK).
+# ---------------------------------------------------------------------------
+
+# The Goodsprings Council (tnkd_mojave_convene_council)
+country_event = {
+	id = nf_tnk.115
+	title = nf_tnk.115.t
+	desc = nf_tnk.115.d
+	picture = GFX_event_com_reconstruction1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.115" }
+	option = {
+		name = nf_tnk.115.a
+		ai_chance = { base = 50 }
+		set_country_flag = tnk_mojave_autonomy_promised
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.1 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+		custom_effect_tooltip = nf_tnk.115.a_tt
+		hidden_effect = { country_event = { id = nf_tnk.116 days = 60 } }
+	}
+	option = {
+		name = nf_tnk.115.b
+		ai_chance = { base = 30 }
+		add_political_power = 50
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = 0.1 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+	}
+	option = {
+		name = nf_tnk.115.c
+		ai_chance = { base = 20 }
+		add_stability = -0.02
+		every_owned_state = {
+			limit = {
+				OR = {
+					state = 47
+					state = 67
+					state = 137
+					state = 417
+					state = 46
+					state = 573
+					state = 552
+				}
+			}
+			add_compliance = 5
+		}
+	}
+}
+
+# The Council's Demands (60 days after promising self-rule)
+country_event = {
+	id = nf_tnk.116
+	title = nf_tnk.116.t
+	desc = nf_tnk.116.d
+	picture = GFX_event_generic_caravan
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.116" }
+	option = {
+		name = nf_tnk.116.a
+		ai_chance = { base = 60 }
+		add_stability = 0.03
+		552 = { add_compliance = 10 }
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.05 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+		add_political_power = -30
+	}
+	option = {
+		name = nf_tnk.116.b
+		ai_chance = { base = 40 }
+		clr_country_flag = tnk_mojave_autonomy_promised
+		set_country_flag = tnk_mojave_autonomy_broken
+		add_political_power = 30
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = 0.2 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+		every_owned_state = {
+			limit = {
+				OR = {
+					state = 47
+					state = 67
+					state = 137
+					state = 417
+					state = 46
+					state = 573
+					state = 552
+				}
+			}
+			add_compliance = -5
+		}
+	}
+}
+
+# The broadcast backfires (tnkd_mojave_propaganda_broadcast, 20%)
+country_event = {
+	id = nf_tnk.117
+	title = nf_tnk.117.t
+	desc = nf_tnk.117.d
+	picture = GFX_event_big_mt_event_weird_science
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.117" }
+	option = {
+		name = nf_tnk.117.a
+		ai_chance = { base = 50 }
+		add_political_power = -20
+	}
+	option = {
+		name = nf_tnk.117.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = 0.1 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+	}
+}
+
+# The Prophets of Big Mountain (tnkd_mojave_memory_doctoring)
+country_event = {
+	id = nf_tnk.118
+	title = nf_tnk.118.t
+	desc = nf_tnk.118.d
+	picture = GFX_event_big_mt_the_dome
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.118" }
+	option = {
+		name = nf_tnk.118.a
+		ai_chance = { base = 50 }
+		set_country_flag = tnk_mojave_brains_in_the_sky
+		add_stability = 0.05
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.1 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+		add_popularity = {
+			ideology = ruler
+			popularity = 0.05
+		}
+	}
+	option = {
+		name = nf_tnk.118.b
+		ai_chance = { base = 25 }
+		add_political_power = 40
+	}
+	option = {
+		name = nf_tnk.118.c
+		ai_chance = { base = 25 }
+		add_stability = -0.02
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 2
+			category = robotics_tech_category
+		}
+	}
+}
+
+# The Remnant Paladin (tnkd_mojave_remnant_talks)
+country_event = {
+	id = nf_tnk.119
+	title = nf_tnk.119.t
+	desc = nf_tnk.119.d
+	picture = GFX_event_BOS_desert_patrol
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.119" }
+	option = {
+		name = nf_tnk.119.a
+		ai_chance = { base = 50 }
+		set_country_flag = tnk_mojave_remnant_sanctuary
+		add_manpower = 1500
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 1
+			category = robotics_tech_category
+		}
+		custom_effect_tooltip = nf_tnk.119.a_tt
+		hidden_effect = { country_event = { id = nf_tnk.120 days = 60 } }
+	}
+	option = {
+		name = nf_tnk.119.b
+		ai_chance = { base = 30 }
+		add_political_power = -25
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+	}
+	option = {
+		name = nf_tnk.119.c
+		ai_chance = { base = 20 }
+		add_stability = -0.02
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = robotics_tech_category
+		}
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+
+# The Paladin's Oath (60 days after granting sanctuary)
+country_event = {
+	id = nf_tnk.120
+	title = nf_tnk.120.t
+	desc = nf_tnk.120.d
+	picture = GFX_event_BOS_underground_construction
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.120" }
+	option = {
+		name = nf_tnk.120.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.05 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+	}
+	option = {
+		name = nf_tnk.120.b
+		ai_chance = { base = 50 }
+		add_manpower = 1000
+		add_political_power = -25
+	}
+}
+
+# Fiends at Vault 3 (tnkd_mojave_hunt_fiends)
+country_event = {
+	id = nf_tnk.121
+	title = nf_tnk.121.t
+	desc = nf_tnk.121.d
+	picture = GFX_event_generic_raider_1
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.121" }
+	option = {
+		name = nf_tnk.121.a
+		ai_chance = { base = 40 }
+		add_manpower = -1000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 800
+		}
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = -0.2 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+	}
+	option = {
+		name = nf_tnk.121.b
+		ai_chance = { base = 30 }
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = -0.3 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+	option = {
+		name = nf_tnk.121.c
+		ai_chance = { base = 30 }
+		add_manpower = 500
+		add_stability = -0.02
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.03 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+
+# The Census Report (tnkd_mojave_census) - foreshadows Reconciliation / Liquidation
+country_event = {
+	id = nf_tnk.122
+	title = nf_tnk.122.t
+	desc = nf_tnk.122.d
+	picture = GFX_event_clk_vault_office
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.122" }
+	option = {
+		name = nf_tnk.122.a
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.1 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+	}
+	option = {
+		name = nf_tnk.122.b
+		ai_chance = { base = 40 }
+		add_manpower = 1500
+		set_temp_variable = { tnk_angels_of_death_var_change = -0.05 }
+		update_tnk_angels_of_death_var = yes
+	}
+	option = {
+		name = nf_tnk.122.c
+		ai_chance = { base = 10 }
+		add_political_power = 25
+	}
+}
+
+# The Mojave Assembly (tnkd_mojave_found_assembly)
+country_event = {
+	id = nf_tnk.123
+	title = nf_tnk.123.t
+	desc = nf_tnk.123.d
+	picture = GFX_event_com_reconstruction_road
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.123" }
+	option = {
+		name = nf_tnk.123.a
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+		add_popularity = {
+			ideology = people
+			popularity = 0.1
+		}
+		if = {
+			limit = { has_country_flag = tnk_mojave_autonomy_promised }
+			add_war_support = 0.05
+		}
+	}
+	option = {
+		name = nf_tnk.123.b
+		ai_chance = { base = 50 }
+		add_political_power = 75
+		add_popularity = {
+			ideology = ruler
+			popularity = 0.1
+		}
+	}
+}
+
+# Escape from the camps (tnkd_mojave_expand_camps, 25%)
+country_event = {
+	id = nf_tnk.124
+	title = nf_tnk.124.t
+	desc = nf_tnk.124.d
+	picture = GFX_event_legion_slaves
+	is_triggered_only = yes
+	immediate = { log = "[GetDateText]: [Root.GetName]: event nf_tnk.124" }
+	option = {
+		name = nf_tnk.124.a
+		ai_chance = { base = 60 }
+		add_manpower = -500
+		add_stability = -0.02
+	}
+	option = {
+		name = nf_tnk.124.b
+		ai_chance = { base = 40 }
+		add_manpower = -1500
+		set_temp_variable = { tnk_angels_of_death_var_change = 0.02 }
+		update_tnk_angels_of_death_var = yes
+	}
+}
+
+# Toll dispute on the Long 15 (random)
+country_event = {
+	id = nf_tnk.125
+	title = nf_tnk.125.t
+	desc = nf_tnk.125.d
+	picture = GFX_event_NCR_caravan
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.125"
+		set_country_flag = { flag = tnk_mojave_ev_125 days = 365 value = 1 }
+	}
+	option = {
+		name = nf_tnk.125.a
+		ai_chance = { base = 50 }
+		add_political_power = -15
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.03 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+	}
+	option = {
+		name = nf_tnk.125.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = 0.05 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+	}
+}
+
+# The voices of Black Mountain (random, needs Black Mountain)
+country_event = {
+	id = nf_tnk.126
+	title = nf_tnk.126.t
+	desc = nf_tnk.126.d
+	picture = GFX_event_generic_desert_2
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.126"
+		set_country_flag = { flag = tnk_mojave_ev_126 days = 730 value = 1 }
+	}
+	option = {
+		name = nf_tnk.126.a
+		ai_chance = { base = 50 }
+		add_manpower = 800
+		add_stability = -0.01
+	}
+	option = {
+		name = nf_tnk.126.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = -0.1 }
+		update_tnk_broken_mojave_resistance_activity_var = yes
+	}
+}
+
+# A lobotomite wanders home (random)
+country_event = {
+	id = nf_tnk.127
+	title = nf_tnk.127.t
+	desc = nf_tnk.127.d
+	picture = GFX_event_generic_desert_1
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event nf_tnk.127"
+		set_country_flag = { flag = tnk_mojave_ev_127 days = 730 value = 1 }
+	}
+	option = {
+		name = nf_tnk.127.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+		set_temp_variable = { tnk_broken_mojave_compliance_gain_var_change = 0.02 }
+		update_tnk_broken_mojave_compliance_gain_var = yes
+	}
+	option = {
+		name = nf_tnk.127.b
+		ai_chance = { base = 50 }
+		add_manpower = 100
+	}
+}
+

@@ -343,6 +343,7 @@ focus_tree = {
 		y = 1
 		prerequisite = {
 			focus = tnkd_next_steps
+			focus = tnkd_new_mojave_5
 		}
 		relative_position_id = tnkd_next_steps
 		will_lead_to_war_with = SKY

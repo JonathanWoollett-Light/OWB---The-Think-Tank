@@ -13,6 +13,14 @@ on_actions = {
 				limit = { has_country_flag = tnk_rebuild_active }
 				tnk_rebuild_monthly = yes
 			}
+			# New Mojave arc flavour events (nf_tnk.125-127)
+			if = {
+				limit = {
+					has_completed_focus = tnkd_new_mojave
+					NOT = { has_completed_focus = tnkd_next_steps }
+				}
+				tnk_mojave_arc_random_event = yes
+			}
 		}
 	}
 	on_daily_TNK = {

@@ -1888,6 +1888,340 @@ tnkd_mojave_category = {
             update_tnk_broken_mojave_compliance_gain_var = yes
         }
     }
+    # --------------------------------------------------------------------------
+    # The New Mojave story arc (tnkd_new_mojave -> tnkd_next_steps). Each focus of the
+    # arc opens its own decisions; most lead into events nf_tnk.115-127.
+    #   Negotiation (_1)    - council and settlement charters
+    #   Manipulation (_2)   - broadcasts and doctored memories
+    #   Remnants (_3)       - talks with the Mojave Chapter remnants
+    #   Patrolling (_4)     - roboscorpion patrols, hunting the Fiends, the census
+    #   Exploiting (_5)     - salvage and levies (fast gains, more resistance)
+    #   Reconciliation (_6) / Liquidation (_7) - what the New Mojave becomes
+    # --------------------------------------------------------------------------
+    tnkd_mojave_convene_council = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 552 }
+        }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_1
+            NOT = { has_completed_focus = tnkd_next_steps }
+        }
+        available = {
+            controls_state = 552
+        }
+        cost = 50
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            country_event = nf_tnk.115
+        }
+    }
+    tnkd_mojave_charter_settlement = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        state_target = yes
+        targets = { 47 67 137 417 46 573 552 }
+        target_trigger = {
+            FROM = {
+                is_controlled_by = ROOT
+                NOT = { has_state_flag = tnk_mojave_chartered }
+            }
+        }
+        on_map_mode = map_and_decisions_view
+        visible = {
+            has_completed_focus = tnkd_new_mojave_1
+        }
+        cost = 25
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            FROM = {
+                set_state_flag = tnk_mojave_chartered
+                add_compliance = 10
+            }
+            # Chartered towns expect to be supplied.
+            set_temp_variable = { tnk_broken_mojave_consumer_goods_factor_var_change = 0.01 }
+            update_tnk_broken_mojave_consumer_goods_factor_var = yes
+        }
+    }
+    tnkd_mojave_propaganda_broadcast = {
+        icon = generic_operation
+        allowed = { tag = TNK }
+        state_target = yes
+        targets = { 47 67 137 417 46 573 552 }
+        target_trigger = {
+            FROM = { is_controlled_by = ROOT }
+        }
+        on_map_mode = map_and_decisions_view
+        visible = {
+            has_completed_focus = tnkd_new_mojave_2
+            NOT = { has_completed_focus = tnkd_next_steps }
+        }
+        available = {
+            controls_state = 573
+        }
+        cost = 20
+        days_remove = 14
+        days_re_enable = 60
+        ai_will_do = { base = 3 }
+        remove_effect = {
+            FROM = { add_compliance = 5 }
+            random = {
+                chance = 20
+                country_event = nf_tnk.117
+            }
+        }
+    }
+    tnkd_mojave_memory_doctoring = {
+        icon = generic_operation
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_2
+            NOT = { has_completed_focus = tnkd_next_steps }
+        }
+        cost = 75
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            country_event = nf_tnk.118
+        }
+    }
+    tnkd_mojave_remnant_talks = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        highlight_states = {
+            highlight_states_trigger = { state = 46 }
+        }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_3
+            NOT = { has_completed_focus = tnkd_next_steps }
+        }
+        available = {
+            controls_state = 46
+        }
+        cost = 40
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            country_event = nf_tnk.119
+        }
+    }
+    tnkd_mojave_roboscorpion_patrol = {
+        icon = generic_prepare_civil_war
+        allowed = { tag = TNK }
+        state_target = yes
+        targets = { 47 67 137 417 46 573 552 }
+        target_trigger = {
+            FROM = { is_controlled_by = ROOT }
+        }
+        on_map_mode = map_and_decisions_view
+        visible = {
+            has_completed_focus = tnkd_new_mojave_4
+        }
+        available = {
+            has_manpower > 500
+        }
+        cost = 15
+        days_remove = 30
+        days_re_enable = 90
+        ai_will_do = {
+            base = 0
+            modifier = { add = 5 FROM = { has_active_resistance = yes } }
+        }
+        complete_effect = {
+            add_manpower = -500
+        }
+        remove_effect = {
+            FROM = {
+                add_resistance = -15
+                add_compliance = 3
+            }
+        }
+    }
+    tnkd_mojave_hunt_fiends = {
+        icon = generic_prepare_civil_war
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_4
+            NOT = { has_completed_focus = tnkd_next_steps }
+        }
+        available = {
+            has_manpower > 1000
+            has_equipment = {
+                infantry_equipment > 499
+            }
+        }
+        cost = 30
+        days_remove = 45
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            add_equipment_to_stockpile = {
+                type = infantry_equipment
+                amount = -500
+            }
+        }
+        remove_effect = {
+            country_event = nf_tnk.121
+        }
+    }
+    tnkd_mojave_census = {
+        icon = generic_operation
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_4
+            NOT = { has_completed_focus = tnkd_new_mojave_6 }
+            NOT = { has_completed_focus = tnkd_new_mojave_7 }
+        }
+        cost = 25
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            country_event = nf_tnk.122
+        }
+    }
+    tnkd_mojave_salvage_ruins = {
+        icon = generic_industry
+        allowed = { tag = TNK }
+        state_target = yes
+        targets = { 47 67 137 417 46 573 552 }
+        target_trigger = {
+            FROM = {
+                is_controlled_by = ROOT
+                NOT = { has_state_flag = tnk_mojave_salvaged }
+            }
+        }
+        on_map_mode = map_and_decisions_view
+        visible = {
+            has_completed_focus = tnkd_new_mojave_5
+        }
+        cost = 10
+        days_remove = 30
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            add_equipment_to_stockpile = {
+                type = infantry_equipment
+                amount = 400
+            }
+            add_tech_bonus = {
+                bonus = 0.25
+                uses = 1
+                category = robotics_tech_category
+            }
+            # The locals do not like their homes being stripped for parts.
+            FROM = {
+                set_state_flag = tnk_mojave_salvaged
+                add_compliance = -5
+                add_resistance = 10
+            }
+        }
+    }
+    tnkd_mojave_levy_settlements = {
+        icon = generic_industry
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_5
+            NOT = { has_completed_focus = tnkd_next_steps }
+        }
+        cost = 0
+        days_re_enable = 90
+        ai_will_do = {
+            base = 0
+            modifier = { add = 5 has_manpower < 2000 }
+        }
+        complete_effect = {
+            add_manpower = 1500
+            set_temp_variable = { tnk_broken_mojave_resistance_activity_var_change = 0.1 }
+            update_tnk_broken_mojave_resistance_activity_var = yes
+        }
+    }
+    tnkd_mojave_found_assembly = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_6
+        }
+        cost = 75
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            country_event = nf_tnk.123
+        }
+    }
+    tnkd_mojave_autodoc_clinics = {
+        icon = generic_civil_support
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_6
+        }
+        cost = 50
+        days_remove = 45
+        fire_only_once = yes
+        ai_will_do = { base = 10 }
+        remove_effect = {
+            add_stability = 0.05
+            set_temp_variable = { tnk_angels_of_death_var_change = 0.05 }
+            update_tnk_angels_of_death_var = yes
+        }
+    }
+    tnkd_mojave_expand_camps = {
+        icon = generic_prepare_civil_war
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_7
+        }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = tnkd_mojave_camps_limit_tt
+                check_variable = { tnk_mojave_camps_expanded < 3 }
+            }
+        }
+        cost = 25
+        days_remove = 30
+        days_re_enable = 120
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            add_to_variable = { tnk_mojave_camps_expanded = 1 }
+            add_manpower = 2000
+            set_temp_variable = { tnk_angels_of_death_var_change = -0.03 }
+            update_tnk_angels_of_death_var = yes
+            random = {
+                chance = 25
+                country_event = { id = nf_tnk.124 days = 10 }
+            }
+        }
+    }
+    tnkd_mojave_internee_experiments = {
+        icon = generic_operation
+        allowed = { tag = TNK }
+        visible = {
+            has_completed_focus = tnkd_new_mojave_7
+        }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = {
+            add_tech_bonus = {
+                bonus = 1
+                uses = 2
+                category = robotics_tech_category
+            }
+            add_stability = -0.03
+            set_temp_variable = { tnk_angels_of_death_var_change = -0.05 }
+            update_tnk_angels_of_death_var = yes
+        }
+    }
+    # ---- Northern / Southern Mojave landmarks (one event each, nf_tnk.142-147) ----
     tnkd_offmap_industry_mission = {
         allowed = { tag = TNK }
         visible = { has_completed_focus = tnkd_new_mojave }
